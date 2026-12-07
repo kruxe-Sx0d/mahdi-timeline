@@ -3,7 +3,9 @@
   // binding: the site is served entirely from the compiled assets in ./dist.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "mahdi",
-  "compatibility_date": "2026-12-08",
+  // Today's date in UTC: the host clock is 2026-12-08 locally (UTC+), but
+  // Cloudflare rejects a compatibility date later than the current UTC day.
+  "compatibility_date": "2026-12-07",
   "workers_dev": true,
   "assets": {
     "directory": "./dist",
