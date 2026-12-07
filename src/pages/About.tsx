@@ -10,8 +10,10 @@ export function About() {
 
   return (
     <Container size="md" className="py-10 sm:py-14">
-      <header>
-        <p className="text-xs font-medium tracking-[0.18em] text-gold-bright uppercase">درباره پروژه</p>
+      <div className="glass relative overflow-hidden rounded-xl p-6 sm:p-9">
+      <div aria-hidden className="pointer-events-none absolute -top-24 -end-16 size-64 rounded-full bg-accent/15 blur-3xl" />
+      <header className="relative">
+        <p className="text-xs font-medium tracking-[0.18em] text-accent-strong uppercase">درباره پروژه</p>
         <h1 className="mt-3 text-3xl leading-snug font-bold text-ink sm:text-4xl">
           یک آرشیو تاریخی برای مطالعه مهدویت
         </h1>
@@ -41,9 +43,11 @@ export function About() {
             بررسی نشده‌اند.
           </p>
           <p className="mt-3">
-            در مجموع <span className="numeric text-ink">{formatCount(counts.events)}</span> رویداد،{' '}
+            در مجموع             <span className="numeric text-ink">{formatCount(counts.events)}</span> رویداد،{' '}
             <span className="numeric text-ink">{formatCount(counts.people)}</span> شخصیت تاریخی،{' '}
-            <span className="numeric text-ink">{formatCount(counts.places)}</span> مکان و{' '}
+            <span className="numeric text-ink">{formatCount(counts.places)}</span> مکان،{' '}
+            <span className="numeric text-ink">{formatCount(counts.articles)}</span> مقاله آموزشی،{' '}
+            <span className="numeric text-ink">{formatCount(counts.glossary)}</span> واژه و{' '}
             <span className="numeric text-ink">{formatCount(counts.sources)}</span> منبع ثبت شده است.
           </p>
         </section>
@@ -79,19 +83,32 @@ export function About() {
           <h2 className="text-xl font-bold text-ink">منابع و محدودیت‌ها</h2>
           <p className="mt-3">
             منابع این پروژه در سه لایه‌اند: منابع کهن (فرقه‌نگاری و حدیث)، آثار کلامی کلاسیک، و
-            پژوهش‌های دانشگاهی و دانشنامه‌ای. منابع بازبینی‌شده با نشان سبز و منابع نیازمند بازبینی با
-            نشان کهربایی مشخص می‌شوند. این تفکیک اهمیت دارد: یک منبع که فقط از راه فهرست منابع
-            شناسایی شده، به اندازه منبعی که متنش خوانده شده، پشتوانه نیست.
+            پژوهش‌های دانشگاهی و دانشنامه‌ای. اطلاعات کتاب‌شناختی منابع کلاسیک عمدتاً از ارجاع‌های
+            مدخل‌های ایرانیکا گرفته شده و متن عربی آن‌ها مستقیماً مقابله نشده است؛ این نکته در صفحه
+            منابع نیز یادآوری شده است تا خواننده بداند هر گزاره تا چه حد پشتوانه دارد.
           </p>
           <p className="mt-3">
             محدودیت اصلی این پروژه، اتکای آن به منابع لاتین و انگلیسی در دسترس و نبود مقابله مستقیم
             با متن عربی نسخه‌های چاپی است. همچنین این آرشیو کامل نیست و رویدادها بر پایه اهمیتشان برای
-            موضوع انتخاب شده‌اند.
+            موضوع انتخاب شده‌اند. برخی رویدادهای مهم، بسته به میزان اطلاعات قابل تأیید، توضیح کوتاه‌تری
+            دارند و این کوتاهی آگاهانه است، نه نتیجه کمبود پژوهش.
           </p>
           <p className="mt-3">
-            <Link to="/sources" className="text-gold-bright underline-offset-4 hover:underline">
+            <Link to="/sources" className="text-accent-strong underline-offset-4 hover:underline">
               دیدن فهرست کامل منابع
             </Link>
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold text-ink">مسیر یادگیری</h2>
+          <p className="mt-3">
+            این پروژه فقط یک گاه‌شمار نیست؛ یک مسیر یادگیری هم دارد. بخش{' '}
+            <Link to="/learn" className="text-accent-strong underline-offset-4 hover:underline">
+              آشنایی با مهدویت
+            </Link>{' '}
+            از ساده‌ترین پرسش‌ها آغاز می‌شود و به بحث‌های کلامی و پژوهشی می‌رسد. واژه‌نامه و
+            دانستنی‌های تاریخی، ورودی‌های کوتاه‌تری برای همان مسیر فراهم می‌کنند.
           </p>
         </section>
 
@@ -108,6 +125,7 @@ export function About() {
             انجام می‌شود و ارجاع‌های ناقص، شناسه‌های تکراری و ساختارهای نامعتبر را می‌یابد.
           </p>
         </section>
+      </div>
       </div>
     </Container>
   )

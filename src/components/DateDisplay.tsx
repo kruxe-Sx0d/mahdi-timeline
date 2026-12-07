@@ -24,7 +24,7 @@ export function DateDisplay({
     <div className={cx('flex flex-col gap-1', className)}>
       <p className={cx('numeric font-medium text-ink', sizeClass)}>{formatDate(date)}</p>
       {reliability && reliability !== 'exact' && (
-        <p className="text-2xs text-unverified">{reliabilityLabels[reliability]}</p>
+        <p className="text-2xs text-warn">{reliabilityLabels[reliability]}</p>
       )}
     </div>
   )

@@ -1,12 +1,13 @@
-import { AlertTriangle, ArrowLeft, ArrowRight, CalendarDays, MapPin, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, MapPin, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 
-import { Badge, ConfidenceBadge, ReliabilityBadge, VerificationBadge } from '../components/Badge'
+import { Badge, ConfidenceBadge, ReliabilityBadge } from '../components/Badge'
 import { Container } from '../components/Container'
 import { PersonCard } from '../components/PersonCard'
 import { SourceList } from '../components/SourceList'
 import {
+  articlesForEvent,
   categoryById,
   chronologicallySortedEvents,
   eventById,
@@ -14,6 +15,7 @@ import {
   periodById,
   places,
   sourceById,
+  termById,
 } from '../data/index'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import {
@@ -49,6 +51,13 @@ export function EventDetail() {
     .map((id) => places.find((place) => place.id === id))
     .filter((place): place is NonNullable<typeof place> => Boolean(place))
 
+  const relatedArticles = articlesForEvent(event.id)
+  const relatedTerms = Array.from(
+    new Set(relatedArticles.flatMap((article) => article.relatedTerms)),
+  )
+    .map((id) => termById.get(id))
+    .filter((term): term is NonNullable<typeof term> => Boolean(term))
+
   const index = chronologicallySortedEvents.findIndex((entry) => entry.id === event.id)
   const previous = index > 0 ? chronologicallySortedEvents[index - 1] : undefined
   const next =
@@ -59,11 +68,11 @@ export function EventDetail() {
   return (
     <Container className="py-8 sm:py-12">
       <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-xs text-subtle">
-        <Link to="/" className="hover:text-gold-bright">
+        <Link to="/" className="hover:text-accent-strong">
           خانه
         </Link>
         <span aria-hidden>/</span>
-        <Link to="/timeline" className="hover:text-gold-bright">
+        <Link to="/timeline" className="hover:text-accent-strong">
           گاه‌شمار
         </Link>
         <span aria-hidden>/</span>
@@ -74,18 +83,17 @@ export function EventDetail() {
         <article>
           <header>
             <div className="flex flex-wrap items-center gap-2">
-              {category && <Badge tone="gold">{category.title}</Badge>}
+              {category && <Badge tone="accent">{category.title}</Badge>}
               {period && (
                 <Link
                   to={`/timeline?period=${period.id}`}
-                  className="rounded-pill border border-line px-2.5 py-1 text-2xs text-muted transition-colors hover:border-gold hover:text-gold-bright"
+                  className="rounded-pill border border-line px-2.5 py-1 text-2xs text-muted transition-colors hover:border-accent hover:text-accent-strong"
                 >
                   {period.title}
                 </Link>
               )}
               <ReliabilityBadge value={event.dateReliability} />
               <ConfidenceBadge value={event.confidence} />
-              <VerificationBadge value={event.verificationStatus} />
             </div>
 
             <h1 className="mt-4 text-3xl leading-[1.35] font-bold text-ink sm:text-4xl">{event.title}</h1>
@@ -94,25 +102,15 @@ export function EventDetail() {
                 {event.englishTitle}
               </p>
             )}
-            <p className="mt-3 numeric flex flex-wrap items-center gap-2 text-sm text-gold-bright">
+            <p className="mt-3 numeric flex flex-wrap items-center gap-2 text-sm text-accent-strong">
               <CalendarDays className="size-4" aria-hidden />
               {formatDate(event.dates)}
             </p>
           </header>
 
-          <p className="mt-6 border-s-2 border-gold ps-4 text-base leading-loose text-ink-2">
+          <p className="mt-6 border-s-2 border-accent ps-4 text-base leading-loose text-ink-2">
             {event.summary}
           </p>
-
-          {event.verificationStatus === 'needs_verification' && (
-            <div className="mt-6 flex gap-3 rounded-sm border border-unverified bg-surface p-4">
-              <AlertTriangle className="mt-0.5 size-5 shrink-0 text-unverified" aria-hidden />
-              <p className="text-sm leading-relaxed text-unverified">
-                اطلاعات تاریخی این رویداد در برابر منبعی که در این پژوهش بازبینی شده است، تأیید نشده
-                و برای مطالعه بیشتر نیازمند بازبینی است.
-              </p>
-            </div>
-          )}
 
           <Section title="توضیح تاریخی">
             <p>{event.description}</p>
@@ -160,9 +158,9 @@ export function EventDetail() {
             <Section title="مکان‌های مرتبط">
               <ul className="mt-1 grid gap-3 sm:grid-cols-2">
                 {relatedPlaces.map((place) => (
-                  <li key={place.id} className="rounded-lg border border-line bg-surface p-4">
+                  <li key={place.id} className="glass rounded-lg p-4">
                     <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-                      <MapPin className="size-4 text-gold" aria-hidden />
+                      <MapPin className="size-4 text-accent" aria-hidden />
                       {place.name}
                       <span className="font-latin text-2xs font-normal text-subtle" dir="ltr">
                         {place.englishName}
@@ -172,6 +170,40 @@ export function EventDetail() {
                   </li>
                 ))}
               </ul>
+            </Section>
+          )}
+
+          {relatedArticles.length > 0 && (
+            <Section title="برای مطالعه بیشتر">
+              <ul className="mt-1 grid gap-2">
+                {relatedArticles.map((article) => (
+                  <li key={article.id}>
+                    <Link
+                      to={`/learn/${article.id}`}
+                      className="glass group flex items-center justify-between gap-3 rounded-lg px-4 py-3 transition-colors hover:border-accent/40"
+                    >
+                      <span className="flex items-center gap-2 text-sm text-ink-2 group-hover:text-accent-strong">
+                        <BookOpen className="size-4 shrink-0 text-accent" aria-hidden />
+                        {article.title}
+                      </span>
+                      <ArrowLeft className="size-4 shrink-0 text-subtle" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {relatedTerms.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {relatedTerms.map((term) => (
+                    <Link
+                      key={term.id}
+                      to={`/glossary#term-${term.id}`}
+                      className="rounded-pill border border-line px-2.5 py-1 text-2xs text-muted transition-colors hover:border-accent/50 hover:text-accent-strong"
+                    >
+                      {term.term}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </Section>
           )}
 
@@ -185,13 +217,13 @@ export function EventDetail() {
             {previous ? (
               <Link
                 to={`/timeline/${previous.id}`}
-                className="group flex flex-col gap-1 rounded-lg border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+                className="group flex flex-col gap-1 glass rounded-lg p-4 transition-colors hover:border-line-strong"
               >
                 <span className="flex items-center gap-1 text-2xs text-subtle">
                   <ArrowRight className="size-3.5" aria-hidden />
                   رویداد پیشین
                 </span>
-                <span className="text-sm font-medium text-ink group-hover:text-gold-bright">
+                <span className="text-sm font-medium text-ink group-hover:text-accent-strong">
                   {previous.title}
                 </span>
                 <span className="numeric text-2xs text-subtle">{formatDate(previous.dates)}</span>
@@ -202,13 +234,13 @@ export function EventDetail() {
             {next && (
               <Link
                 to={`/timeline/${next.id}`}
-                className="group flex flex-col gap-1 rounded-lg border border-line bg-surface p-4 text-end transition-colors hover:border-line-strong sm:col-start-2"
+                className="group flex flex-col gap-1 glass rounded-lg p-4 text-end transition-colors hover:border-line-strong sm:col-start-2"
               >
                 <span className="flex items-center justify-end gap-1 text-2xs text-subtle">
                   رویداد بعدی
                   <ArrowLeft className="size-3.5" aria-hidden />
                 </span>
-                <span className="text-sm font-medium text-ink group-hover:text-gold-bright">{next.title}</span>
+                <span className="text-sm font-medium text-ink group-hover:text-accent-strong">{next.title}</span>
                 <span className="numeric text-2xs text-subtle">{formatDate(next.dates)}</span>
               </Link>
             )}
@@ -216,9 +248,9 @@ export function EventDetail() {
         </article>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
-          <section className="rounded-lg border border-line bg-surface p-5 shadow-card">
+          <section className="glass rounded-lg p-5">
             <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
-              <CalendarDays className="size-4 text-gold" aria-hidden />
+              <CalendarDays className="size-4 text-accent" aria-hidden />
               تاریخ‌گذاری
             </h2>
             <dl className="mt-3 space-y-2 text-sm">
@@ -242,7 +274,7 @@ export function EventDetail() {
 
             {event.dates.alternatives.length > 0 && (
               <div className="mt-4 border-t border-line pt-3">
-                <h3 className="text-xs font-medium text-gold-bright">تاریخ‌های جایگزین در منابع</h3>
+                <h3 className="text-xs font-medium text-accent-strong">تاریخ‌های جایگزین در منابع</h3>
                 <ul className="mt-2 space-y-2">
                   {event.dates.alternatives.map((alternative) => {
                     const source = alternative.sourceId ? sourceById.get(alternative.sourceId) : undefined
@@ -261,11 +293,10 @@ export function EventDetail() {
             )}
           </section>
 
-          <section className="rounded-lg border border-line bg-surface p-5">
+          <section className="glass rounded-lg p-5">
             <h2 className="text-sm font-bold text-ink">ارزیابی تاریخی</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               <ConfidenceBadge value={event.confidence} />
-              <VerificationBadge value={event.verificationStatus} />
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
               «اعتبار تاریخی» درباره میزان استناد رویداد در منابع است و با «اعتبار تاریخ» که به دقت
@@ -274,9 +305,9 @@ export function EventDetail() {
           </section>
 
           {relatedPeople.length > 0 && (
-            <section className="rounded-lg border border-line bg-surface p-5">
+            <section className="glass rounded-lg p-5">
               <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
-                <Users className="size-4 text-gold" aria-hidden />
+                <Users className="size-4 text-accent" aria-hidden />
                 افراد کلیدی
               </h2>
               <ul className="mt-3 space-y-1.5">
@@ -290,7 +321,7 @@ export function EventDetail() {
             </section>
           )}
 
-          <section className="rounded-lg border border-line bg-surface p-5">
+          <section className="glass rounded-lg p-5">
             <h2 className="text-sm font-bold text-ink">منابع پیوست</h2>
             <p className="mt-2 text-xs leading-relaxed text-muted">
               این رویداد به <span className="numeric text-ink-2">{event.sourceIds.length.toLocaleString('fa-IR')}</span>{' '}
@@ -298,7 +329,7 @@ export function EventDetail() {
             </p>
             <Link
               to="/sources"
-              className="mt-3 inline-flex items-center gap-1.5 text-xs text-gold-bright underline-offset-4 hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs text-accent-strong underline-offset-4 hover:underline"
             >
               کتاب‌شناسی کامل
               <ArrowLeft className="size-3.5" aria-hidden />

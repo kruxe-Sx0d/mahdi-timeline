@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
-import type { Confidence, DateReliability, VerificationStatus } from '../types/common'
-import { confidenceLabels, reliabilityLabels, verificationLabels } from '../utils/dateUtils'
+import type { Confidence, DateReliability } from '../types/common'
+import { confidenceLabels, reliabilityLabels } from '../utils/dateUtils'
 
-type Tone = 'neutral' | 'gold' | 'verified' | 'unverified' | 'disputed'
+type Tone = 'neutral' | 'accent' | 'positive' | 'warn' | 'dispute'
 
 const tones: Record<Tone, string> = {
   neutral: 'border-line bg-surface-2 text-muted',
-  gold: 'border-gold bg-gold-wash text-gold-bright',
-  verified: 'border-verified text-verified bg-surface-2',
-  unverified: 'border-unverified text-unverified bg-surface-2',
-  disputed: 'border-disputed text-disputed bg-surface-2',
+  accent: 'border-accent bg-accent-wash text-accent-strong',
+  positive: 'border-positive/40 bg-positive/10 text-positive',
+  warn: 'border-warn/40 bg-warn/10 text-warn',
+  dispute: 'border-dispute/40 bg-dispute/10 text-dispute',
 }
 
 export function Badge({
@@ -37,7 +37,7 @@ export function Badge({
 }
 
 export function ReliabilityBadge({ value }: { value: DateReliability }) {
-  const tone: Tone = value === 'exact' ? 'neutral' : value === 'disputed' ? 'disputed' : 'unverified'
+  const tone: Tone = value === 'exact' ? 'neutral' : value === 'disputed' ? 'dispute' : 'warn'
   return (
     <Badge tone={tone}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden />
@@ -47,23 +47,14 @@ export function ReliabilityBadge({ value }: { value: DateReliability }) {
 }
 
 export function ConfidenceBadge({ value }: { value: Confidence }) {
-  const tone: Tone = value === 'well-documented' ? 'verified' : value === 'disputed' ? 'disputed' : 'neutral'
+  const tone: Tone =
+    value === 'well-documented' ? 'positive' : value === 'disputed' ? 'dispute' : 'neutral'
   return <Badge tone={tone}>{confidenceLabels[value]}</Badge>
 }
 
-export function VerificationBadge({ value }: { value: VerificationStatus }) {
-  return (
-    <Badge tone={value === 'verified' ? 'verified' : 'unverified'}>
-      {value === 'verified' ? (
-        <svg viewBox="0 0 16 16" className="size-3" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ) : (
-        <svg viewBox="0 0 16 16" className="size-3" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M8 3v6.5M8 12.5v.5" strokeLinecap="round" />
-        </svg>
-      )}
-      {verificationLabels[value]}
-    </Badge>
-  )
+/** Small label used on learning material. */
+export function LevelBadge({ level }: { level: 'beginner' | 'intermediate' | 'advanced' }) {
+  const tone: Tone = level === 'beginner' ? 'positive' : level === 'intermediate' ? 'accent' : 'neutral'
+  const label = level === 'beginner' ? 'مقدماتی' : level === 'intermediate' ? 'متوسط' : 'پیشرفته'
+  return <Badge tone={tone}>{label}</Badge>
 }

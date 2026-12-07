@@ -1,7 +1,7 @@
 import type { DatedFact } from '../types/common'
 import type { Person } from '../types/person'
 import { formatDate, toPersianDigits } from '../utils/dateUtils'
-import { Badge, VerificationBadge } from './Badge'
+import { Badge } from './Badge'
 
 const dateLabels: Record<keyof Person['dates'], string> = {
   birth: 'زاده',
@@ -16,7 +16,7 @@ function DateRow({ label, fact }: { label: string; fact: DatedFact }) {
       <dt className="text-2xs text-subtle">{label}</dt>
       <dd className="numeric text-xs text-ink-2">{formatDate(fact)}</dd>
       {fact.reliability !== 'exact' && (
-        <span className="text-2xs text-unverified">
+        <span className="text-2xs text-warn">
           {fact.reliability === 'disputed' ? 'مورد اختلاف' : fact.reliability === 'approximate' ? 'تقریبی' : 'نامشخص'}
         </span>
       )}
@@ -30,7 +30,7 @@ export function PersonCard({ person }: { person: Person }) {
     .filter((entry): entry is { key: keyof Person['dates']; fact: DatedFact } => Boolean(entry.fact))
 
   return (
-    <article className="rounded-lg border border-line bg-surface p-5">
+    <article className="glass rounded-lg p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="text-base font-bold text-ink">{person.name}</h3>
@@ -38,12 +38,9 @@ export function PersonCard({ person }: { person: Person }) {
             {person.englishName}
           </p>
         </div>
-        {person.verificationStatus === 'needs_verification' && (
-          <VerificationBadge value={person.verificationStatus} />
-        )}
       </div>
 
-      <p className="mt-2 text-xs leading-relaxed text-gold-bright">{person.role}</p>
+      <p className="mt-2 text-xs leading-relaxed text-accent-strong">{person.role}</p>
 
       {person.alternativeNames.length > 0 && (
         <p className="mt-2 text-2xs text-subtle">همچنین: {person.alternativeNames.join('، ')}</p>
@@ -61,7 +58,7 @@ export function PersonCard({ person }: { person: Person }) {
 
       {person.dates.birth?.alternatives && person.dates.birth.alternatives.length > 0 && (
         <div className="mt-3">
-          <Badge tone="unverified">تاریخ تولد مورد اختلاف</Badge>
+          <Badge tone="warn">تاریخ تولد مورد اختلاف</Badge>
           <ul className="mt-2 space-y-1 text-2xs text-subtle">
             {person.dates.birth.alternatives.map((alternative) => (
               <li key={alternative.label}>
@@ -77,7 +74,7 @@ export function PersonCard({ person }: { person: Person }) {
 
       {person.dates.death?.alternatives && person.dates.death.alternatives.length > 0 && (
         <div className="mt-3">
-          <Badge tone="unverified">تاریخ درگذشت مورد اختلاف</Badge>
+          <Badge tone="warn">تاریخ درگذشت مورد اختلاف</Badge>
           <ul className="mt-2 space-y-1 text-2xs text-subtle">
             {person.dates.death.alternatives.map((alternative) => (
               <li key={alternative.label}>

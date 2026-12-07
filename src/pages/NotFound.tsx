@@ -8,7 +8,7 @@ export function NotFound() {
 
   return (
     <Container size="md" className="py-24">
-      <p className="numeric text-sm tracking-[0.2em] text-gold-bright">404</p>
+      <p className="numeric text-sm tracking-[0.2em] text-accent-strong">404</p>
       <h1 className="mt-3 text-3xl font-bold text-ink">این صفحه در آرشیو نیست</h1>
       <p className="mt-4 max-w-lg text-base leading-loose text-muted">
         نشانی واردشده به هیچ رویداد یا بخشی از این پروژه اشاره نمی‌کند. می‌توانید از گاه‌شمار شروع
@@ -17,7 +17,7 @@ export function NotFound() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           to="/timeline"
-          className="rounded-sm bg-gold px-5 py-2.5 text-sm font-medium text-page transition-colors hover:bg-gold-bright"
+          className="rounded-sm bg-accent px-5 py-2.5 text-sm font-medium text-page transition-colors hover:bg-accent-strong"
         >
           گاه‌شمار رویدادها
         </Link>
