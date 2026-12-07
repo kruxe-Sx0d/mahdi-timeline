@@ -3,59 +3,76 @@
 @import '@fontsource-variable/inter/index.css';
 
 /*
-  Mahdi Timeline design tokens.
-  Two themes share one semantic palette: a deep ink-navy page with a muted gold
-  accent for the archive, and a warm paper light theme for reading.
+  Mahdi Timeline — warm green glass.
+  Deep forest surfaces, translucent sage glass and a soft natural accent.
+  Both themes share one semantic palette; components use the semantic tokens
+  only, so the light theme never needs its own class names.
 */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #0b0f16;
-  --page-deep: #080b11;
-  --surface: #101722;
-  --surface-2: #151e2b;
-  --surface-3: #1c2836;
-  --line: #22303f;
-  --line-strong: #33455a;
-  --ink: #f0ebdf;
-  --ink-2: #d8d2c6;
-  --muted: #9dabb8;
-  --subtle: #7f8d9c;
-  --gold: #c9a227;
-  --gold-bright: #e6c56a;
-  --gold-deep: #8b6c1c;
-  --gold-wash: rgb(201 162 39 / 0.12);
-  --verified: #72b894;
-  --unverified: #d79a4e;
-  --disputed: #d08a8a;
-  --focus: #8ec2ff;
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -30px rgb(0 0 0 / 0.9);
-  --shadow-raise: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 26px 60px -30px rgb(0 0 0 / 0.95);
+  --page: #07130f;
+  --page-deep: #050f0c;
+  --surface-solid: #103126;
+  --surface: rgb(24 52 42 / 0.58);
+  --surface-2: rgb(34 68 54 / 0.62);
+  --surface-3: rgb(44 82 65 / 0.66);
+  --glass: linear-gradient(155deg, rgb(170 225 190 / 0.09), rgb(16 40 31 / 0.62));
+  --glass-border: rgb(180 228 200 / 0.16);
+  --glass-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 26px 60px -38px rgb(0 0 0 / 0.9);
+  --line: rgb(168 214 186 / 0.14);
+  --line-strong: rgb(178 226 196 / 0.3);
+  --ink: #f1f7ed;
+  --ink-2: #d8e8da;
+  --muted: #a5bcab;
+  --subtle: #82998a;
+  --accent: #7fd0a2;
+  --accent-strong: #aae7bf;
+  --accent-deep: #2f6b4c;
+  --accent-wash: rgb(127 208 162 / 0.14);
+  --positive: #8bd7aa;
+  --warn: #dfc07a;
+  --dispute: #e2a48e;
+  --focus: #aae7bf;
+  --shadow-card: var(--glass-shadow);
+  --shadow-raise:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 28px 70px -34px rgb(0 0 0 / 0.95);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --page: #f7f4ec;
-  --page-deep: #efeadd;
-  --surface: #fffdf8;
-  --surface-2: #f4efe3;
-  --surface-3: #ece5d6;
-  --line: #e0d8c7;
-  --line-strong: #c9bfa9;
-  --ink: #1a2330;
-  --ink-2: #303c4b;
-  --muted: #5c6774;
-  --subtle: #6d7885;
-  --gold: #8a6a14;
-  --gold-bright: #a5811f;
-  --gold-deep: #6d530f;
-  --gold-wash: rgb(138 106 20 / 0.1);
-  --verified: #2f7a56;
-  --unverified: #a5611c;
-  --disputed: #a24848;
-  --focus: #1f5fa8;
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 36px -32px rgb(52 40 12 / 0.4);
-  --shadow-raise: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 26px 50px -30px rgb(52 40 12 / 0.35);
+  --page: #f4f6ea;
+  --page-deep: #e9efdd;
+  --surface-solid: #fbfdf7;
+  --surface: rgb(255 255 252 / 0.64);
+  --surface-2: rgb(255 255 252 / 0.84);
+  --surface-3: rgb(240 247 236 / 0.9);
+  --glass: linear-gradient(155deg, rgb(255 255 255 / 0.82), rgb(231 244 233 / 0.55));
+  --glass-border: rgb(22 78 51 / 0.13);
+  --glass-shadow:
+    0 1px 0 rgb(255 255 255 / 0.85) inset,
+    0 20px 46px -36px rgb(18 48 32 / 0.45);
+  --line: rgb(22 78 51 / 0.15);
+  --line-strong: rgb(22 78 51 / 0.32);
+  --ink: #102419;
+  --ink-2: #1e3a2a;
+  --muted: #486250;
+  --subtle: #5d7358;
+  --accent: #1f6b47;
+  --accent-strong: #175539;
+  --accent-deep: #0f3d29;
+  --accent-wash: rgb(31 107 71 / 0.1);
+  --positive: #1d6d48;
+  --warn: #8a6a1f;
+  --dispute: #9d4f3a;
+  --focus: #175539;
+  --shadow-card: var(--glass-shadow);
+  --shadow-raise:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 24px 50px -32px rgb(18 48 32 / 0.35);
 }
 
 @theme {
@@ -73,16 +90,16 @@
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
-  --color-gold: var(--gold);
-  --color-gold-bright: var(--gold-bright);
-  --color-gold-deep: var(--gold-deep);
-  --color-gold-wash: var(--gold-wash);
-  --color-verified: var(--verified);
-  --color-unverified: var(--unverified);
-  --color-disputed: var(--disputed);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-wash: var(--accent-wash);
+  --color-positive: var(--positive);
+  --color-warn: var(--warn);
+  --color-dispute: var(--dispute);
 
   --text-2xs: 0.6875rem;
-  --text-display: clamp(2.1rem, 1.15rem + 3.6vw, 3.75rem);
+  --text-display: clamp(2.1rem, 1.15rem + 3.4vw, 3.6rem);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -111,28 +128,40 @@ html {
 body {
   min-height: 100svh;
   overflow-x: hidden;
-  line-height: 1.75;
+  line-height: 1.85;
+  background-image:
+    radial-gradient(60% 48% at 82% -4%, rgb(127 208 162 / 0.16), transparent 62%),
+    radial-gradient(55% 45% at 8% 4%, rgb(168 214 186 / 0.1), transparent 60%),
+    radial-gradient(70% 60% at 50% 108%, rgb(47 107 76 / 0.16), transparent 65%);
+  background-attachment: fixed;
+}
+
+:root[data-theme='light'] body {
+  background-image:
+    radial-gradient(60% 48% at 82% -4%, rgb(31 107 71 / 0.1), transparent 62%),
+    radial-gradient(55% 45% at 8% 4%, rgb(138 176 120 / 0.12), transparent 60%),
+    radial-gradient(70% 60% at 50% 108%, rgb(31 107 71 / 0.08), transparent 65%);
 }
 
 h1,
 h2,
 h3,
 h4 {
-  line-height: 1.4;
+  line-height: 1.45;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 ::selection {
-  background: rgb(201 162 39 / 0.32);
+  background: rgb(127 208 162 / 0.3);
   color: var(--ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .numeric {
@@ -141,35 +170,88 @@ h4 {
   font-feature-settings: 'ss01';
 }
 
-/* A quiet gold wash behind the home hero and inner page headers. */
-.archive-glow {
-  background:
-    radial-gradient(58% 52% at 78% 6%, rgb(201 162 39 / 0.16) 0%, transparent 68%),
-    radial-gradient(70% 60% at 12% 0%, rgb(88 122 160 / 0.1) 0%, transparent 70%);
+/* ---------- glass system ---------- */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
-:root[data-theme='light'] .archive-glow {
-  background:
-    radial-gradient(58% 52% at 78% 6%, rgb(201 162 39 / 0.18) 0%, transparent 68%),
-    radial-gradient(70% 60% at 12% 0%, rgb(88 122 160 / 0.08) 0%, transparent 70%);
+/* Solid fallback where backdrop filters are unsupported. */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .glass {
+    background: var(--surface-solid);
+  }
 }
 
-.paper-grid {
+/* The hero light: layered green glows behind the glass. */
+.aurora {
+  background:
+    radial-gradient(42% 46% at 78% 10%, rgb(127 208 162 / 0.26), transparent 70%),
+    radial-gradient(48% 50% at 16% 4%, rgb(168 214 186 / 0.16), transparent 70%),
+    radial-gradient(60% 48% at 52% 100%, rgb(47 107 76 / 0.28), transparent 72%);
+}
+
+:root[data-theme='light'] .aurora {
+  background:
+    radial-gradient(42% 46% at 78% 10%, rgb(31 107 71 / 0.16), transparent 70%),
+    radial-gradient(48% 50% at 16% 4%, rgb(138 176 120 / 0.18), transparent 70%),
+    radial-gradient(60% 48% at 52% 100%, rgb(31 107 71 / 0.12), transparent 72%);
+}
+
+.glass-grid {
   background-image:
     linear-gradient(to left, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  opacity: 0.16;
-  mask-image: linear-gradient(to bottom, black, transparent 80%);
+  background-size: 84px 84px;
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
+
+/* ---------- long-form reading ---------- */
 
 .prose-fa p {
   color: var(--ink-2);
-  line-height: 2;
+  line-height: 2.05;
+}
+
+.article-prose {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+}
+
+.article-prose p {
+  color: var(--ink-2);
+  line-height: 2.15;
+  margin: 0;
+}
+
+.article-prose h2 {
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .article-prose {
+    font-size: 1.0938rem;
+  }
+
+  .article-prose h2 {
+    font-size: 1.4375rem;
+  }
 }
 
 .rail {
-  background: linear-gradient(to bottom, transparent, var(--line-strong) 6%, var(--line-strong) 94%, transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--line-strong) 6%,
+    var(--line-strong) 94%,
+    transparent
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

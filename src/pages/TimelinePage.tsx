@@ -85,7 +85,7 @@ export function TimelinePage() {
   return (
     <Container className="py-10 sm:py-14">
       <header className="max-w-3xl">
-        <p className="text-xs font-medium tracking-[0.18em] text-gold-bright uppercase">
+        <p className="text-xs font-medium tracking-[0.18em] text-accent-strong uppercase">
           گاه‌شمار تعاملی
         </p>
         <h1 className="mt-3 text-3xl leading-snug font-bold text-ink sm:text-4xl">
@@ -122,7 +122,7 @@ export function TimelinePage() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="rounded-sm bg-gold px-4 py-2 text-sm font-medium text-page transition-colors hover:bg-gold-bright"
+                className="rounded-sm bg-accent px-4 py-2 text-sm font-medium text-page transition-colors hover:bg-accent-strong"
               >
                 پاک کردن فیلترها
               </button>

@@ -18,7 +18,7 @@ export function Timeline({ groups }: { groups: TimelineGroupData[] }) {
         <section key={period.id} id={period.id} aria-labelledby={`heading-${period.id}`} className="scroll-mt-24">
           <div className="flex flex-col gap-2 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="numeric text-xs tracking-wide text-gold-bright">
+              <p className="numeric text-xs tracking-wide text-accent-strong">
                 {period.hijriRange} / {period.gregorianRange}
               </p>
               <h2 id={`heading-${period.id}`} className="mt-1.5 text-xl font-bold text-ink sm:text-2xl">
@@ -41,7 +41,7 @@ export function Timeline({ groups }: { groups: TimelineGroupData[] }) {
                 <li key={event.id} className="relative">
                   <span
                     aria-hidden
-                    className="absolute top-7 -start-[calc(1.5rem+5px)] size-2.5 rounded-full border-2 border-gold bg-page"
+                    className="absolute top-7 -start-[calc(1.5rem+5px)] size-2.5 rounded-full border-2 border-accent bg-page"
                   />
                   <EventCard event={event} order={index + 1} />
                 </li>
@@ -82,7 +82,7 @@ export function PeriodJumpLinks({ groups }: { groups: TimelineGroupData[] }) {
         <Link
           key={period.id}
           to={`#${period.id}`}
-          className="rounded-pill border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-gold hover:text-gold-bright"
+          className="rounded-pill border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-accent-strong"
         >
           {period.title}
           <span className="numeric ms-2 text-subtle">{formatCount(events.length)}</span>

@@ -8,9 +8,12 @@ import { Container } from './Container'
 
 const links = [
   { to: '/', label: 'خانه', end: true },
+  { to: '/learn', label: 'آشنایی', end: false },
   { to: '/timeline', label: 'گاه‌شمار', end: false },
+  { to: '/facts', label: 'دانستنی‌ها', end: false },
+  { to: '/glossary', label: 'واژه‌نامه', end: false },
   { to: '/sources', label: 'منابع', end: false },
-  { to: '/about', label: 'درباره پروژه', end: false },
+  { to: '/about', label: 'درباره', end: false },
 ]
 
 function Brand() {
@@ -18,10 +21,10 @@ function Brand() {
     <Link to="/" className="group flex items-center gap-3 rounded-sm">
       <span
         aria-hidden
-        className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-gold"
+        className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-accent"
       >
-        <span className="absolute inset-x-0 top-1/2 h-px bg-gold opacity-40" />
-        <span className="size-2 rounded-full bg-gold" />
+        <span className="absolute inset-x-0 top-1/2 h-px bg-accent opacity-40" />
+        <span className="size-2 rounded-full bg-accent" />
       </span>
       <span className="flex flex-col gap-0.5 leading-tight">
         <span className="text-base font-bold text-ink">گاه‌شمار مهدویت</span>
@@ -38,7 +41,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page">
+    <header className="glass sticky top-0 z-50 rounded-none border-x-0 border-t-0 border-b border-line/60">
       <Container className="flex h-16 items-center justify-between gap-3">
         <Brand />
 
@@ -52,7 +55,7 @@ export function Nav() {
                 cx(
                   'rounded-sm px-3 py-2 text-sm transition-colors',
                   isActive
-                    ? 'bg-surface-2 font-medium text-gold-bright'
+                    ? 'bg-surface-2 font-medium text-accent-strong'
                     : 'text-muted hover:bg-surface-2 hover:text-ink',
                 )
               }
@@ -86,7 +89,7 @@ export function Nav() {
       </Container>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-line bg-page md:hidden">
+        <div id="mobile-nav" className="border-t border-line/60 bg-page/90 backdrop-blur-xl md:hidden">
           <Container className="py-3">
             <nav aria-label="ناوبری موبایل" className="flex flex-col">
               {links.map((link) => (
@@ -98,7 +101,7 @@ export function Nav() {
                   className={({ isActive }) =>
                     cx(
                       'rounded-sm px-3 py-3 text-base',
-                      isActive ? 'bg-surface-2 font-medium text-gold-bright' : 'text-ink-2 hover:bg-surface-2',
+                      isActive ? 'bg-surface-2 font-medium text-accent-strong' : 'text-ink-2 hover:bg-surface-2',
                     )
                   }
                 >

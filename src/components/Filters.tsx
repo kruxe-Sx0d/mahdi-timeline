@@ -10,7 +10,7 @@ const reliabilityOptions = Object.keys(reliabilityLabels) as DateReliability[]
 const confidenceOptions = Object.keys(confidenceLabels) as Confidence[]
 
 const selectClass =
-  'h-11 w-full appearance-none rounded-sm border border-line bg-surface ps-3 pe-8 text-start text-sm text-ink-2 transition-colors hover:border-line-strong'
+  'h-11 w-full appearance-none glass rounded-sm ps-3 pe-8 text-start text-sm text-ink-2 transition-colors hover:border-line-strong'
 
 const labelClass = 'mb-1.5 block text-2xs font-medium text-subtle'
 
@@ -30,7 +30,7 @@ export function Filters({
   const active = activeFilterCount(filters)
 
   return (
-    <div className="rounded-lg border border-line bg-surface p-4 shadow-card sm:p-5">
+    <div className="glass rounded-lg p-4 shadow-card sm:p-5">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))]">
         <div>
           <label htmlFor="timeline-search" className={labelClass}>
@@ -47,7 +47,7 @@ export function Filters({
               value={filters.query}
               onChange={(event) => onChange({ query: event.target.value })}
               placeholder="مثلاً «غیبت صغری» یا «حسین بن روح»"
-              className="h-11 w-full rounded-sm border border-line bg-surface-2 ps-10 pe-9 text-sm text-ink placeholder:text-subtle"
+              className="h-11 w-full glass rounded-sm-2 ps-10 pe-9 text-sm text-ink placeholder:text-subtle"
               autoComplete="off"
             />
             {filters.query !== '' && (
@@ -175,12 +175,12 @@ export function Filters({
           disabled={active === 0}
           className={cx(
             'inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs transition-colors',
-            active === 0 ? 'cursor-default text-subtle' : 'text-gold-bright hover:bg-gold-wash',
+            active === 0 ? 'cursor-default text-subtle' : 'text-accent-strong hover:bg-accent-wash',
           )}
         >
           پاک کردن فیلترها
           {active > 0 && (
-            <span className="numeric rounded-pill bg-gold-wash px-1.5">
+            <span className="numeric rounded-pill bg-accent-wash px-1.5">
               ({active.toLocaleString('fa-IR')})
             </span>
           )}
