@@ -1,0 +1,288 @@
+import type {
+  Confidence,
+  DatePrecision,
+  DateReliability,
+  HistoricalDate,
+  SourceType,
+  VerificationStatus,
+} from '../types/common'
+import type { HistoricalEvent } from '../types/event'
+import type { Person } from '../types/person'
+import type { Source } from '../types/source'
+import type { Datasets } from '../data/index'
+
+const PRECISIONS: DatePrecision[] = ['day', 'month', 'year', 'range', 'century', 'unknown']
+const RELIABILITIES: DateReliability[] = ['exact', 'approximate', 'disputed', 'unknown']
+const CONFIDENCES: Confidence[] = ['well-documented', 'traditionally-reported', 'disputed', 'uncertain']
+const VERIFICATIONS: VerificationStatus[] = ['verified', 'needs_verification']
+const SOURCE_TYPES: SourceType[] = ['primary', 'classical', 'academic', 'encyclopedia']
+const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+export interface ValidationResult {
+  errors: string[]
+  warnings: string[]
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+function validateUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+interface DateContext {
+  errors: string[]
+  warnings: string[]
+  sourceIds: Set<string>
+}
+
+function validateDate(date: HistoricalDate, path: string, ctx: DateContext): void {
+  const where = `${path}.dates`
+  if (typeof date !== 'object' || date === null) {
+    ctx.errors.push(`${where}: missing date object`)
+    return
+  }
+  if (date.hijri !== null && typeof date.hijri !== 'string') {
+    ctx.errors.push(`${where}.hijri: must be a string or null`)
+  }
+  if (date.gregorian !== null && typeof date.gregorian !== 'string') {
+    ctx.errors.push(`${where}.gregorian: must be a string or null`)
+  }
+  if (!PRECISIONS.includes(date.precision)) {
+    ctx.errors.push(`${where}.precision: invalid value "${String(date.precision)}"`)
+  }
+  if (date.sortYear !== null) {
+    if (typeof date.sortYear !== 'number' || !Number.isFinite(date.sortYear)) {
+      ctx.errors.push(`${where}.sortYear: must be a number or null`)
+    } else if (date.sortYear < 600 || date.sortYear > 2200) {
+      ctx.errors.push(`${where}.sortYear: ${date.sortYear} is outside the supported range`)
+    }
+    if (!date.hijri && !date.gregorian) {
+      ctx.errors.push(`${where}: sortYear is set but no hijri/gregorian date is provided`)
+    }
+  }
+  if (!Array.isArray(date.alternatives)) {
+    ctx.errors.push(`${where}.alternatives: must be an array`)
+  } else {
+    date.alternatives.forEach((alternative, index) => {
+      const altPath = `${where}.alternatives[${index}]`
+      if (!isNonEmptyString(alternative.label)) {
+        ctx.errors.push(`${altPath}.label: required`)
+      }
+      if (alternative.sourceId && !ctx.sourceIds.has(alternative.sourceId)) {
+        ctx.errors.push(`${altPath}.sourceId: unknown source "${alternative.sourceId}"`)
+      }
+    })
+  }
+  if (date.precision === 'unknown') {
+    if (date.sortYear !== null) {
+      ctx.errors.push(`${where}: unknown precision must not carry a sortYear`)
+    }
+    if (date.hijri !== null || date.gregorian !== null) {
+      ctx.errors.push(`${where}: unknown precision must not carry a displayed date`)
+    }
+  }
+}
+
+function validateDatedFact(
+  fact: HistoricalDate & { reliability: DateReliability },
+  path: string,
+  ctx: DateContext,
+): void {
+  validateDate(fact, path, ctx)
+  if (!RELIABILITIES.includes(fact.reliability)) {
+    ctx.errors.push(`${path}.dates.reliability: invalid value "${String(fact.reliability)}"`)
+  }
+}
+
+/** Checks structure and integrity of every dataset. `needs_verification` is valid, not an error. */
+export function validateDatasets(data: Datasets): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+
+  for (const [name, list] of Object.entries(data)) {
+    if (!Array.isArray(list) || list.length === 0) {
+      errors.push(`dataset "${name}" is empty or not an array`)
+    }
+  }
+  if (errors.length > 0) return { errors, warnings }
+
+  const periodIds = new Set(data.periods.map((period) => period.id))
+  const categoryIds = new Set(data.categories.map((category) => category.id))
+  const personIds = new Set(data.people.map((person) => person.id))
+  const placeIds = new Set(data.places.map((place) => place.id))
+  const sourceIds = new Set(data.sources.map((source) => source.id))
+  const eventIds = new Set(data.events.map((event) => event.id))
+  const ctx: DateContext = { errors, warnings, sourceIds }
+
+  const duplicates = (items: Array<{ id: string }>, label: string) => {
+    const seen = new Set<string>()
+    for (const item of items) {
+      if (seen.has(item.id)) errors.push(`duplicate id "${item.id}" in ${label}`)
+      seen.add(item.id)
+    }
+  }
+
+  duplicates(data.events, 'events')
+  duplicates(data.people, 'people')
+  duplicates(data.places, 'places')
+  duplicates(data.periods, 'periods')
+  duplicates(data.categories, 'categories')
+  duplicates(data.sources, 'sources')
+
+  for (const period of data.periods) {
+    if (!ID_PATTERN.test(period.id)) errors.push(`period "${period.id}": id must be kebab-case`)
+    if (!isNonEmptyString(period.title)) errors.push(`period "${period.id}": title required`)
+    if (typeof period.order !== 'number') errors.push(`period "${period.id}": order must be a number`)
+    if (typeof period.startYear !== 'number' || typeof period.endYear !== 'number') {
+      errors.push(`period "${period.id}": startYear/endYear must be numbers`)
+    } else if (period.startYear > period.endYear) {
+      errors.push(`period "${period.id}": startYear is after endYear`)
+    }
+  }
+  const orderValues = data.periods.map((period) => period.order)
+  if (new Set(orderValues).size !== orderValues.length) errors.push('periods: order values must be unique')
+
+  for (const category of data.categories) {
+    if (!ID_PATTERN.test(category.id)) errors.push(`category "${category.id}": id must be kebab-case`)
+    if (!isNonEmptyString(category.title)) errors.push(`category "${category.id}": title required`)
+  }
+
+  for (const source of data.sources) {
+    const path = `source "${source.id}"`
+    if (!ID_PATTERN.test(source.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(source.title)) errors.push(`${path}: title required`)
+    if (!isNonEmptyString(source.author)) errors.push(`${path}: author required`)
+    if (!SOURCE_TYPES.includes(source.type)) errors.push(`${path}: invalid type "${String(source.type)}"`)
+    if (!VERIFICATIONS.includes(source.verificationStatus)) {
+      errors.push(`${path}: invalid verificationStatus "${String(source.verificationStatus)}"`)
+    }
+    if (source.url !== undefined && source.url !== null && source.url !== '') {
+      if (!validateUrl(source.url)) errors.push(`${path}: malformed url "${source.url}"`)
+      if (source.verificationStatus === 'verified' && !source.url) {
+        errors.push(`${path}: verified source is expected to carry a checked url`)
+      }
+    }
+    if (!isNonEmptyString(source.scope)) errors.push(`${path}: scope required`)
+  }
+
+  for (const place of data.places) {
+    const path = `place "${place.id}"`
+    if (!ID_PATTERN.test(place.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(place.name)) errors.push(`${path}: name required`)
+    if (!isNonEmptyString(place.description)) errors.push(`${path}: description required`)
+    if (!isNonEmptyString(place.historicalRelevance)) errors.push(`${path}: historicalRelevance required`)
+    if (!Array.isArray(place.sourceIds) || place.sourceIds.length === 0) {
+      errors.push(`${path}: at least one sourceId is required`)
+    } else {
+      for (const sourceId of place.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+    if (!VERIFICATIONS.includes(place.verificationStatus)) {
+      errors.push(`${path}: invalid verificationStatus`)
+    }
+  }
+
+  for (const person of data.people as Person[]) {
+    const path = `person "${person.id}"`
+    if (!ID_PATTERN.test(person.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(person.name)) errors.push(`${path}: name required`)
+    if (!isNonEmptyString(person.englishName)) errors.push(`${path}: englishName required`)
+    if (!Array.isArray(person.alternativeNames)) errors.push(`${path}: alternativeNames must be an array`)
+    if (!isNonEmptyString(person.role)) errors.push(`${path}: role required`)
+    if (!isNonEmptyString(person.biography)) errors.push(`${path}: biography required`)
+    if (!VERIFICATIONS.includes(person.verificationStatus)) {
+      errors.push(`${path}: invalid verificationStatus`)
+    }
+    if (!Array.isArray(person.sourceIds) || person.sourceIds.length === 0) {
+      errors.push(`${path}: at least one sourceId is required`)
+    } else {
+      for (const sourceId of person.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+    if (person.relatedEvents) {
+      for (const eventId of person.relatedEvents) {
+        if (!eventIds.has(eventId)) errors.push(`${path}: unknown relatedEvents entry "${eventId}"`)
+      }
+    }
+    const dates = person.dates ?? {}
+    for (const key of ['birth', 'death', 'deputyshipStart', 'deputyshipEnd'] as const) {
+      const fact = dates[key]
+      if (fact) validateDatedFact(fact, `${path}.${key}`, ctx)
+    }
+    if (Object.keys(dates).length === 0) {
+      warnings.push(`${path}: no dates recorded`)
+    }
+  }
+
+  for (const event of data.events as HistoricalEvent[]) {
+    const path = `event "${event.id}"`
+    if (!ID_PATTERN.test(event.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(event.title)) errors.push(`${path}: title required`)
+    if (!isNonEmptyString(event.summary)) errors.push(`${path}: summary required`)
+    if (!isNonEmptyString(event.description)) errors.push(`${path}: description required`)
+    if (!periodIds.has(event.period)) errors.push(`${path}: unknown period "${event.period}"`)
+    if (!categoryIds.has(event.category)) errors.push(`${path}: unknown category "${event.category}"`)
+    if (!RELIABILITIES.includes(event.dateReliability)) {
+      errors.push(`${path}: invalid dateReliability "${String(event.dateReliability)}"`)
+    }
+    if (!CONFIDENCES.includes(event.confidence)) {
+      errors.push(`${path}: invalid confidence "${String(event.confidence)}"`)
+    }
+    if (!VERIFICATIONS.includes(event.verificationStatus)) {
+      errors.push(`${path}: invalid verificationStatus "${String(event.verificationStatus)}"`)
+    }
+    validateDate(event.dates, path, ctx)
+    if (event.dateReliability === 'unknown' && event.dates.precision !== 'unknown') {
+      errors.push(`${path}: unknown dateReliability requires unknown precision`)
+    }
+    if (!Array.isArray(event.relatedPeople)) {
+      errors.push(`${path}: relatedPeople must be an array`)
+    } else {
+      for (const personId of event.relatedPeople) {
+        if (!personIds.has(personId)) errors.push(`${path}: unknown person "${personId}"`)
+      }
+    }
+    if (!Array.isArray(event.relatedLocations)) {
+      errors.push(`${path}: relatedLocations must be an array`)
+    } else {
+      for (const placeId of event.relatedLocations) {
+        if (!placeIds.has(placeId)) errors.push(`${path}: unknown location "${placeId}"`)
+      }
+    }
+    if (!Array.isArray(event.sourceIds) || event.sourceIds.length === 0) {
+      errors.push(`${path}: at least one source reference is required`)
+    } else {
+      for (const sourceId of event.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+    if (event.verificationStatus === 'needs_verification') {
+      warnings.push(`${path}: marked needs_verification`)
+    }
+  }
+
+  const eventsWithPeriod = new Set(data.events.map((event) => event.period))
+  for (const period of data.periods) {
+    if (!eventsWithPeriod.has(period.id)) warnings.push(`period "${period.id}" has no events`)
+  }
+
+  const usedSources = new Set<string>([
+    ...data.events.flatMap((event) => event.sourceIds),
+    ...data.people.flatMap((person) => person.sourceIds),
+    ...data.places.flatMap((place) => place.sourceIds),
+  ])
+  for (const source of data.sources as Source[]) {
+    if (!usedSources.has(source.id)) warnings.push(`source "${source.id}" is not referenced anywhere`)
+  }
+
+  return { errors, warnings }
+}
