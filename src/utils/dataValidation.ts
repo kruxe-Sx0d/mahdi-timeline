@@ -6,6 +6,7 @@ import type {
   SourceType,
   VerificationStatus,
 } from '../types/common'
+import type { Article, ArticleCategory, ContentLevel, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
 import type { Person } from '../types/person'
 import type { Source } from '../types/source'
@@ -16,6 +17,8 @@ const RELIABILITIES: DateReliability[] = ['exact', 'approximate', 'disputed', 'u
 const CONFIDENCES: Confidence[] = ['well-documented', 'traditionally-reported', 'disputed', 'uncertain']
 const VERIFICATIONS: VerificationStatus[] = ['verified', 'needs_verification']
 const SOURCE_TYPES: SourceType[] = ['primary', 'classical', 'academic', 'encyclopedia']
+const ARTICLE_CATEGORIES: ArticleCategory[] = ['foundations', 'background', 'scholarship']
+const CONTENT_LEVELS: ContentLevel[] = ['beginner', 'intermediate', 'advanced']
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export interface ValidationResult {
@@ -119,6 +122,8 @@ export function validateDatasets(data: Datasets): ValidationResult {
   const placeIds = new Set(data.places.map((place) => place.id))
   const sourceIds = new Set(data.sources.map((source) => source.id))
   const eventIds = new Set(data.events.map((event) => event.id))
+  const articleIds = new Set(data.articles.map((article) => article.id))
+  const termIds = new Set(data.glossary.map((term) => term.id))
   const ctx: DateContext = { errors, warnings, sourceIds }
 
   const duplicates = (items: Array<{ id: string }>, label: string) => {
@@ -135,6 +140,9 @@ export function validateDatasets(data: Datasets): ValidationResult {
   duplicates(data.periods, 'periods')
   duplicates(data.categories, 'categories')
   duplicates(data.sources, 'sources')
+  duplicates(data.articles, 'articles')
+  duplicates(data.glossary, 'glossary')
+  duplicates(data.facts, 'facts')
 
   for (const period of data.periods) {
     if (!ID_PATTERN.test(period.id)) errors.push(`period "${period.id}": id must be kebab-case`)
@@ -267,6 +275,103 @@ export function validateDatasets(data: Datasets): ValidationResult {
     }
     if (event.verificationStatus === 'needs_verification') {
       warnings.push(`${path}: marked needs_verification`)
+    }
+  }
+
+  for (const article of data.articles as Article[]) {
+    const path = `article "${article.id}"`
+    if (!ID_PATTERN.test(article.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(article.title)) errors.push(`${path}: title required`)
+    if (!isNonEmptyString(article.summary)) errors.push(`${path}: summary required`)
+    if (!isNonEmptyString(article.introduction)) errors.push(`${path}: introduction required`)
+    if (!ARTICLE_CATEGORIES.includes(article.category)) {
+      errors.push(`${path}: invalid category "${String(article.category)}"`)
+    }
+    if (!CONTENT_LEVELS.includes(article.level)) {
+      errors.push(`${path}: invalid level "${String(article.level)}"`)
+    }
+    if (!Array.isArray(article.sections) || article.sections.length === 0) {
+      errors.push(`${path}: at least one section is required`)
+    } else {
+      article.sections.forEach((section, index) => {
+        const sectionPath = `${path}.sections[${index}]`
+        if (!isNonEmptyString(section.heading)) errors.push(`${sectionPath}: heading required`)
+        if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+        } else if (!section.paragraphs.every(isNonEmptyString)) {
+          errors.push(`${sectionPath}: paragraphs must be non-empty strings`)
+        }
+      })
+    }
+    for (const eventId of article.relatedEvents) {
+      if (!eventIds.has(eventId)) errors.push(`${path}: unknown relatedEvents entry "${eventId}"`)
+    }
+    for (const personId of article.relatedPeople) {
+      if (!personIds.has(personId)) errors.push(`${path}: unknown relatedPeople entry "${personId}"`)
+    }
+    for (const articleId of article.relatedArticles) {
+      if (!articleIds.has(articleId)) {
+        errors.push(`${path}: unknown relatedArticles entry "${articleId}"`)
+      }
+    }
+    for (const termId of article.relatedTerms) {
+      if (!termIds.has(termId)) errors.push(`${path}: unknown relatedTerms entry "${termId}"`)
+    }
+    if (!Array.isArray(article.sourceIds) || article.sourceIds.length === 0) {
+      errors.push(`${path}: at least one sourceId is required`)
+    } else {
+      for (const sourceId of article.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+  }
+
+  for (const term of data.glossary as GlossaryTerm[]) {
+    const path = `term "${term.id}"`
+    if (!ID_PATTERN.test(term.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(term.term)) errors.push(`${path}: term required`)
+    if (!isNonEmptyString(term.definition)) errors.push(`${path}: definition required`)
+    if (!isNonEmptyString(term.historicalContext)) errors.push(`${path}: historicalContext required`)
+    for (const relatedId of term.relatedTerms) {
+      if (!termIds.has(relatedId)) errors.push(`${path}: unknown relatedTerms entry "${relatedId}"`)
+      if (relatedId === term.id) errors.push(`${path}: relatedTerms must not reference itself`)
+    }
+    for (const articleId of term.relatedArticles) {
+      if (!articleIds.has(articleId)) {
+        errors.push(`${path}: unknown relatedArticles entry "${articleId}"`)
+      }
+    }
+    if (!Array.isArray(term.sourceIds) || term.sourceIds.length === 0) {
+      errors.push(`${path}: at least one sourceId is required`)
+    } else {
+      for (const sourceId of term.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+  }
+
+  for (const fact of data.facts as HistoricalFact[]) {
+    const path = `fact "${fact.id}"`
+    if (!ID_PATTERN.test(fact.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(fact.title)) errors.push(`${path}: title required`)
+    if (!isNonEmptyString(fact.content)) errors.push(`${path}: content required`)
+    if (fact.relatedPeriod && !periodIds.has(fact.relatedPeriod)) {
+      errors.push(`${path}: unknown relatedPeriod "${fact.relatedPeriod}"`)
+    }
+    for (const eventId of fact.relatedEvents) {
+      if (!eventIds.has(eventId)) errors.push(`${path}: unknown relatedEvents entry "${eventId}"`)
+    }
+    for (const articleId of fact.relatedArticles) {
+      if (!articleIds.has(articleId)) {
+        errors.push(`${path}: unknown relatedArticles entry "${articleId}"`)
+      }
+    }
+    if (!Array.isArray(fact.sourceIds) || fact.sourceIds.length === 0) {
+      errors.push(`${path}: at least one sourceId is required`)
+    } else {
+      for (const sourceId of fact.sourceIds) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
     }
   }
 

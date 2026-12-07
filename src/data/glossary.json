@@ -1,0 +1,544 @@
+[
+  {
+    "id": "mahdiyyat",
+    "term": "مهدویت",
+    "englishTerm": "Mahdism",
+    "definition": "باور به آمدن یک رهبر الهی در آینده که جهان را از ظلم پاک و عدالت را برپا می‌کند. در تشیع دوازده‌امامی، این چهره همان امام دوازدهم است.",
+    "historicalContext": "این واژه خود اصطلاحی جدید برای مجموعه‌ای از باورهای کهن است. در منابع کلاسیک، از «امر المهدی» یا «قیام قائم» سخن گفته می‌شد. مهدویت به‌عنوان یک حوزه مطالعاتی، هم تاریخ یک عقیده است و هم تاریخ نهادهایی که حول آن ساخته شد.",
+    "relatedTerms": [
+      "mahdi",
+      "qaim",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "mahdiyyat-chist",
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "mahdi",
+    "term": "مهدی",
+    "englishTerm": "al-Mahdi",
+    "definition": "«هدایت‌شده»؛ لقبی برای منجی آخرالزمان در اندیشه اسلامی. در تشیع دوازده‌امامی به امام دوازدهم اشاره دارد.",
+    "historicalContext": "این لقب در سده نخست قمری بیشتر رنگ سیاسی داشت. مختار ثقفی آن را برای محمد بن حنفیه به کار برد. بعدها به چهره‌ای آخرالزمانی تبدیل شد که پیش از ظهور، غایب است.",
+    "relatedTerms": [
+      "mahdiyyat",
+      "qaim",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "twelfth-imam"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "qaim",
+    "term": "قائم",
+    "englishTerm": "al-Qa'im",
+    "definition": "«برخاسته»؛ عنوانی برای امامی که در پایان تاریخ قیام می‌کند. در امامیه معمولاً بر امام دوازدهم اطلاق می‌شود.",
+    "historicalContext": "این عنوان پیش از تثبیت اصطلاح «مهدی» در میان امامیه رایج بود. واقفیه پس از مرگ موسی کاظم، او را «قائم» خواندند؛ یعنی کسی که نمرده و روزی بازمی‌گردد. همین کاربرد نشان می‌دهد که عنوان‌های مهدی و قائم در تاریخ شیعه هم‌پوشانی داشته‌اند.",
+    "relatedTerms": [
+      "mahdi",
+      "ghaybat",
+      "raja"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "ghayba-meaning"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "imamat",
+    "term": "امامت",
+    "englishTerm": "Imamate",
+    "definition": "رهبری دینی و سیاسی جامعه اسلامی پس از پیامبر، که در امامیه از آنِ دوازده امام معصوم دانسته می‌شود.",
+    "historicalContext": "امامت در امامیه فقط یک منصب سیاسی نیست؛ تداوم هدایت الهی است. به همین دلیل، غیبت امام به یک پرسش کلامی تبدیل می‌شود: اگر امام حجت خداست، پنهان‌شدن او چگونه با نظم جهان سازگار است؟",
+    "relatedTerms": [
+      "nass",
+      "hujjat",
+      "imamiyya"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "nass",
+    "term": "نص",
+    "englishTerm": "nass",
+    "definition": "اعلام روشن و صریح پیامبر یا امام درباره جانشین خود. امامیه جانشینی را بر پایه نص می‌شناسد، نه انتخاب مردم.",
+    "historicalContext": "در بحث جانشینی امام عسکری، پرسش اصلی این بود که آیا نصی بر امامت فرزندش وجود دارد. منابع امامیه چنین نصی را نقل می‌کنند، اما پژوهشگران به فاصله زمانی و شرایط نقل این گزارش‌ها توجه می‌دهند.",
+    "relatedTerms": [
+      "imamat",
+      "imamiyya",
+      "naib-khass"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya",
+      "succession-crisis-article"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "imamiyya",
+    "term": "امامیه",
+    "englishTerm": "Imamiyya",
+    "definition": "شاخه اصلی تشیع که به امامت دوازده امام معتقد است و امروز با نام شیعه دوازده‌امامی شناخته می‌شود.",
+    "historicalContext": "در سده سوم قمری، امامیه جامعه‌ای در حال شکل‌گیری بود و درون خود گروه‌های گوناگون داشت. پس از سال ۲۶۰ قمری، منابع از تقسیم آن به چهارده گروه خبر می‌دهند. تثبیت معنای امروزی امامیه، حاصل چند قرن بحث کلامی است.",
+    "relatedTerms": [
+      "imamat",
+      "ghaybat",
+      "waqifiyya"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya",
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-askari"
+    ]
+  },
+  {
+    "id": "ghaybat",
+    "term": "غیبت",
+    "englishTerm": "Occultation (ghayba)",
+    "definition": "پنهان‌بودن امام از دید عموم، بدون اینکه امام بمیرد یا از زمین برداشته شود.",
+    "historicalContext": "این مفهوم پیش از امام دوازدهم نیز در تاریخ شیعه تجربه شده بود: در کیسانیه پس از مرگ ابن حنفیه و در واقفیه پس از مرگ موسی کاظم. امامیه آن را در دو مرحله صغری و کبری صورت‌بندی کرد.",
+    "relatedTerms": [
+      "ghaybat-sughra",
+      "ghaybat-kubra",
+      "mahdi"
+    ],
+    "relatedArticles": [
+      "ghayba-meaning",
+      "sughra-kubra"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-kaysaniya"
+    ]
+  },
+  {
+    "id": "ghaybat-sughra",
+    "term": "غیبت صغری",
+    "englishTerm": "Minor Occultation",
+    "definition": "دوره نخست غیبت امام دوازدهم، از سال ۲۶۰ تا ۳۲۹ قمری، که در آن چهار نایب با امام در ارتباط بودند.",
+    "historicalContext": "این دوره حدود شصت و نه سال طول کشید. در آن، جامعه شیعه از راه نایبان پرسش‌های خود را می‌رساند و پاسخ می‌گرفت. پایان آن با توقیع سمری در سال ۳۲۹ قمری اعلام شد.",
+    "relatedTerms": [
+      "ghaybat-kubra",
+      "naib-khass",
+      "tawqi"
+    ],
+    "relatedArticles": [
+      "sughra-kubra",
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "ghaybat-kubra",
+    "term": "غیبت کبری",
+    "englishTerm": "Major Occultation",
+    "definition": "دوره دوم غیبت امام دوازدهم که از سال ۳۲۹ قمری آغاز شد و تا ظهور ادامه دارد.",
+    "historicalContext": "با پایان نیابت خاص، ارتباط سازمان‌یافته با امام قطع شد. در این دوره، عالمان دینی به‌تدریج جایگاه نیابت عامه یافتند. مفهوم انتظار در همین دوره به یک فضیلت اخلاقی و سیاسی مهم تبدیل شد.",
+    "relatedTerms": [
+      "ghaybat-sughra",
+      "intizar",
+      "niyabat"
+    ],
+    "relatedArticles": [
+      "sughra-kubra",
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-deputies"
+    ]
+  },
+  {
+    "id": "naib-khass",
+    "term": "نایب خاص",
+    "englishTerm": "specific deputy",
+    "definition": "نماینده‌ای که در دوره غیبت صغری، به‌طور مشخص واسطه ارتباط شیعیان با امام دوازدهم بود.",
+    "historicalContext": "در روایت امامیه چهار نفر به‌ترتیب این جایگاه را داشتند: عثمان بن سعید، محمد بن عثمان، حسین بن روح و علی بن سمری. این عنوان در برابر «نایب عام» قرار می‌گیرد که به عالمان دینی در دوره غیبت کبری اشاره دارد.",
+    "relatedTerms": [
+      "safir",
+      "niyabat",
+      "ghaybat-sughra"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "safara-historiography"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "safir",
+    "term": "سفیر",
+    "englishTerm": "envoy (safir)",
+    "definition": "«فرستاده»؛ عنوانی برای نایبان چهارگانه امام دوازدهم در دوره غیبت صغری.",
+    "historicalContext": "جمع این واژه «سفرا» است. بر پایه ایرانیکا، این اصطلاح نخستین بار در کتاب الغیبة نعمانی دیده می‌شود؛ یعنی چند دهه پس از رویدادها. همین نکته یکی از دلایل بحث پژوهشگران درباره شکل‌گیری تدریجی روایت چهار نایب است.",
+    "relatedTerms": [
+      "naib-khass",
+      "niyabat",
+      "tawqi"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "safara-historiography"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "numani-ghayba"
+    ]
+  },
+  {
+    "id": "wikala",
+    "term": "وکالت",
+    "englishTerm": "agency (wikala)",
+    "definition": "نمایندگی امام در امور مالی، ارتباطی و گاه حقوقی، که از دوره امامان پیشین در جامعه شیعه رواج داشت.",
+    "historicalContext": "شبکه وکلا در شهرهای مختلف پراکنده بود و وجوه شرعی را جمع می‌کرد. این شبکه در دوره غیبت، ستون اصلی سازمان جامعه شیعه شد و زمینه شکل‌گیری نهاد نیابت را فراهم کرد.",
+    "relatedTerms": [
+      "naib-khass",
+      "tawqi",
+      "niyabat"
+    ],
+    "relatedArticles": [
+      "wikala-network-article",
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "tawqi",
+    "term": "توقیع",
+    "englishTerm": "tawqi'",
+    "definition": "پاسخ مکتوب کوتاهی که به امام نسبت داده می‌شود، معمولاً در پاسخ به پرسشی مشخص.",
+    "historicalContext": "بیشتر توقیعات شناخته‌شده به دوره غیبت صغری تعلق دارند و از راه نایبان منتشر می‌شدند. نخستین توقیع تازه دوره حسین بن روح در سال ۳۰۵ قمری و آخرین آن در سال ۳۲۹ قمری صادر شد. توقیعات هم پاسخ دینی بودند و هم ابزار اداره جامعه.",
+    "relatedTerms": [
+      "naib-khass",
+      "ghaybat-sughra",
+      "wikala"
+    ],
+    "relatedArticles": [
+      "tawqiat-intro",
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "hayra",
+    "term": "حیرت",
+    "englishTerm": "hayra",
+    "definition": "سرگردانی و آشفتگی؛ اصطلاحی برای وضعیت جامعه شیعه پس از آغاز غیبت، هنگامی که پاسخ روشنی برای پرسش جانشینی وجود نداشت.",
+    "historicalContext": "این واژه در آثار کلامی و حدیثی دوره غیبت پرکاربرد شد. مفهوم حیرت توضیح می‌دهد که چرا جامعه شیعه در دهه‌های نخست پس از ۲۶۰ قمری به گروه‌های متعدد تقسیم شد و چرا تثبیت آموزه غیبت زمان برد.",
+    "relatedTerms": [
+      "ghaybat",
+      "ghaybat-sughra",
+      "imamiyya"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine",
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "intizar",
+    "term": "انتظار",
+    "englishTerm": "expectation (intizar)",
+    "definition": "حالت چشم‌داشتن به ظهور امام و برپایی عدالت؛ در اندیشه شیعی، انتظار به کنشی اخلاقی و اجتماعی نیز تعبیر می‌شود.",
+    "historicalContext": "انتظار در دوره غیبت کبری به یکی از محورهای هویت شیعه تبدیل شد. این مفهوم هم امید می‌آفریند و هم مسئولیت: منتظر کسی است که برای عدالت کار می‌کند، نه فقط صبر می‌کند.",
+    "relatedTerms": [
+      "ghaybat-kubra",
+      "qaim",
+      "mahdi"
+    ],
+    "relatedArticles": [
+      "intizar",
+      "sughra-kubra"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "kalam",
+    "term": "کلام",
+    "englishTerm": "theology (kalam)",
+    "definition": "دانش استدلال عقلی درباره باورهای دینی؛ کلام اسلامی می‌کوشد عقاید را با برهان و پاسخ به اشکالات توضیح دهد.",
+    "historicalContext": "کلام امامیه در سده چهارم و پنجم قمری با زبان معتزلی بازنویسی شد. مفید، شریف مرتضی و طوسی از این زبان برای توضیح غیبت و امامت استفاده کردند. همین زبان، آموزه غیبت را از یک خبر تاریخی به یک نظریه منسجم تبدیل کرد.",
+    "relatedTerms": [
+      "mutakallim",
+      "imamat",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "occultation-theology",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-abu-sahl"
+    ]
+  },
+  {
+    "id": "mutakallim",
+    "term": "متکلم",
+    "englishTerm": "mutakallim (theologian)",
+    "definition": "دانشمند علم کلام؛ کسی که با استدلال عقلی از باورهای دینی دفاع می‌کند.",
+    "historicalContext": "ابوسهل نوبختی و ابن قبه رازی از نخستین متکلمان امامیه بودند که غیبت را با استدلال عقلی بررسی کردند. متکلمان بعدی مانند مفید و طوسی این مسیر را ادامه دادند و کلام امامیه را نظام‌مند کردند.",
+    "relatedTerms": [
+      "kalam",
+      "ghaybat",
+      "imamat"
+    ],
+    "relatedArticles": [
+      "occultation-theology",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-abu-sahl",
+      "iranica-ebn-qeba"
+    ]
+  },
+  {
+    "id": "hadith",
+    "term": "حدیث",
+    "englishTerm": "hadith",
+    "definition": "گفتار، کردار یا تأیید پیامبر و امامان که در مجموعه‌های حدیثی نقل شده است.",
+    "historicalContext": "بخش بزرگی از آموزه غیبت در قالب حدیث نقل شده است. بررسی این احادیث از نظر زنجیره نقل، زمان تدوین و محتوا، یکی از اصلی‌ترین کارهای پژوهشگران تاریخ تشیع است.",
+    "relatedTerms": [
+      "rijal",
+      "kalam",
+      "imamat"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine",
+      "safara-historiography"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-kolayni"
+    ]
+  },
+  {
+    "id": "rijal",
+    "term": "رجال",
+    "englishTerm": "rijal",
+    "definition": "دانش شناخت راویان حدیث و ارزیابی اعتبار آن‌ها؛ ابزاری برای سنجش زنجیره نقل روایات.",
+    "historicalContext": "در بحث غیبت، شناخت راویان اهمیت ویژه‌ای دارد، زیرا بسیاری از گزارش‌ها چند نسل بعد از رویداد ثبت شده‌اند. دانش رجال به پژوهشگر کمک می‌کند فاصله میان رویداد و ثبت آن را ببیند.",
+    "relatedTerms": [
+      "hadith",
+      "safir",
+      "naib-khass"
+    ],
+    "relatedArticles": [
+      "safara-historiography",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-kolayni"
+    ]
+  },
+  {
+    "id": "kaysaniyya",
+    "term": "کیسانیه",
+    "englishTerm": "Kaysaniyya",
+    "definition": "گروهی از شیعیان سده نخست قمری که محمد بن حنفیه را امام و مهدی می‌دانستند و پس از مرگ او به غیبت و بازگشتش باور داشتند.",
+    "historicalContext": "کیسانیه نخستین محیطی بود که آموزه غیبت، رجعت و بداء را به‌صورت منظم مطرح کرد. این مفاهیم بعدها به کلام امامیه راه یافتند. به همین دلیل، تاریخ کیسانیه برای فهم ریشه‌های مهدویت ضروری است.",
+    "relatedTerms": [
+      "mahdi",
+      "ghaybat",
+      "raja",
+      "bada"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "mahdiyyat-chist"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "waqifiyya",
+    "term": "واقفیه",
+    "englishTerm": "Waqifiyya",
+    "definition": "گروهی که پس از مرگ موسی کاظم در سال ۱۸۳ قمری بر امامت او توقف کردند و گفتند او نمرده و در غیبت است.",
+    "historicalContext": "واقفیه نمونه‌ای روشن از تکرار الگوی غیبت در تاریخ شیعه است. پس از سال ۲۶۰ قمری نیز برخی گروه‌های امامیه اندیشه‌های واقفی را پذیرفتند. این تکرار نشان می‌دهد که غیبت امام دوازدهم در فضایی آشنا با این ایده رخ داد.",
+    "relatedTerms": [
+      "ghaybat",
+      "qaim",
+      "imamiyya"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "ghayba-meaning"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-kaysaniya"
+    ]
+  },
+  {
+    "id": "ghulat",
+    "term": "غالیان",
+    "englishTerm": "ghulat (extremists)",
+    "definition": "گروه‌هایی که در توصیف جایگاه امامان از حدود پذیرفته‌شده امامیه فراتر می‌رفتند و به آن‌ها صفات الوهی یا جایگاهی فوق‌بشری نسبت می‌دادند.",
+    "historicalContext": "پس از درگذشت امام عسکری، گروه‌هایی مانند نمیریه، اسحاقیه و حسکیه در منابع ایرانیکا یاد شده‌اند. متکلمان امامیه به مقابله با آن‌ها پرداختند، زیرا ادعاهای غالیانه هم به درون جامعه آسیب می‌زد و هم بهانه سرکوب حکومت را فراهم می‌کرد.",
+    "relatedTerms": [
+      "imamat",
+      "ghaybat",
+      "kaysaniyya"
+    ],
+    "relatedArticles": [
+      "succession-crisis-article",
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "khilafat-abbasi",
+    "term": "خلافت عباسی",
+    "englishTerm": "Abbasid caliphate",
+    "definition": "دولتی که از سال ۱۳۲ قمری بر بخش بزرگی از جهان اسلام فرمان راند و مراکز آن بغداد و سامرا بود.",
+    "historicalContext": "خلافت عباسی در سده سوم قمری با ارتش ترک و رقابت‌های درباری دست‌وپنجه نرم می‌کرد. امامان شیعه در همین دوره زیر نظارت بودند و بغداد و سامرا به مراکز مهمی برای جامعه شیعه تبدیل شدند.",
+    "relatedTerms": [
+      "imamiyya",
+      "wikala",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate",
+      "samarra-city"
+    ],
+    "sourceIds": [
+      "iranica-baghdad",
+      "iranica-askari"
+    ]
+  },
+  {
+    "id": "raja",
+    "term": "رجعت",
+    "englishTerm": "raja (return)",
+    "definition": "بازگشت برخی از مردگان یا امامان به جهان پیش از قیامت؛ عقیده‌ای که در برخی گروه‌های شیعی و در کلام امامیه با تفاوت‌هایی مطرح شده است.",
+    "historicalContext": "این مفهوم نخست در محیط کیسانیه شکل گرفت و سپس به کلام امامیه راه یافت. بحث رجعت نشان می‌دهد که اعتقاد به بازگشت، بخشی از تصور آخرالزمانی جامعه شیعه بود، نه امری حاشیه‌ای.",
+    "relatedTerms": [
+      "kaysaniyya",
+      "qaim",
+      "mahdi"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "bada",
+    "term": "بداء",
+    "englishTerm": "bada'",
+    "definition": "تغییر در تقدیر الهی یا آشکار شدن امری خلاف آنچه پیش‌تر به نظر می‌رسید؛ آموزه‌ای که بر قدرت مطلق خداوند تأکید می‌کند.",
+    "historicalContext": "این مفهوم نیز از محیط کیسانیه به کلام امامیه راه یافت. در بحث غیبت و ظهور، بداء به این معناست که زمان ظهور را نمی‌توان قطعی پیش‌بینی کرد؛ امری که بسیاری از پیش‌گویی‌های تاریخی را بی‌اعتبار می‌کند.",
+    "relatedTerms": [
+      "kaysaniyya",
+      "ghaybat",
+      "intizar"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "hujjat",
+    "term": "حجت",
+    "englishTerm": "hujja (proof)",
+    "definition": "«برهان» یا «شاهد»؛ در کلام امامیه، امام حجت خدا بر زمین است، یعنی کسی که وجودش تکلیف دینی انسان‌ها را معنا می‌بخشد.",
+    "historicalContext": "این مفهوم هسته پاسخ کلامی به غیبت است: اگر امام حجت خداست، پنهان‌شدن او به معنای برداشته‌شدن حجت نیست. متکلمانی مانند مفید و طوسی بر پایه همین ایده توضیح دادند که چرا امام غایب همچنان برای جهان ضروری است.",
+    "relatedTerms": [
+      "imamat",
+      "kalam",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "niyabat",
+    "term": "نیابت",
+    "englishTerm": "deputyship (niyaba)",
+    "definition": "نمایندگی امام در امور دینی، مالی یا ارتباطی. در دوره غیبت صغری به چهار نایب خاص و در دوره غیبت کبری به نیابت عام عالمان دینی اشاره دارد.",
+    "historicalContext": "نیابت پاسخی نهادی به پرسش «در نبود حضور آشکار امام، چه کسی جامعه را اداره کند؟» بود. این مفهوم در سده چهارم قمری با روایت چهار نایب صورت منظم یافت و بعدها به نظریه نیابت عام فقیهان گسترش پیدا کرد.",
+    "relatedTerms": [
+      "naib-khass",
+      "safir",
+      "wikala",
+      "ghaybat-sughra"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "wikala-network-article",
+      "sughra-kubra"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
+  }
+]

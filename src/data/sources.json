@@ -284,5 +284,16 @@
     "verificationStatus": "verified",
     "scope": "اطلاعات کتاب‌شناختی درباره شیخ مفید (۳۳۸–۴۱۳ ق).",
     "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "iranica-baghdad",
+    "title": "BAGHDAD i. The Iranian Connection: Before the Mongol Invasion",
+    "author": "Hugh Kennedy",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica, Vol. III, Fasc. 4, pp. 412–415 (1988; last updated 2016)",
+    "url": "https://www.iranicaonline.org/articles/baghdad-i",
+    "verificationStatus": "verified",
+    "scope": "بنیان‌گذاری بغداد در ۱۴۵ قمری، انتقال پایتخت به سامرا در دوره معتصم، و حضور شیعیان و آل‌بویه در بغداد.",
+    "verificationNote": "مدخل در این پژوهش باز و خوانده شد."
   }
 ]

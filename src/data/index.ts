@@ -1,4 +1,5 @@
 import type { Category } from '../types/category'
+import type { Article, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
 import type { Period } from '../types/period'
 import type { Person } from '../types/person'
@@ -6,8 +7,11 @@ import type { Place } from '../types/place'
 import type { Source } from '../types/source'
 import { sortEvents } from '../utils/dateUtils'
 
+import articlesJson from './articles.json'
 import categoriesJson from './categories.json'
 import eventsJson from './events.json'
+import factsJson from './facts.json'
+import glossaryJson from './glossary.json'
 import periodsJson from './periods.json'
 import peopleJson from './people.json'
 import placesJson from './places.json'
@@ -19,6 +23,9 @@ export const places = placesJson as unknown as Place[]
 export const periods = periodsJson as unknown as Period[]
 export const categories = categoriesJson as unknown as Category[]
 export const sources = sourcesJson as unknown as Source[]
+export const articles = articlesJson as unknown as Article[]
+export const glossary = glossaryJson as unknown as GlossaryTerm[]
+export const facts = factsJson as unknown as HistoricalFact[]
 
 export interface Datasets {
   events: HistoricalEvent[]
@@ -27,9 +34,22 @@ export interface Datasets {
   periods: Period[]
   categories: Category[]
   sources: Source[]
+  articles: Article[]
+  glossary: GlossaryTerm[]
+  facts: HistoricalFact[]
 }
 
-export const datasets: Datasets = { events, people, places, periods, categories, sources }
+export const datasets: Datasets = {
+  events,
+  people,
+  places,
+  periods,
+  categories,
+  sources,
+  articles,
+  glossary,
+  facts,
+}
 
 function indexById<T extends { id: string }>(items: T[]): Map<string, T> {
   return new Map(items.map((item) => [item.id, item]))
@@ -41,9 +61,13 @@ export const placeById = indexById(places)
 export const periodById = indexById(periods)
 export const categoryById = indexById(categories)
 export const sourceById = indexById(sources)
+export const articleById = indexById(articles)
+export const termById = indexById(glossary)
 
 export const sortedPeriods = [...periods].sort((a, b) => a.order - b.order)
 export const chronologicallySortedEvents = sortEvents(events)
+export const sortedArticles = [...articles].sort((a, b) => a.title.localeCompare(b.title, 'fa'))
+export const sortedGlossary = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'fa'))
 
 /** Calculated counts — never hardcoded in the interface. */
 export const counts = {
@@ -52,9 +76,9 @@ export const counts = {
   places: places.length,
   sources: sources.length,
   periods: periods.length,
-  verifiedSources: sources.filter((s) => s.verificationStatus === 'verified').length,
-  unverifiedSources: sources.filter((s) => s.verificationStatus === 'needs_verification').length,
-  unverifiedEvents: events.filter((e) => e.verificationStatus === 'needs_verification').length,
+  articles: articles.length,
+  glossary: glossary.length,
+  facts: facts.length,
   undatedEvents: events.filter((e) => e.dates.sortYear === null).length,
 }
 
@@ -76,4 +100,30 @@ export function periodForEvent(event: HistoricalEvent): Period | undefined {
 
 export function categoryForEvent(event: HistoricalEvent): Category | undefined {
   return categoryById.get(event.category)
+}
+
+export function articlesForEvent(eventId: string): Article[] {
+  return sortedArticles.filter((article) => article.relatedEvents.includes(eventId))
+}
+
+export function articlesForPerson(personId: string): Article[] {
+  return sortedArticles.filter((article) => article.relatedPeople.includes(personId))
+}
+
+export function articlesForTerm(termId: string): Article[] {
+  return sortedArticles.filter((article) => article.relatedTerms.includes(termId))
+}
+
+export function articlesForSource(sourceId: string): Article[] {
+  return sortedArticles.filter((article) => article.sourceIds.includes(sourceId))
+}
+
+export function factsForPeriod(periodId: string): HistoricalFact[] {
+  return facts.filter((fact) => fact.relatedPeriod === periodId)
+}
+
+export function eventsForArticle(article: Article): HistoricalEvent[] {
+  return article.relatedEvents
+    .map((id) => eventById.get(id))
+    .filter((event): event is HistoricalEvent => Boolean(event))
 }
