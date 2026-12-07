@@ -4,8 +4,12 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { About } from './pages/About'
+import { ArticlePage } from './pages/ArticlePage'
 import { EventDetail } from './pages/EventDetail'
+import { FactsPage } from './pages/FactsPage'
+import { GlossaryPage } from './pages/GlossaryPage'
 import { Home } from './pages/Home'
+import { LearnPage } from './pages/LearnPage'
 import { NotFound } from './pages/NotFound'
 import { SourcesPage } from './pages/SourcesPage'
 import { TimelinePage } from './pages/TimelinePage'
@@ -31,7 +35,7 @@ export function App() {
       <ScrollManager />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-100 focus:rounded-sm focus:border focus:border-gold focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-100 focus:rounded-sm focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
       >
         رفتن به محتوای اصلی
       </a>
@@ -42,6 +46,10 @@ export function App() {
             <Route index element={<Home />} />
             <Route path="timeline" element={<TimelinePage />} />
             <Route path="timeline/:eventId" element={<EventDetail />} />
+            <Route path="learn" element={<LearnPage />} />
+            <Route path="learn/:articleId" element={<ArticlePage />} />
+            <Route path="glossary" element={<GlossaryPage />} />
+            <Route path="facts" element={<FactsPage />} />
             <Route path="sources" element={<SourcesPage />} />
             <Route path="about" element={<About />} />
             <Route path="*" element={<NotFound />} />
