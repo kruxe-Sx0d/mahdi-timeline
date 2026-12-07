@@ -1,0 +1,46 @@
+[
+  {
+    "id": "p1-background",
+    "title": "پیش‌زمینه‌های تاریخی و فکری",
+    "englishTitle": "Historical and intellectual background",
+    "hijriRange": "سده ۱ تا نیمه سده ۳ ق",
+    "gregorianRange": "سده ۷ تا نیمه سده ۹ م",
+    "startYear": 680,
+    "endYear": 846,
+    "summary": "از نخستین کاربرد سیاسی و آخرالزمانی لقب «مهدی» در جنبش‌های کیسانی و واقفی، تا شکل‌گیری زبان حدیثی امامیه درباره غیبت و قائم.",
+    "order": 1
+  },
+  {
+    "id": "p2-askari",
+    "title": "امام حسن عسکری و تولد امام دوازدهم",
+    "englishTitle": "Imam Hasan al-Askari and the birth of the twelfth Imam",
+    "hijriRange": "۲۳۲ تا ۲۶۰ ق",
+    "gregorianRange": "۸۴۶ تا ۸۷۴ م",
+    "startYear": 846,
+    "endYear": 874,
+    "summary": "زندگی امام یازدهم در سامرا زیر نظارت عباسیان، گزارش‌های متفاوت درباره تولد فرزندش و بحران جانشینی پس از مرگ او.",
+    "order": 2
+  },
+  {
+    "id": "p3-minor-occultation",
+    "title": "غیبت صغری",
+    "englishTitle": "The Minor Occultation",
+    "hijriRange": "۲۶۰ تا ۳۲۹ ق",
+    "gregorianRange": "۸۷۴ تا ۹۴۱ م",
+    "startYear": 874,
+    "endYear": 941,
+    "summary": "دوره هفتادساله‌ای که در سنت امامیه با واسطه‌گری چهار نایب شناخته می‌شود؛ دوره‌ای از بحران، شبکه وکالت، توقیعات و ظهور مدعیان.",
+    "order": 3
+  },
+  {
+    "id": "p4-major-occultation",
+    "title": "غیبت کبری و تطور کلامی",
+    "englishTitle": "The Major Occultation and theological development",
+    "hijriRange": "۳۲۹ ق به بعد",
+    "gregorianRange": "۹۴۱ م به بعد",
+    "startYear": 941,
+    "endYear": 1710,
+    "summary": "از قطع ارتباط سازمان‌یافته با امام غایب و دوره حیرت، تا تدوین کلام امامیه به دست کلینی، صدوق، مفید، مرتضی و طوسی و تداوم سنت مهدوی در آثار متأخر.",
+    "order": 4
+  }
+]

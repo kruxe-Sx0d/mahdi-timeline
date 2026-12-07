@@ -1,0 +1,529 @@
+[
+  {
+    "id": "muhammad-ibn-hanafiyya",
+    "name": "محمد بن حنفیه",
+    "englishName": "Muhammad ibn al-Hanafiyya",
+    "alternativeNames": ["ابوالقاسم محمد بن علی", "ابن حنفیه"],
+    "role": "فرزند علی بن ابی‌طالب و محور امامت کیسانیه",
+    "biography": "محمد، فرزند علی بن ابی‌طالب از خوله بنت جعفر حنفیه، در دوران خلافت پدرش زاده شد. پس از کربلا در مدینه می‌زیست و در سیاست به‌طور مستقیم وارد نشد. مختار او را «مهدی» خواند، اما او نه این لقب را صریحاً پذیرفت و نه رد کرد. در ۷۳ ق با عبدالملک بن مروان بیعت کرد و در ۸۱ ق / ۷۰۰ م درگذشت.",
+    "dates": {
+      "death": {
+        "hijri": "۸۱ ق",
+        "gregorian": "۷۰۰ م",
+        "sortYear": 700,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-kaysaniya", "iranica-gayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "mukhtar-thaqafi",
+    "name": "مختار بن ابی‌عبید ثقفی",
+    "englishName": "Al-Mukhtar ibn Abi Ubayd al-Thaqafi",
+    "alternativeNames": ["مختار ثقفی"],
+    "role": "رهبر قیام کوفه و نخستین کسی که لقب مهدی را در معنای آخرالزمانی به کار برد",
+    "biography": "مختار از خاندانی شناخته‌شده در کوفه بود و در جوانی در جنگ‌های نخستین اسلامی حضور داشت. پس از کربلا در کوفه جنبشی برای کین‌خواهی حسین بن علی سازمان داد و در ۶۶ ق / ۶۸۵ م شهر را گرفت. او خود را «وزیر مهدی» خواند و محمد بن حنفیه را مهدی نامید. در ۶۷ ق / ۶۸۷ م در نبرد با نیروهای مصعب بن زبیر کشته شد. ارزیابی منابع از او یکدست نیست.",
+    "dates": {
+      "death": {
+        "hijri": "۶۷ ق",
+        "gregorian": "۶۸۷ م",
+        "sortYear": 687,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-kaysaniya"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "musa-kazim",
+    "name": "موسی بن جعفر (امام هفتم)",
+    "englishName": "Musa al-Kazim",
+    "alternativeNames": ["الکاظم", "ابوالحسن موسی"],
+    "role": "امام هفتم شیعیان؛ محور آموزه واقفیه",
+    "biography": "موسی بن جعفر، فرزند امام جعفر صادق، در ۱۸۳ ق / ۷۹۹ م درگذشت. در دوره هارون الرشید چند بار زندانی شد. پس از مرگ او، گروهی از پیروانش، معروف به واقفیه، مرگش را نپذیرفتند و او را مهدی و قائم پنهان دانستند. آموزه دو غیبت در میان آنان شکل گرفت و بعدها در امامیه برای غیبت صغری و کبری به کار رفت.",
+    "dates": {
+      "death": {
+        "hijri": "۱۸۳ ق",
+        "gregorian": "۷۹۹ م",
+        "sortYear": 799,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-gayba", "iranica-mahdi-concept"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ali-al-hadi",
+    "name": "علی بن محمد الهادی (امام دهم)",
+    "englishName": "Ali al-Hadi",
+    "alternativeNames": ["الهادی", "النقی", "ابوالحسن الثالث"],
+    "role": "امام دهم شیعیان؛ پدر امام حسن عسکری",
+    "biography": "علی بن محمد، امام دهم شیعیان، در مدینه زاده شد و در ۲۳۳ یا ۲۳۴ ق به دستور متوکل عباسی همراه فرزندش حسن به سامرا منتقل شد. در آن شهر تا پایان عمر زیر نظارت عباسیان زیست. در ۲۵۴ ق / ۸۶۸ م درگذشت و در خانه خود در سامرا به خاک سپرده شد.",
+    "dates": {
+      "death": {
+        "hijri": "۲۵۴ ق",
+        "gregorian": "۸۶۸ م",
+        "sortYear": 868,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-askari"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "hasan-al-askari",
+    "name": "حسن بن علی عسکری (امام یازدهم)",
+    "englishName": "Hasan al-Askari",
+    "alternativeNames": ["العسکری", "الصامت", "الزکی", "ابومحمد"],
+    "role": "امام یازدهم شیعیان؛ پدر امام دوازدهم در سنت امامیه",
+    "biography": "حسن بن علی، فرزند امام هادی، در مدینه زاده شد و همراه پدر به سامرا رفت. تاریخ تولد او در منابع یکسان نیست: نوبختی و اشعری قمی ربیع‌الثانی ۲۳۲ ق و کلینی ربیع‌الاول ۲۳۲ یا رمضان ۲۳۲ ق را آورده‌اند. امامت او حدود شش سال (۲۵۴–۲۶۰ ق) بود و در آن مدت زیر نظارت دستگاه خلافت زندگی کرد. در ۸ ربیع‌الاول ۲۶۰ ق / ۱ ژانویه ۸۷۴ م در سامرا درگذشت.",
+    "dates": {
+      "birth": {
+        "hijri": "ربیع‌الثانی ۲۳۲ ق",
+        "gregorian": "نوامبر–دسامبر ۸۴۶ م",
+        "sortYear": 846,
+        "precision": "month",
+        "reliability": "disputed",
+        "alternatives": [
+          {
+            "label": "روایت کلینی: ربیع‌الاول ۲۳۲ ق",
+            "hijri": "ربیع‌الاول ۲۳۲ ق",
+            "gregorian": "اکتبر–نوامبر ۸۴۶ م",
+            "sourceId": "kulayni-kafi"
+          },
+          {
+            "label": "تاریخ بغداد",
+            "hijri": "۲۳۱ ق",
+            "gregorian": "۸۴۵–۸۴۶ م",
+            "sourceId": "iranica-askari"
+          }
+        ]
+      },
+      "death": {
+        "hijri": "۸ ربیع‌الاول ۲۶۰ ق",
+        "gregorian": "۱ ژانویه ۸۷۴ م",
+        "sortYear": 874,
+        "precision": "day",
+        "reliability": "disputed",
+        "alternatives": [
+          {
+            "label": "روایت ابن خلکان",
+            "hijri": "۸ جمادی‌الاول ۲۶۰ ق",
+            "gregorian": "۱ مارس ۸۷۴ م",
+            "sourceId": "iranica-askari"
+          }
+        ]
+      }
+    },
+    "sourceIds": ["iranica-askari", "mufid-irshad"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "muhammad-al-mahdi",
+    "name": "محمد بن حسن عسکری (امام دوازدهم)",
+    "englishName": "Muhammad ibn al-Hasan al-Askari",
+    "alternativeNames": ["المهدی", "القائم", "صاحب الزمان", "الحجة"],
+    "role": "امام دوازدهم در سنت امامیه و محور آموزه غیبت",
+    "biography": "در سنت امامیه، محمد بن حسن در شعبان ۲۵۵ ق / ۸۶۹ م در سامرا زاده شد و پس از مرگ پدر در ۲۶۰ ق در غیبت رفت. منابع امامیه او را امام دوازدهم و مهدی موعود می‌دانند. ایرانیکا می‌نویسد وجود او در منابع نخستین محل اختلاف است و گروهی از فرقه‌نگاران تولد او را پس از مرگ پدر یا وجود فرزند را به کلی انکار کرده‌اند.",
+    "dates": {
+      "birth": {
+        "hijri": "شعبان ۲۵۵ ق",
+        "gregorian": "ژوئیه–اوت ۸۶۹ م",
+        "sortYear": 869,
+        "precision": "month",
+        "reliability": "disputed",
+        "alternatives": [
+          {
+            "label": "گزارش نوبختی: تولد پس از مرگ پدر",
+            "hijri": "پس از ۲۶۰ ق",
+            "gregorian": "پس از ۸۷۴ م",
+            "sourceId": "nawbakhti-firaq"
+          }
+        ]
+      }
+    },
+    "sourceIds": ["iranica-askari", "iranica-mahdi-concept", "iranica-deputies"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "jafar-al-askari",
+    "name": "جعفر بن علی (جعفر کذاب)",
+    "englishName": "Ja'far ibn Ali al-Askari",
+    "alternativeNames": ["جعفر کذاب", "جعفر تواب"],
+    "role": "برادر امام حسن عسکری و مدعی میراث و امامت",
+    "biography": "جعفر، برادر امام حسن عسکری، پس از مرگ برادرش مدعی میراث او شد و در منابع امامیه به «کذاب» شهرت یافت. ایرانیکا می‌نویسد حق جانشینی حسن عسکری از سوی جعفر به چالش کشیده شد و اموال امام میان مادر و جعفر تقسیم شد. گروهی از امامیه نیز امامت او را پذیرفتند. تاریخ درگذشت او در منابع این پژوهش روشن نیست.",
+    "dates": {},
+    "sourceIds": ["iranica-askari", "nawbakhti-firaq"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "uthman-al-amri",
+    "name": "عثمان بن سعید عمری",
+    "englishName": "Uthman ibn Sa'id al-Amri",
+    "alternativeNames": ["ابوعمرو عثمان بن سعید", "سمان"],
+    "role": "نخستین نایب امام غایب در سنت امامیه",
+    "biography": "عثمان بن سعید عمری از یاران نزدیک امام هادی و امام عسکری بود و به گفته منابع امامیه، وجوه شرعی جوامع شیعه عراق را به سامرا می‌برد. او را مسئول کفن و دفن امام یازدهم و نخستین واسطه میان جامعه و امام غایب می‌دانند. ایرانیکا می‌نویسد او ادعا می‌کرد امام غایب را با چشم خود دیده است. حدود ۸۸۰ م درگذشت و پسرش محمد جانشین او شد.",
+    "dates": {
+      "deputyshipStart": {
+        "hijri": "۲۶۰ ق",
+        "gregorian": "۸۷۴ م",
+        "sortYear": 874,
+        "precision": "year",
+        "reliability": "disputed",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": null,
+        "gregorian": "حدود ۸۸۰ م",
+        "sortYear": 880,
+        "precision": "year",
+        "reliability": "approximate",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "tusi-ghayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "muhammad-ibn-uthman",
+    "name": "محمد بن عثمان عمری",
+    "englishName": "Muhammad ibn Uthman al-Amri",
+    "alternativeNames": ["ابوجعفر محمد بن عثمان"],
+    "role": "دومین نایب امام غایب در سنت امامیه",
+    "biography": "محمد بن عثمان، فرزند نخستین نایب، پس از پدر اداره امور جامعه امامیه را در دست گرفت. ایرانیکا می‌نویسد او نزدیک به چهل و پنج سال ریاست «مجلس امام» را داشت و در حدود دو دهه، پاسخ‌ها و فرمان‌های منسوب به امام غایب به خط او صادر می‌شد. در ۳۰۴ ق / ۹۱۷ م درگذشت و حسین بن روح نوبختی جانشین او شد.",
+    "dates": {
+      "deputyshipStart": {
+        "hijri": null,
+        "gregorian": "حدود ۸۸۰ م",
+        "sortYear": 880,
+        "precision": "year",
+        "reliability": "approximate",
+        "alternatives": []
+      },
+      "deputyshipEnd": {
+        "hijri": "۳۰۴ ق",
+        "gregorian": "۹۱۷ م",
+        "sortYear": 917,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "۳۰۴ ق",
+        "gregorian": "۹۱۷ م",
+        "sortYear": 917,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-gayba", "iranica-deputies", "tusi-ghayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "husayn-ibn-ruh",
+    "name": "حسین بن روح نوبختی",
+    "englishName": "Husayn ibn Ruh al-Nawbakhti",
+    "alternativeNames": ["ابوالقاسم حسین بن روح", "ابن روح"],
+    "role": "سومین نایب امام غایب در سنت امامیه",
+    "biography": "حسین بن روح از خاندان بانفوذ نوبختی بود که در دستگاه خلافت عباسی منصب داشتند. او در ۳۰۴ ق / ۹۱۷ م جانشین محمد بن عثمان شد و در ۲۴ شوال ۳۰۵ ق / ۹ آوریل ۹۱۸ م نخستین توقیع دوره خود را منتشر کرد. با عالمان قم مکاتبه داشت و در مسائل فقهی پاسخ می‌داد. در ۱۹ ژوئن ۹۳۸ م درگذشت و در محله نوبختیه بغداد به خاک سپرده شد.",
+    "dates": {
+      "deputyshipStart": {
+        "hijri": "۳۰۴ ق",
+        "gregorian": "۹۱۷ م",
+        "sortYear": 917,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "deputyshipEnd": {
+        "hijri": "۳۲۶ ق",
+        "gregorian": "۹۳۸ م",
+        "sortYear": 938,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "۳۲۶ ق",
+        "gregorian": "۱۹ ژوئن ۹۳۸ م",
+        "sortYear": 938,
+        "precision": "day",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "tusi-ghayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ali-al-samarri",
+    "name": "علی بن محمد سمری",
+    "englishName": "Ali ibn Muhammad al-Samarri",
+    "alternativeNames": ["ابوالحسین علی بن محمد سمری", "سمری"],
+    "role": "چهارمین و آخرین نایب امام غایب در سنت امامیه",
+    "biography": "علی بن محمد سمری در ۳۲۶ ق / ۹۳۸ م جانشین حسین بن روح شد. اطلاعات زندگی‌نامه‌ای درباره او در منابع اندک است. به گزارش صدوق و طوسی، شش روز پیش از مرگش توقیعی دریافت کرد که او را از تعیین جانشین بازداشت و اعلام کرد غیبت کامل آغاز شده است. او در ۳۲۹ ق / ۹۴۱ م درگذشت و با مرگ او دوره غیبت صغری پایان یافت.",
+    "dates": {
+      "deputyshipStart": {
+        "hijri": "۳۲۶ ق",
+        "gregorian": "۹۳۸ م",
+        "sortYear": 938,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "۳۲۹ ق",
+        "gregorian": "۹۴۱ م",
+        "sortYear": 941,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "saduq-kamal"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "abu-sahl-nawbakhti",
+    "name": "ابوسهل اسماعیل بن علی نوبختی",
+    "englishName": "Abu Sahl Isma'il ibn Ali al-Nawbakhti",
+    "alternativeNames": ["ابن نوبخت", "ابوسهل نوبختی"],
+    "role": "متکلم و از رهبران امامیه در بغداد؛ نویسنده کتاب التنبیه",
+    "biography": "ابوسهل نوبختی در ۲۳۷ ق / ۸۵۱–۸۵۲ م در بغداد زاده شد. ایرانیکا او را از سرشناس‌ترین اعضای خاندان نوبختی و رهبر جامعه امامیه در بغداد می‌داند. او با فیلسوف صابی ثابت بن قره مناظره کرد و در بحث‌های کلامی با معتزله و غالیان شرکت داشت. کتاب التنبیه او که تنها بخشی از آن در کمال‌الدین صدوق باقی مانده، از نخستین کوشش‌ها برای تبیین عقلی غیبت است. در شوال ۳۱۱ ق / ژانویه–فوریه ۹۲۴ م درگذشت.",
+    "dates": {
+      "birth": {
+        "hijri": "۲۳۷ ق",
+        "gregorian": "۸۵۱–۸۵۲ م",
+        "sortYear": 851,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "شوال ۳۱۱ ق",
+        "gregorian": "ژانویه–فوریه ۹۲۴ م",
+        "sortYear": 924,
+        "precision": "month",
+        "reliability": "exact",
+        "alternatives": [
+          {
+            "label": "سال ۹۲۳ م در مقاله کلم در ایرانیکا",
+            "hijri": "۳۱۱ ق",
+            "gregorian": "۹۲۳ م",
+            "sourceId": "iranica-deputies"
+          }
+        ]
+      }
+    },
+    "sourceIds": ["iranica-abu-sahl", "iranica-deputies", "iranica-gayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ibn-qiba-razi",
+    "name": "ابن قبه رازی",
+    "englishName": "Ibn Qiba al-Razi",
+    "alternativeNames": ["ابوجعفر محمد بن عبدالرحمان رازی"],
+    "role": "متکلم امامیه و از پیشگامان تبیین عقلی غیبت",
+    "biography": "ابوجعفر محمد بن عبدالرحمان رازی، معروف به ابن قبه، نخست متکلم معتزلی بود و سپس به تشیع گروید. ایرانیکا او را از برجسته‌ترین متکلمان امامیه در نخستین سده غیبت می‌داند. او در ری فعال بود و با ابوالقاسم بلخی، متکلم برجسته معتزلی، درباره امامت مناظره کرد. مهم‌ترین اثرش کتاب الانصاف فی الامامة بود. پیش از ۳۱۹ ق / ۹۳۱ م در ری درگذشت.",
+    "dates": {
+      "death": {
+        "hijri": "پیش از ۳۱۹ ق",
+        "gregorian": "پیش از ۹۳۱ م",
+        "sortYear": 930,
+        "precision": "year",
+        "reliability": "approximate",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-ebn-qeba", "iranica-gayba", "iranica-mahdi-concept"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "kulayni",
+    "name": "محمد بن یعقوب کلینی",
+    "englishName": "Muhammad ibn Ya'qub al-Kulayni",
+    "alternativeNames": ["کلینی رازی", "شیخ کلینی", "سلسلی"],
+    "role": "محدث برجسته امامیه و مؤلف الکافی",
+    "biography": "کلینی در روستای کُلین نزدیک ری زاده شد و از عالمان قم حدیث شنید. بعدها به بغداد رفت و در محله باب‌الکوفه سکونت کرد. بیست سال بر الکافی کار کرد؛ مجموعه‌ای هشت‌جلدی که دو جلد نخست آن به امامت و حجت خدا اختصاص دارد. ایرانیکا سال درگذشت او را ۳۲۸ یا شعبان ۳۲۹ ق / مه ۹۴۱ م می‌داند و می‌نویسد نماز میت او را ابوقراط محمد بن جعفر خواند.",
+    "dates": {
+      "death": {
+        "hijri": "شعبان ۳۲۹ ق",
+        "gregorian": "مه ۹۴۱ م",
+        "sortYear": 941,
+        "precision": "month",
+        "reliability": "disputed",
+        "alternatives": [
+          {
+            "label": "فهرست طوسی: ۳۲۸ ق",
+            "hijri": "۳۲۸ ق",
+            "gregorian": "۹۳۹–۹۴۰ م",
+            "sourceId": "iranica-kolayni"
+          }
+        ]
+      }
+    },
+    "sourceIds": ["iranica-kolayni", "iranica-mahdi-concept", "kulayni-kafi"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "nuamani",
+    "name": "محمد بن ابراهیم نعمانی",
+    "englishName": "Muhammad ibn Ibrahim al-Nu'mani",
+    "alternativeNames": ["ابن ابی‌زینب", "نعمانی"],
+    "role": "محدث امامیه و مؤلف کتاب الغیبة",
+    "biography": "نعمانی از محدثان سده چهارم بود که کتاب الغیبة را با گردآوری روایات امامان درباره غیبت نوشت. ایرانیکا می‌نویسد اصطلاح «سفرا» نخستین بار در این کتاب دیده می‌شود. از جزئیات زندگی او اطلاعات اندکی در دست است و سال درگذشتش در منابع متفاوت آمده است.",
+    "dates": {
+      "death": {
+        "hijri": "حدود ۳۶۰ ق",
+        "gregorian": "حدود ۹۷۱ م",
+        "sortYear": 971,
+        "precision": "year",
+        "reliability": "disputed",
+        "alternatives": [
+          {
+            "label": "سال ۹۵۶ م در مقاله نایبان مهدی در ایرانیکا",
+            "hijri": null,
+            "gregorian": "۹۵۶ م",
+            "sourceId": "iranica-deputies"
+          }
+        ]
+      }
+    },
+    "sourceIds": ["iranica-deputies", "iranica-mahdi-concept", "numani-ghayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "saduq",
+    "name": "محمد بن علی بن بابویه (شیخ صدوق)",
+    "englishName": "Shaykh al-Saduq (Ibn Babawayh)",
+    "alternativeNames": ["ابن بابویه", "صدوق قمی"],
+    "role": "محدث و فقیه بزرگ مکتب قم و مؤلف کمال‌الدین",
+    "biography": "شیخ صدوق در قم، پس از ۳۰۵ ق و به احتمال زیاد حدود ۳۱۱ ق / ۹۲۳ م زاده شد. او در ایران، عراق و ماوراءالنهر سفر کرد و در ری نزد وزیر صاحب بن عباد کتاب التوحید را نوشت. ایرانیکا می‌نویسد او در سفر نیشابور دید که شیعیان آنجا در مسئله غیبت سردرگم‌اند و سپس کمال‌الدین را برای اثبات غیبت گرد آورد. در ۳۸۱ ق / ۹۹۱ م در ری درگذشت.",
+    "dates": {
+      "birth": {
+        "hijri": "حدود ۳۱۱ ق",
+        "gregorian": "حدود ۹۲۳ م",
+        "sortYear": 923,
+        "precision": "year",
+        "reliability": "approximate",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "۳۸۱ ق",
+        "gregorian": "۹۹۱ م",
+        "sortYear": 991,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-ebn-babawayh", "saduq-kamal"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "mufid",
+    "name": "محمد بن محمد بن نعمان (شیخ مفید)",
+    "englishName": "Shaykh al-Mufid (Ibn al-Mu'allim)",
+    "alternativeNames": ["ابن المعلم", "مفید بغدادی"],
+    "role": "متکلم و فقیه برجسته امامیه در بغداد",
+    "biography": "شیخ مفید در ۳۳۸ ق / ۹۴۹ م زاده شد و در بغداد با عالمان شیعه و معتزلی تحصیل کرد. او در الارشاد زندگی‌نامه امامان را تدوین کرد و در الفصول العشرة فی الغیبة به شبهات درباره غیبت پاسخ داد. ایرانیکا او را از کسانی می‌داند که غیبت را از بافت آخرالزمانی جدا کردند. در ۴۱۳ ق / ۱۰۲۲ م درگذشت.",
+    "dates": {
+      "birth": {
+        "hijri": "۳۳۸ ق",
+        "gregorian": "۹۴۹ م",
+        "sortYear": 949,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": "۴۱۳ ق",
+        "gregorian": "۱۰۲۲ م",
+        "sortYear": 1022,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-bibliographies", "iranica-gayba", "mufid-irshad", "mufid-fusul"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "sharif-murtada",
+    "name": "علی بن حسین (شریف مرتضی)",
+    "englishName": "Sharif al-Murtada (Alam al-Huda)",
+    "alternativeNames": ["علم الهدی", "مرتضی بغدادی"],
+    "role": "متکلم و فقیه امامیه، از سران بغداد",
+    "biography": "شریف مرتضی از خاندان برجسته علوی بغداد بود و پس از استادش شیخ مفید رهبری علمی امامیه را در بغداد بر عهده داشت. او با تکیه بر روش کلامی معتزلی از آموزه امامت دفاع کرد و در آثاری مانند الشافی فی الامامة و آثار فقهی‌اش بر جایگاه امام غایب استدلال آورد. ایرانیکا او را همراه مفید و طوسی از عالمانی می‌داند که به شبهه تعطیل شریعت در غیبت پاسخ دادند. در ۴۳۶ ق / ۱۰۴۴ م درگذشت.",
+    "dates": {
+      "death": {
+        "hijri": "۴۳۶ ق",
+        "gregorian": "۱۰۴۴ م",
+        "sortYear": 1044,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-gayba", "iranica-deputies"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "tusi",
+    "name": "محمد بن حسن طوسی (شیخ طوسی)",
+    "englishName": "Shaykh al-Tusi",
+    "alternativeNames": ["شیخ الطائفه", "طوسی"],
+    "role": "متکلم، فقیه و مؤلف کتاب الغیبة",
+    "biography": "شیخ طوسی از عالمان بزرگ سده پنجم بود که پس از آشوب‌های بغداد به نجف رفت و حوزه علمی آنجا را پایه‌گذاری کرد. او دو کتاب از چهار کتاب اصلی حدیث امامیه را تدوین کرد و در کتاب الغیبة، نظام‌مندترین تبیین کلامی غیبت تا زمان خود را نوشت. ایرانیکا می‌نویسد او در کنار استدلال عقلی، روایات آخرالزمانی را نیز به‌عنوان دلیل نقلی حفظ کرد. در ۴۶۰ ق / ۱۰۶۷ م درگذشت.",
+    "dates": {
+      "death": {
+        "hijri": "۴۶۰ ق",
+        "gregorian": "۱۰۶۷ م",
+        "sortYear": 1067,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-gayba", "iranica-mahdi-concept", "tusi-ghayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "majlesi",
+    "name": "محمدباقر مجلسی",
+    "englishName": "Muhammad Baqir al-Majlisi",
+    "alternativeNames": ["علامه مجلسی", "مجلسی دوم"],
+    "role": "محدث و فقیه برجسته دوره صفوی و گردآورنده بحارالانوار",
+    "biography": "محمدباقر مجلسی در ۱۶۲۷ م زاده شد و از مهم‌ترین محدثان شیعه دوازده‌امامی است. او ده‌ها اثر به عربی و فارسی نوشت و مجموعه بحارالانوار را گرد آورد که بخش بزرگی از میراث حدیثی شیعه، از جمله روایات غیبت و ظهور، را در خود جای داده است. در ۱۶۹۹ یا ۱۷۰۰ م درگذشت.",
+    "dates": {
+      "birth": {
+        "hijri": null,
+        "gregorian": "۱۶۲۷ م",
+        "sortYear": 1627,
+        "precision": "year",
+        "reliability": "exact",
+        "alternatives": []
+      },
+      "death": {
+        "hijri": null,
+        "gregorian": "۱۶۹۹–۱۷۰۰ م",
+        "sortYear": 1699,
+        "precision": "year",
+        "reliability": "approximate",
+        "alternatives": []
+      }
+    },
+    "sourceIds": ["iranica-majlesi", "majlesi-bihar"],
+    "verificationStatus": "verified"
+  }
+]

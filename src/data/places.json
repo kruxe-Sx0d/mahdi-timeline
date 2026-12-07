@@ -1,0 +1,74 @@
+[
+  {
+    "id": "samarra",
+    "name": "سامرا",
+    "englishName": "Samarra",
+    "description": "شهر نظامی‌ای در شمال بغداد که عباسیان آن را به پایتختی موقت برگزیدند. امام هادی و امام عسکری سال‌ها در آن زیر نظارت دستگاه خلافت زندگی کردند.",
+    "historicalRelevance": "محل امامت دو امام پایانی، محل گزارش تولد امام دوازدهم در سنت امامیه و نقطه آغاز غیبت صغری در روایت شیعی.",
+    "sourceIds": ["iranica-askari", "iranica-deputies"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "baghdad",
+    "name": "بغداد",
+    "englishName": "Baghdad",
+    "description": "پایتخت عباسیان و در سده چهارم و پنجم مرکز کلام و فقه امامیه. کلینی سال‌های پایانی عمر را در آن گذراند و نایبان امام غایب در آن می‌زیستند.",
+    "historicalRelevance": "مرکز نهاد نیابت، محل فعالیت متکلمانی مانند ابوسهل نوبختی، شیخ مفید و شریف مرتضی و محل درگذشت حسین بن روح.",
+    "sourceIds": ["iranica-kolayni", "iranica-deputies", "iranica-gayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "kufa",
+    "name": "کوفه",
+    "englishName": "Kufa",
+    "description": "شهر عراقی که در سده نخست اسلامی کانون جنبش‌های علوی و شیعی بود. قیام مختار در آن رخ داد و گروه‌های غالی نیز در آن فعال بودند.",
+    "historicalRelevance": "خاستگاه جنبشی که لقب مهدی را در معنای آخرالزمانی به کار برد و یکی از مراکز جامعه امامیه در دوره غیبت.",
+    "sourceIds": ["iranica-kaysaniya", "iranica-askari"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "qom",
+    "name": "قم",
+    "englishName": "Qom",
+    "description": "شهر ایرانی که از سده دوم و سوم به کانون حدیث و فقه امامیه تبدیل شد. شیخ صدوق از خانواده‌ای قمی بود و در همین شهر پرورش یافت.",
+    "historicalRelevance": "مرکز جریان حدیثی امامیه و طرف مکاتبه حسین بن روح در دوره غیبت صغری.",
+    "sourceIds": ["iranica-ebn-babawayh", "iranica-deputies"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "medina",
+    "name": "مدینه",
+    "englishName": "Medina",
+    "description": "شهر پیامبر و خاندان او در حجاز. امام هادی و امام عسکری در آن زاده شدند و محمد بن حنفیه نیز در آن می‌زیست.",
+    "historicalRelevance": "خاستگاه خاندان امامت پیش از انتقال اجباری به سامرا و محل زندگی محمد بن حنفیه در دوره کیسانیه.",
+    "sourceIds": ["iranica-askari", "iranica-kaysaniya"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ray",
+    "name": "ری",
+    "englishName": "Ray",
+    "description": "شهر کهن ایرانی در نزدیکی تهران امروزی. کلینی از روستای کُلین در نزدیکی آن برخاست و شیخ صدوق سال‌های پایانی عمر را در آن گذراند.",
+    "historicalRelevance": "مرکز فعالیت متکلمان و محدثان امامیه، از جمله ابن قبه رازی و شیخ صدوق.",
+    "sourceIds": ["iranica-kolayni", "iranica-ebn-babawayh", "iranica-ebn-qeba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "mount-radwa",
+    "name": "کوه رضوی",
+    "englishName": "Mount Radwa",
+    "description": "کوهی در غرب مدینه که در روایات کیسانی محل غیبت محمد بن حنفیه دانسته شده است.",
+    "historicalRelevance": "نماد نخستین صورت‌بندی آموزه غیبت در تاریخ اسلام، پیش از شکل‌گیری آموزه امامیه.",
+    "sourceIds": ["iranica-gayba"],
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "nishapur",
+    "name": "نیشابور",
+    "englishName": "Nishapur",
+    "description": "شهر خراسان و از مراکز مهم علمی سده چهارم. شیخ صدوق در سفر خود به آنجا با شیعیانی روبه‌رو شد که در مسئله غیبت سردرگم بودند.",
+    "historicalRelevance": "زمینه نگارش کمال‌الدین به گفته ایرانیکا؛ نشان‌دهنده گستره جغرافیایی بحث غیبت در خراسان.",
+    "sourceIds": ["iranica-ebn-babawayh"],
+    "verificationStatus": "verified"
+  }
+]

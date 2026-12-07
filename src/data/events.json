@@ -1,0 +1,866 @@
+[
+  {
+    "id": "mukhtar-revolt",
+    "title": "قیام مختار و نخستین کاربرد آشکار لقب «مهدی»",
+    "englishTitle": "Al-Mukhtar's revolt and the first messianic use of “Mahdi”",
+    "period": "p1-background",
+    "category": "politics",
+    "dates": {
+      "hijri": "۶۶–۶۷ ق",
+      "gregorian": "۶۸۵–۶۸۷ م",
+      "sortYear": 686,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "مختار بن ابی‌عبید ثقفی در کوفه قیام کرد و محمد بن حنفیه را «مهدی» خواند؛ کهن‌ترین کاربرد بی‌ابهام این لقب به معنای رهاننده آخرالزمانی.",
+    "description": "مختار در ۶۶ ق / ۶۸۵ م کوفه را گرفت و خود را «وزیر مهدی» خواند، در حالی که محمد بن حنفیه، فرزند علی بن ابی‌طالب، در مدینه بود و در قیام نقشی فعال نداشت. به گزارش ایرانیکا، در جریان این قیام لقب «مهدی» برای نخستین بار بی‌ابهام معنای رهاننده آخرالزمانی یافت. مختار در ۶۷ ق / ۶۸۷ م کشته شد؛ جنبشی که از آن برخاست بعدها کیسانیه نام گرفت.",
+    "historicalContext": "زمینه این قیام، ناکامی جنبش توابین پس از کربلا، نارضایتی کوفیان از امویان و حضور گسترده موالی (تازه‌مسلمانان غیرعرب) در سپاه مختار بود.",
+    "significance": "این رویداد نقطه آغاز پیوند «مهدویت» با یک شخصیت تاریخی زنده و با کنش سیاسی است؛ پیوندی که در سده‌های بعد در امامیه به کلی دگرگون شد.",
+    "disputes": [
+      "ارزیابی منابع از مختار یکسان نیست؛ برخی او را کین‌خواه حسین بن علی می‌دانند و برخی دیگر داعیه‌ای سیاسی.",
+      "نقش خود ابن حنفیه در این دعوی روشن نیست؛ به گزارش ایرانیکا او نه این لقب را صریحاً پذیرفت و نه آن را رد کرد."
+    ],
+    "relatedPeople": ["mukhtar-thaqafi", "muhammad-ibn-hanafiyya"],
+    "relatedLocations": ["kufa"],
+    "sourceIds": ["iranica-kaysaniya", "iranica-gayba", "arjomand-crisis"]
+  },
+  {
+    "id": "ibn-hanafiyya-death",
+    "title": "مرگ ابن حنفیه و پیدایش آموزه غیبت در کوه رضوی",
+    "englishTitle": "The death of Ibn al-Hanafiyya and the doctrine of occultation at Mount Radwa",
+    "period": "p1-background",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "۸۱ ق",
+      "gregorian": "۷۰۰ م",
+      "sortYear": 700,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "با مرگ محمد بن حنفیه در ۸۱ ق، بخشی از کیسانیه مرگ او را نپذیرفتند و گفتند در کوه رضوی پنهان شده و به‌عنوان مهدی بازخواهد گشت.",
+    "description": "محمد بن حنفیه در ۸۱ ق / ۷۰۰ م درگذشت. به گزارش منابع فرقه‌نگاری، گروهی از پیروان او مرگش را انکار کردند و معتقد شدند خدا او را از دیده‌ها پنهان کرده است. شاعر کیسانی، کثیّر عزّه، این باور را در شعر خود بازگفت که او در رضوی پنهان است و با او عسل و آب است. ایرانیکا این را نخستین‌بار در تاریخ اسلام می‌داند که «غیبت» به یکی از باورهای دینی درباره یک شخصیت تاریخی تبدیل می‌شود.",
+    "historicalContext": "کیسانیه پس از شکست قیام مختار شکل گرفت و ابن حنفیه را امام و مهدی می‌دانست. بیعت او با عبدالملک بن مروان در ۷۳ ق انتظارات آخرالزمانی پیروانش را در تنگنا گذاشت.",
+    "significance": "آموزه‌های غیبت، رجعت و بداء از این محیط به امامیه راه یافت، هرچند در امامیه صورت دیگری پیدا کرد.",
+    "disputes": [
+      "درباره چگونگی شکل‌گیری دقیق این آموزه و سهم گروه‌های مختلف کیسانی اختلاف هست؛ منابع فرقه‌نگاری چند دهه بعد از رویداد نوشته شده‌اند.",
+      "برخی گزارش‌ها مکان غیبت را رضوی و برخی جای آن را نامعلوم دانسته‌اند."
+    ],
+    "relatedPeople": ["muhammad-ibn-hanafiyya"],
+    "relatedLocations": ["mount-radwa"],
+    "sourceIds": ["iranica-gayba", "iranica-kaysaniya", "sachedina-messianism"]
+  },
+  {
+    "id": "abu-hashim-death",
+    "title": "مرگ ابوهاشم و تداوم انتظار مهدی در میان کیسانیه",
+    "englishTitle": "The death of Abu Hashim and continued Mahdist expectation among the Kaysaniyya",
+    "period": "p1-background",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "۹۸ ق",
+      "gregorian": "۷۱۷–۷۱۸ م",
+      "sortYear": 717,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "ابوهاشم عبدالله، فرزند ابن حنفیه، بی‌جانشین درگذشت و بخشی از کیسانیه او را نیز مهدی و قائم پنهان در رضوی دانستند.",
+    "description": "ابوهاشم در ۹۸ ق / ۷۱۷–۷۱۸ م بدون فرزند درگذشت. ایرانیکا گزارش می‌کند که برخی کیسانیان او را مهدی و قائم دانستند و گفتند در کوه رضوی زنده و در غیبت است. از همین محیط، شاخه هاشمیه پدید آمد که بعدها در تبلیغ جنبش عباسی نقش داشت.",
+    "historicalContext": "کیسانیه در این دوره به شاخه‌های متعدد تقسیم شده بود و هر شاخه سرنوشت امامت را به شخص دیگری پیوند می‌زد.",
+    "significance": "تکرار الگوی «غیبت یک امام» نشان می‌دهد که این ایده پیش از امامیه در محیط شیعی عراق شکل گرفته بود.",
+    "disputes": [
+      "نسبت شاخه‌های کیسانی و سرنوشت پیروان ابوهاشم در منابع فرقه‌نگاری با روایت‌های متفاوت نقل شده است."
+    ],
+    "relatedPeople": ["muhammad-ibn-hanafiyya"],
+    "relatedLocations": ["mount-radwa"],
+    "sourceIds": ["iranica-gayba", "iranica-kaysaniya"]
+  },
+  {
+    "id": "himyari-poetry",
+    "title": "شعر سید حمیری و انتقال اندیشه غیبت به محافل امامیه",
+    "englishTitle": "Al-Sayyid al-Himyari's poetry and the transmission of the occultation idea",
+    "period": "p1-background",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "پس از ۱۷۱ ق",
+      "gregorian": "پس از ۷۸۷ م",
+      "sortYear": 790,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "ابیات سید حمیری، شاعر کیسانی‌الاصل که به امام صادق پیوست، اندیشه غیبت قائم را به ادبیات امامیه وارد کرد.",
+    "description": "اسماعیل بن محمد یزید، مشهور به سید حمیری، از شاعران کیسانی بود که به امام جعفر صادق پیوست. ایرانیکا ابیاتی از او را نقل می‌کند که در آن «ولی امر» و «قائم» غیبتی ناگزیر دارد و پس از آن قیام می‌کند و شرق و غرب را از عدالت پر می‌سازد. این ابیات در منابع امامیه به‌عنوان بیان باور خودشان نقل شده است.",
+    "historicalContext": "محافل امامیه در سده دوم میان میراث کیسانی، اندیشه‌های غالیانه و حدیث امامان در حرکت بودند.",
+    "significance": "نشان می‌دهد اندیشه غیبت پیش از تدوین کتاب‌های مستقل غیبت، در شعر و حافظه امامیه حضور داشت.",
+    "disputes": ["تاریخ دقیق مرگ حمیری روشن نیست؛ منابع آن را پس از ۱۷۱ ق / ۷۸۷ م آورده‌اند."],
+    "relatedPeople": [],
+    "relatedLocations": [],
+    "sourceIds": ["iranica-gayba"]
+  },
+  {
+    "id": "musa-kazim-death",
+    "title": "مرگ موسی کاظم و پیدایش واقفیه",
+    "englishTitle": "The death of Musa al-Kazim and the rise of the Waqifiyya",
+    "period": "p1-background",
+    "category": "imamate",
+    "dates": {
+      "hijri": "۱۸۳ ق",
+      "gregorian": "۷۹۹ م",
+      "sortYear": 799,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "گروهی از یاران موسی کاظم مرگ او را نپذیرفتند، او را مهدی و قائم خواندند و آموزه «دو غیبت» را پدید آوردند.",
+    "description": "امام هفتم شیعیان در ۱۸۳ ق / ۷۹۹ م درگذشت. ایرانیکا گزارش می‌کند که گروهی از پیروانش، معروف به واقفیه، مرگ او را انکار کردند و معتقد شدند او مهدی و قائم است که در غیبت به سر می‌برد. آنان می‌گفتند قائم دو غیبت دارد، یکی کوتاه و یکی بلند؛ الگویی که از دو دوره زندان موسی کاظم گرفته شده بود.",
+    "historicalContext": "زندان‌های پیاپی امام هفتم در دوره هارون الرشید، انتظار بازگشت او را در میان بخشی از پیروان تقویت کرد.",
+    "significance": "آموزه «دو غیبت» که بعدها برای غیبت صغری و کبری به کار رفت، از واقفیه به امامیه راه یافت.",
+    "disputes": [
+      "شمار و مدت زندان‌های موسی کاظم در منابع یکسان نیست.",
+      "بخشی از واقفیان بعدها در دوره امام رضا به امامیه بازگشتند؛ اندازه این بازگشت روشن نیست."
+    ],
+    "relatedPeople": ["musa-kazim"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-mahdi-concept", "ashari-maqalat"]
+  },
+  {
+    "id": "mutawakkil-samarra",
+    "title": "انتقال امام هادی و امام عسکری به سامرا",
+    "englishTitle": "The move of Imam al-Hadi and Imam al-Askari to Samarra",
+    "period": "p2-askari",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۳۳–۲۳۴ ق",
+      "gregorian": "۸۴۷–۸۴۹ م",
+      "sortYear": 848,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "متوکل عباسی امام دهم و فرزندش حسن را از مدینه به شهر نظامی سامرا آورد؛ جایی که نظارت بر آنان آسان‌تر بود.",
+    "description": "به گزارش ایرانیکا، در ۲۳۳ ق / ۸۴۷–۸۴۸ م یا ۲۳۴ ق / ۸۴۸–۸۴۹ م، متوکل عباسی علی بن محمد الهادی و فرزندش حسن را به «عسکر سامرا» برد. از این پس لقب «عسکری» به آن دو اطلاق شد. سامرا شهری نظامی در شمال بغداد بود و امامان در آن زیر نظر مستقیم دستگاه خلافت زندگی می‌کردند.",
+    "historicalContext": "عباسیان پس از دوره مأمون، سیاست سخت‌گیرانه‌تری نسبت به علویان و امامان شیعه در پیش گرفتند.",
+    "significance": "حضور اجباری امامان در سامرا، ارتباط آنان با پیروان را به واسطه، نامه و سفرهای پنهانی وابسته کرد؛ زمینه‌ای برای شکل‌گیری نهاد وکالت.",
+    "disputes": ["سال دقیق انتقال در منابع ۲۳۳ یا ۲۳۴ ق آمده است."],
+    "relatedPeople": ["ali-al-hadi", "hasan-al-askari"],
+    "relatedLocations": ["medina", "samarra"],
+    "sourceIds": ["iranica-askari", "daftary-history"]
+  },
+  {
+    "id": "ali-hadi-death",
+    "title": "درگذشت امام هادی و آغاز امامت حسن عسکری",
+    "englishTitle": "The death of Imam al-Hadi and the beginning of al-Askari's imamate",
+    "period": "p2-askari",
+    "category": "imamate",
+    "dates": {
+      "hijri": "۲۵۴ ق",
+      "gregorian": "۸۶۸ م",
+      "sortYear": 868,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "علی بن محمد الهادی در ۲۵۴ ق در سامرا درگذشت و بر پایه سنت امامیه، فرزندش حسن چند ماه پیش از آن به جانشینی تعیین شده بود.",
+    "description": "امام دهم شیعیان در ۲۵۴ ق / ۸۶۸ م در سامرا درگذشت. ایرانیکا به نقل از منابع امامیه می‌نویسد پدرش چند ماه پیش از مرگ، حسن عسکری را جانشین خود کرد؛ برادر بزرگ‌تر، ابوجعفر محمد، پیش‌تر درگذشته بود. با این حال حق جانشینی حسن از سوی برادرش جعفر به چالش کشیده شد.",
+    "historicalContext": "امام هادی سال‌ها زیر نظارت عباسیان در سامرا زندگی کرده بود و شبکه پیروانش بیشتر از راه وکیلان و نامه‌ها با او در ارتباط بود.",
+    "significance": "با این رویداد، کوتاه‌ترین و پرتنش‌ترین دوره امامت در سامرا آغاز شد؛ دوره‌ای که به بحران جانشینی ۲۶۰ ق انجامید.",
+    "disputes": [
+      "گزارش تعیین جانشین از منابع امامیه است و منابع غیرامامی آن را بازگو نمی‌کنند.",
+      "مخالفت جعفر با جانشینی برادرش در منابع فرقه‌نگارانه و امامیه به شکل‌های متفاوت روایت شده است."
+    ],
+    "relatedPeople": ["ali-al-hadi", "hasan-al-askari", "jafar-al-askari"],
+    "relatedLocations": ["samarra"],
+    "sourceIds": ["iranica-askari", "mufid-irshad", "nawbakhti-firaq"]
+  },
+  {
+    "id": "askari-surveillance",
+    "title": "امامت حسن عسکری زیر نظارت عباسیان",
+    "englishTitle": "Al-Askari's imamate under Abbasid surveillance",
+    "period": "p2-askari",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۵۴–۲۶۰ ق",
+      "gregorian": "۸۶۸–۸۷۴ م",
+      "sortYear": 871,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "دوران شش‌ساله امامت حسن عسکری با محدودیت ارتباط، مراقبت دستگاه خلافت و فعالیت گروه‌های غالی همراه بود.",
+    "description": "امامت حسن عسکری حدود شش سال طول کشید و در بیشتر آن، ارتباط او با پیروانش محدود بود. ایرانیکا می‌نویسد او گفته می‌شود مدتی به دستور معتمد عباسی زندانی شد. در همین سال‌ها گروه‌هایی از غالیان، مانند نمیریه و اسحاقیه، در کوفه، بصره و قم فعال بودند و امام با آنان فاصله داشت.",
+    "historicalContext": "معتمد عباسی از ۲۵۶ تا ۲۷۹ ق حکومت کرد و سیاست نظارت بر امامان و سران علوی را ادامه داد.",
+    "significance": "محدودیت ارتباط، نقش واسطه‌ها و وکیلان محلی را برجسته کرد و جامعه امامیه را به سازمانی غیرمتمرکز وابسته ساخت.",
+    "disputes": [
+      "گزارش زندانی‌شدن و مدت آن در منابع یکسان نیست و برخی پژوهشگران آن را با احتیاط می‌پذیرند.",
+      "درباره گستره فعالیت گروه‌های غالی در این دوره ارزیابی منابع متفاوت است."
+    ],
+    "relatedPeople": ["hasan-al-askari"],
+    "relatedLocations": ["samarra", "kufa", "qom"],
+    "sourceIds": ["iranica-askari"]
+  },
+  {
+    "id": "mahdi-birth",
+    "title": "گزارش تولد محمد بن حسن عسکری",
+    "englishTitle": "The reported birth of Muhammad ibn al-Hasan al-Askari",
+    "period": "p2-askari",
+    "category": "imamate",
+    "dates": {
+      "hijri": "شعبان ۲۵۵ ق",
+      "gregorian": "ژوئیه–اوت ۸۶۹ م",
+      "sortYear": 869,
+      "precision": "month",
+      "alternatives": [
+        {
+          "label": "گزارش نوابختی: تولد پس از مرگ پدر",
+          "hijri": "پس از ۲۶۰ ق",
+          "gregorian": "پس از ۸۷۴ م",
+          "sourceId": "nawbakhti-firaq"
+        }
+      ]
+    },
+    "dateReliability": "disputed",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "سنت امامیه تولد محمد بن حسن را در شعبان ۲۵۵ ق در سامرا گزارش می‌کند؛ تاریخی که منابع دیگر آن را نمی‌پذیرند یا تولد را پس از مرگ پدر می‌دانند.",
+    "description": "بر پایه روایت امامیه، محمد بن حسن در شعبان ۲۵۵ ق / ژوئیه–اوت ۸۶۹ م زاده شد؛ ایرانیکا این گزارش را به الکافی (ج ۱، ص ۵۱۴) نسبت می‌دهد. منابع امامیه جزئیات تولد را پنهانی و با شاهدان محدود نقل کرده‌اند. در برابر، فرقه‌نگارانی مانند نوبختی گزارش می‌دهند گروهی از پیروان حسن عسکری معتقد بودند کنیزی از او باردار است و فرزند پس از مرگ امام زاده خواهد شد.",
+    "historicalContext": "فشار عباسیان و تجربه انکار و جست‌وجوی جانشین در دوره‌های پیشین، روایت امامیه را به پنهان‌کاری تولد پیوند داده است.",
+    "significance": "این گزارش سنگ‌بنای زنجیره دوازده‌امامی و همه بحث‌های بعدی درباره وجود امام غایب است.",
+    "disputes": [
+      "سال تولد در منابع امامیه یکسان نیست؛ ایرانیکا روایت ۲۵۵ ق را از الکافی و روایت تولد پس از مرگ پدر را از نوابختی نقل می‌کند.",
+      "ایرانیکا (کلم) می‌نویسد پاسخ به این پرسش که آیا حسن عسکری فرزندی بر جای گذاشت، همچنان محل اختلاف است."
+    ],
+    "relatedPeople": ["muhammad-al-mahdi", "hasan-al-askari"],
+    "relatedLocations": ["samarra"],
+    "sourceIds": ["iranica-askari", "iranica-deputies", "kulayni-kafi"],
+    "featured": true
+  },
+  {
+    "id": "askari-death",
+    "title": "درگذشت امام حسن عسکری",
+    "englishTitle": "The death of Imam Hasan al-Askari",
+    "period": "p2-askari",
+    "category": "imamate",
+    "dates": {
+      "hijri": "۸ ربیع‌الاول ۲۶۰ ق",
+      "gregorian": "۱ ژانویه ۸۷۴ م",
+      "sortYear": 874,
+      "precision": "day",
+      "alternatives": [
+        {
+          "label": "روایت ابن خلکان",
+          "hijri": "۸ جمادی‌الاول ۲۶۰ ق",
+          "gregorian": "۱ مارس ۸۷۴ م",
+          "sourceId": "iranica-askari"
+        }
+      ]
+    },
+    "dateReliability": "disputed",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "حسن عسکری در ۸ ربیع‌الاول ۲۶۰ ق در سامرا درگذشت؛ رویدادی که بحران جانشینی و آغاز غیبت صغری را در پی داشت.",
+    "description": "حسن عسکری در ۸ ربیع‌الاول ۲۶۰ ق / ۱ ژانویه ۸۷۴ م در سامرا درگذشت و در خانه پدرش به خاک سپرده شد. به گزارش تاریخ شیعی، او در ۱ ربیع‌الاول بیمار شد و یک هفته بعد درگذشت. معتمد عباسی پزشکانی به خانه او فرستاد و ابوعیسی بن متوکل، نماینده خلیفه، نماز میت را بر او خواند. اموالش میان مادر و برادرش جعفر تقسیم شد.",
+    "historicalContext": "امام در ۲۸ سالگی و بدون فرزند آشکار درگذشت؛ وضعیتی که پرسش جانشینی را بی‌پاسخ می‌گذاشت.",
+    "significance": "این رویداد در گاهشمار امامیه نقطه آغاز غیبت صغری است.",
+    "disputes": [
+      "روز و ماه مرگ در منابع اختلاف دارد: ۸ ربیع‌الاول در برابر ۸ جمادی‌الاول که ابن خلکان آورده است.",
+      "گزارش‌های منابع درباره حضور مأموران خلیفه در خانه امام جزئیات یکسانی ندارند."
+    ],
+    "relatedPeople": ["hasan-al-askari", "jafar-al-askari"],
+    "relatedLocations": ["samarra"],
+    "sourceIds": ["iranica-askari", "mufid-irshad", "daftary-history"],
+    "featured": true
+  },
+  {
+    "id": "succession-crisis",
+    "title": "بحران جانشینی و چنددستگی امامیه پس از ۲۶۰ ق",
+    "englishTitle": "The succession crisis and the fragmentation of the Imamiyya",
+    "period": "p2-askari",
+    "category": "imamate",
+    "dates": {
+      "hijri": "۲۶۰ ق",
+      "gregorian": "۸۷۴ م",
+      "sortYear": 874,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "با مرگ امام یازدهم، جامعه امامیه به گروه‌های متعدد تقسیم شد: انکار مرگ، انتظار فرزند پنهان، یا پذیرش امامت برادران امام.",
+    "description": "ایرانیکا به نقل از منابع فرقه‌نگاری از چهارده گروه یاد می‌کند که پس از مرگ حسن عسکری در جامعه امامیه پدید آمدند. برخی مرگ امام را انکار کردند و او را قائم دانستند؛ گروهی به فرزندی که پیش‌تر زاده شده و در غیبت است باور یافتند؛ گروهی امامت محمد یا جعفر، برادران امام، را پذیرفتند. تنها گروهی که به امامت فرزند امام یازدهم پایبند ماند، در نسل‌های بعد به امامیه دوازده‌امامی تبدیل شد.",
+    "historicalContext": "نبود فرزند آشکار، فشار سیاسی و پراکندگی پیروان در عراق و ایران، بحران را عمیق‌تر کرد.",
+    "significance": "این بحران، مسئله محوری کلام امامیه در سده چهارم شد: چگونه می‌توان وجود و امامت امام غایب را اثبات کرد؟",
+    "disputes": [
+      "شمار دقیق گروه‌ها و نسبت‌های آنها در نوابختی و اشعری قمی متفاوت است.",
+      "درباره اینکه کدام گروه در دهه‌های نخستین اکثریت داشته است، منابع هم‌داستان نیستند."
+    ],
+    "relatedPeople": ["hasan-al-askari", "muhammad-al-mahdi", "jafar-al-askari"],
+    "relatedLocations": ["samarra", "baghdad", "kufa"],
+    "sourceIds": ["iranica-askari", "iranica-gayba", "nawbakhti-firaq", "ashari-maqalat"]
+  },
+  {
+    "id": "minor-occultation-begins",
+    "title": "آغاز غیبت صغری در سنت امامیه",
+    "englishTitle": "The beginning of the Minor Occultation in Imami tradition",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۲۶۰ ق",
+      "gregorian": "۸۷۴ م",
+      "sortYear": 874,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "بر پایه آموزه امامیه، با مرگ امام یازدهم، فرزند خردسال او در غیبت رفت و ارتباط جامعه با او از راه واسطه‌هایی ادامه یافت.",
+    "description": "در سنت امامیه، غیبت صغری از ۲۶۰ ق / ۸۷۴ م آغاز می‌شود. بر پایه این روایت، محمد بن حسن که کودک بود از دیده‌ها پنهان شد و عثمان بن سعید عمری، از یاران دیرین امام هادی و امام عسکری، اداره ارتباط جامعه با او را بر عهده گرفت. ایرانیکا می‌نویسد پژوهش‌های جدید این روایت را محصول تدریجی بحران و نیاز جامعه به تبیین غیبت می‌دانند، نه گزارشی هم‌زمان با رویداد.",
+    "historicalContext": "جامعه امامیه پس از ۲۶۰ ق هم با فقدان امام آشکار روبه‌رو بود و هم با فشار دستگاه خلافت و رقابت مدعیان.",
+    "significance": "آغاز دوره‌ای هفتادساله که در آن نهاد نیابت، مرجعیت دینی و مالی جامعه امامیه را سازمان داد.",
+    "disputes": [
+      "کلم در ایرانیکا می‌نویسد گزارش‌های سنتی درباره چهار نایب تا حدی سست است و نهاد نیابت در منابع هم‌زمان دیده نمی‌شود.",
+      "زمان شکل‌گیری نهاد نیابت در پژوهش‌های جدید حدود نیمه دوم سده چهارم قمری دانسته شده است."
+    ],
+    "relatedPeople": ["uthman-al-amri", "muhammad-al-mahdi"],
+    "relatedLocations": ["samarra"],
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "klemm-four-sufara", "hussain-occultation"],
+    "featured": true
+  },
+  {
+    "id": "wikala-network",
+    "title": "شبکه وکالت و توقیعات در دو دهه نخست غیبت",
+    "englishTitle": "The wikala network and the tawqi'at in the first two decades",
+    "period": "p3-minor-occultation",
+    "category": "community",
+    "dates": {
+      "hijri": "۲۶۰–۲۸۰ ق",
+      "gregorian": "۸۷۴–۸۹۳ م",
+      "sortYear": 880,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "عثمان بن سعید و پسرش محمد، وجوه گردآمده در عراق را به سامرا می‌بردند و پاسخ‌های منسوب به امام غایب را به خط محمد صادر می‌کردند.",
+    "description": "به گزارش منابع امامیه، عثمان بن سعید، معروف به «سمان» (کره‌فروش)، وجوه شرعی گردآمده در جوامع شیعه عراق را در کیسه‌های کره پنهان می‌کرد و به سامرا می‌برد. ایرانیکا می‌نویسد در حدود دو دهه، فرمان‌ها و پاسخ‌هایی که به امام غایب نسبت داده می‌شد، به خط محمد بن عثمان صادر شد. الکافی نیز روایاتی دارد که تنها به‌طور مبهم از توقیعات یاد می‌کند.",
+    "historicalContext": "جامعه امامیه در عراق زیر نظارت عباسیان بود و ارتباط آشکار با امام ممکن نبود؛ شبکه وکیلان این خلأ را پر می‌کرد.",
+    "significance": "این شبکه، ستون فقرات سازمان امامیه در دوره غیبت و پایه اقتصادی و ارتباطی نیابت بود.",
+    "disputes": [
+      "الکافی هیچ اشاره صریحی به تعیین عثمان به‌عنوان واسطه ندارد؛ این آموزه در آثار متأخر صریح‌تر شده است.",
+      "تاریخ پایان این مرحله و گذار به نیابت رسمی روشن نیست."
+    ],
+    "relatedPeople": ["uthman-al-amri", "muhammad-ibn-uthman"],
+    "relatedLocations": ["samarra", "baghdad", "kufa"],
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "kulayni-kafi"]
+  },
+  {
+    "id": "tawqiat-collections",
+    "title": "گردآوری مجموعه‌های توقیع و مکاتبه",
+    "englishTitle": "The formation of collections of tawqi'at and correspondence",
+    "period": "p3-minor-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": null,
+      "gregorian": null,
+      "sortYear": null,
+      "precision": "unknown",
+      "alternatives": []
+    },
+    "dateReliability": "unknown",
+    "confidence": "uncertain",
+    "verificationStatus": "verified",
+    "summary": "توقیعات، پاسخ‌های مکتوب منسوب به امام غایب، در سده چهارم قمری در آثار غیبت‌نگاری گرد آمدند؛ اما تاریخ شکل‌گیری مجموعه‌ها روشن نیست.",
+    "description": "توقیعات نامه‌هایی بودند که به امام غایب نسبت داده می‌شد و از راه نایبان به پرسشگران می‌رسید. این نامه‌ها در سده چهارم قمری در آثار غیبت‌نگاری گردآوری شد، اما تاریخ دقیق شکل‌گیری مجموعه‌ها و سرنوشت نسخه‌های نخستین روشن نیست. ایرانیکا می‌نویسد بیشتر آثاری که منحصراً به غیبت پرداخته‌اند از میان رفته‌اند و آنچه مانده، نقل‌های پراکنده در آثار بعدی است.",
+    "historicalContext": "جامعه امامیه پس از قطع ارتباط مستقیم، نیازمند متن مکتوبی بود که اقتدار دینی را به امام غایب پیوند دهد.",
+    "significance": "توقیعات، ماده خام اصلی کلام غیبت و در همان حال یکی از محل‌های مناقشه درباره اصالت گزارش‌های نیابت است.",
+    "disputes": [
+      "اصالت و تاریخ‌گذاری توقیعات در پژوهش‌های دانشگاهی محل بحث است.",
+      "سندهای نقل این نامه‌ها در آثار مختلف یکسان نیست."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [],
+    "sourceIds": ["iranica-deputies", "iranica-mahdi-concept", "tusi-ghayba"]
+  },
+  {
+    "id": "uthman-death",
+    "title": "درگذشت عثمان بن سعید عمری",
+    "englishTitle": "The death of Uthman ibn Sa'id al-Amri",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": null,
+      "gregorian": "حدود ۸۸۰ م",
+      "sortYear": 880,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "نخستین نایب شناخته‌شده در سنت امامیه، حدود ۸۸۰ م درگذشت و پسرش محمد بن عثمان جای او را گرفت.",
+    "description": "عثمان بن سعید عمری، نخستین نایب در سنت امامیه، حدود ۸۸۰ م درگذشت. منابع او را از یاران نزدیک امام هادی و امام عسکری و مسئول کفن و دفن امام یازدهم معرفی می‌کنند و می‌گویند او امام غایب را با چشم خود دیده بود. پس از او پسرش محمد بن عثمان جانشین شد. اطلاعات زندگی‌نامه‌ای درباره او در منابع اندک و قالبی است.",
+    "historicalContext": "جامعه امامیه در آستانه دهه ۸۸۰ م با افزایش فشار عباسیان و پراکندگی رهبری روبه‌رو بود.",
+    "significance": "جانشینی فرزند، الگوی موروثی‌شدن نیابت را در دو نسل نخست تثبیت کرد.",
+    "disputes": [
+      "ایرانیکا می‌نویسد گزارش‌های مربوط به دو نایب نخست بسیار کلیشه‌ای و کم‌جزئیات است.",
+      "تاریخ دقیق مرگ او در منابع به سال قمری مشخص نیامده است."
+    ],
+    "relatedPeople": ["uthman-al-amri", "muhammad-ibn-uthman"],
+    "relatedLocations": ["samarra"],
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "tusi-ghayba"]
+  },
+  {
+    "id": "abu-sahl-tanbih",
+    "title": "کتاب التنبیه ابوسهل نوبختی و توصیف بحران غیبت",
+    "englishTitle": "Abu Sahl al-Nawbakhti's Kitab al-Tanbih and the crisis of the occultation",
+    "period": "p3-minor-occultation",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "۲۹۰–۳۰۰ ق",
+      "gregorian": "۹۰۳–۹۱۳ م",
+      "sortYear": 908,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "ابوسهل نوبختی در رساله التنبیه، وضعیت جامعه را حدود بیست سال پس از مرگ امام یازدهم توصیف کرد و راهی عقلی برای تبیین غیبت جست.",
+    "description": "ابوسهل اسماعیل بن علی نوبختی، متکلم و از سران شیعه در بغداد، رساله‌ای با نام التنبیه نوشت. ایرانیکا تاریخ نگارش آن را میان ۹۰۳ و ۹۱۳ م می‌داند. او در بخش باقی‌مانده این رساله، وضعیت حدود بیست سال پس از مرگ امام یازدهم را توصیف می‌کند: بیشتر یاران نزدیک امام مرده بودند، نشانه‌ای از امام در دست نبود و جامعه دلیلی برای اثبات وجود او نداشت. او کوشید با استدلال عقلی، نه فقط روایت، غیبت را تبیین کند.",
+    "historicalContext": "نخستین نسل از یاران امامان از میان رفته بود و انتظار بازگشت سریع امام بی‌نتیجه مانده بود.",
+    "significance": "یکی از نخستین کوشش‌های کلامی برای عقلانی‌کردن غیبت و جدا کردن آن از انتظار آخرالزمانی.",
+    "disputes": [
+      "اصل کتاب از میان رفته و تنها بخش‌هایی از آن در کمال‌الدین صدوق نقل شده است.",
+      "تاریخ دقیق نگارش در همان بازه ۹۰۳ تا ۹۱۳ م معلوم نیست."
+    ],
+    "relatedPeople": ["abu-sahl-nawbakhti"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-deputies", "iranica-abu-sahl", "iranica-gayba"]
+  },
+  {
+    "id": "impostor-914",
+    "title": "مدعیان نیابت و دعوی دروغین در آغاز سده چهارم",
+    "englishTitle": "False claimants to representation in the early fourth century",
+    "period": "p3-minor-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۳۰۲ ق",
+      "gregorian": "۹۱۴–۹۱۵ م",
+      "sortYear": 914,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "مردی که مدعی بود پسر امام یازدهم از غیبت بازگشته است به مقتدر عباسی تحویل داده شد و در همان سال‌ها حلاج نیز مدعی ارتباط با امام شد.",
+    "description": "ایرانیکا گزارش می‌کند در ۳۰۲ ق / ۹۱۴–۹۱۵ م، نقیب شیعیان بغداد مردی را که مدعی بود پسر امام یازدهم از غیبت بازگشته است به مقتدر عباسی تحویل داد. در همان سال‌ها حسین بن منصور حلاج، عارف و مدعی، ارتباط با امام غایب و نایب او را ادعا می‌کرد. این ادعاها مقام نیابت را به مسئله‌ای رقابتی و خطرناک تبدیل کرد.",
+    "historicalContext": "دوره مقتدر عباسی با رقابت وزیران و فشار متناوب بر شیعیان همراه بود.",
+    "significance": "زمینه‌ساز بازتعریف نهاد نیابت با لقب «سفیر» و افزایش اقتدار آن در سال‌های بعد شد.",
+    "disputes": [
+      "جزئیات این رویداد فقط در منابع متأخر و به‌صورت خلاصه آمده است.",
+      "نسبت میان ادعای حلاج و ادعای نیابت در منابع روشن نیست."
+    ],
+    "relatedPeople": ["muhammad-al-mahdi"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-abu-sahl"]
+  },
+  {
+    "id": "muhammad-uthman-death",
+    "title": "درگذشت محمد بن عثمان و آغاز نیابت حسین بن روح",
+    "englishTitle": "The death of Muhammad ibn Uthman and the succession of Ibn Ruh",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۳۰۴ ق",
+      "gregorian": "۹۱۷ م",
+      "sortYear": 917,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "دومین نایب در ۳۰۴ ق درگذشت و حسین بن روح نوبختی، از خاندان بانفوذ نوبختی، جانشین او شد.",
+    "description": "محمد بن عثمان عمری، دومین نایب، در ۳۰۴ ق / ۹۱۷ م درگذشت. ایرانیکا می‌نویسد او نزدیک به چهل و پنج سال ریاست «مجلس امام» را داشت. پس از او حسین بن روح نوبختی جانشین شد؛ شخصیتی از خاندان نوبختی که در دستگاه خلافت عباسی نفوذ داشتند. اندکی بعد، نخستین توقیعی که نیابت او را تأیید می‌کرد، منتشر شد.",
+    "historicalContext": "خاندان نوبختی در سده چهارم از وزیران و کاتبان بانفوذ دستگاه عباسی بودند.",
+    "significance": "با انتقال نیابت به خاندان نوبختی، این نهاد به ساختاری سیاسی و کلامی نیرومندتر تبدیل شد.",
+    "disputes": [
+      "گزارش‌های منابع درباره مدت و حدود اختیارات محمد بن عثمان یکدست نیست.",
+      "ایرانیکا احتمال می‌دهد دو نایب نخست بعدها در چارچوب نهاد سفارت بازخوانی شده باشند."
+    ],
+    "relatedPeople": ["muhammad-ibn-uthman", "husayn-ibn-ruh"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-deputies", "tusi-ghayba"]
+  },
+  {
+    "id": "ibn-ruh-first-decree",
+    "title": "نخستین توقیع دوره حسین بن روح",
+    "englishTitle": "The first decree of Ibn Ruh al-Nawbakhti's term",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۲۴ شوال ۳۰۵ ق",
+      "gregorian": "۹ آوریل ۹۱۸ م",
+      "sortYear": 918,
+      "precision": "day",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "حسین بن روح در ۹ آوریل ۹۱۸ م نخستین توقیع تازه امام غایب را منتشر کرد که نیابت او را تأیید می‌کرد.",
+    "description": "به گزارش طوسی و به نقل ایرانیکا، در ۲۴ شوال ۳۰۵ ق / ۹ آوریل ۹۱۸ م، حسین بن روح نخستین توقیع تازه امام غایب را منتشر کرد. مضمون آن تأیید او به‌عنوان سرپرست جامعه شیعه بود. این رویداد، ارتباط رسمی با امام غایب را پس از حدود یک ربع قرن وقفه از سر گرفت.",
+    "historicalContext": "دوره مقتدر عباسی و رقابت وزیران شیعه‌مذهب و مخالفانشان، فضای سیاسی متغیری برای امامیه ساخته بود.",
+    "significance": "نقطه عطف بازسازی سازمان نیابت و پیوند دوباره جامعه با اقتدار امام غایب.",
+    "disputes": [
+      "ایرانیکا این توقیع را بخشی از تلاش برای ارتقای مقام سفیر و تحکیم اقتدار او می‌داند و اصالت تاریخی آن را مفروض نمی‌گیرد."
+    ],
+    "relatedPeople": ["husayn-ibn-ruh"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-deputies", "tusi-ghayba"]
+  },
+  {
+    "id": "ibn-ruh-qom",
+    "title": "نامه‌نگاری حسین بن روح با عالمان قم",
+    "englishTitle": "Ibn Ruh's correspondence with the scholars of Qom",
+    "period": "p3-minor-occultation",
+    "category": "community",
+    "dates": {
+      "hijri": "۳۰۵–۳۲۶ ق",
+      "gregorian": "۹۱۷–۹۳۸ م",
+      "sortYear": 928,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "نامه‌های اهل قم با پرسش‌های فقهی و کلامی به بغداد می‌رسید و حسین بن روح به نام امام پاسخ می‌داد.",
+    "description": "ایرانیکا می‌نویسد حسین بن روح با متکلمان قم، کانون جریان حدیثی امامیه، در ارتباط بود. نامه‌های اهل قم با پرسش‌ها و درخواست‌ها به بغداد می‌رسید و او به نام امام پاسخ می‌داد و گاه در مسائل فقهی حکم می‌کرد. او اثری فقهی نیز برای عالمان قم فرستاد.",
+    "historicalContext": "قم در سده چهارم مرکز حدیث و فقه امامیه بود و بغداد مرکز کلام و سیاست؛ پیوند این دو برای انسجام جامعه ضروری بود.",
+    "significance": "نشان می‌دهد نیابت نهادی صرفاً سیاسی نبود و مرجعیت دینی و حقوقی نیز داشت.",
+    "disputes": ["جزئیات این مکاتبات بیشتر از طریق آثار طوسی و منابع متأخر شناخته شده است."],
+    "relatedPeople": ["husayn-ibn-ruh"],
+    "relatedLocations": ["qom", "baghdad"],
+    "sourceIds": ["iranica-deputies"]
+  },
+  {
+    "id": "ibn-ruh-death",
+    "title": "درگذشت حسین بن روح نوبختی",
+    "englishTitle": "The death of Husayn ibn Ruh al-Nawbakhti",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۳۲۶ ق",
+      "gregorian": "۱۹ ژوئن ۹۳۸ م",
+      "sortYear": 938,
+      "precision": "day",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "سومین نایب در ۱۹ ژوئن ۹۳۸ م در بغداد درگذشت و علی بن محمد سمری جانشین او شد.",
+    "description": "حسین بن روح در ۱۹ ژوئن ۹۳۸ م درگذشت و در محله نوبختیه بغداد به خاک سپرده شد. دوران نیابت او با فراز و فرود سیاسی همراه بود: مدتی به دلایلی نامعلوم از دید پنهان شد و سپس با حمایت علی بن محمد بن فرات، وزیر شیعه‌مذهب، توانست آشکارا به کار خود ادامه دهد. علی بن محمد سمری پس از او جانشین شد.",
+    "historicalContext": "دوره مقتدر و راضی، و کشمکش وزیران بر سر قدرت، بر موقعیت او اثر می‌گذاشت.",
+    "significance": "با مرگ او، پرجزئیات‌ترین دوره نیابت در منابع امامیه به پایان رسید.",
+    "disputes": [
+      "دلایل پنهان‌شدن موقت او در منابع روشن نیست؛ ایرانیکا آن را به دلایل نامعلوم می‌خواند."
+    ],
+    "relatedPeople": ["husayn-ibn-ruh", "ali-al-samarri"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-deputies", "iranica-gayba", "tusi-ghayba"]
+  },
+  {
+    "id": "samarri-final-letter",
+    "title": "توقیع پایانی و پایان غیبت صغری",
+    "englishTitle": "The final decree and the end of the Minor Occultation",
+    "period": "p3-minor-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۳۲۹ ق",
+      "gregorian": "۹۴۱ م",
+      "sortYear": 941,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "traditionally-reported",
+    "verificationStatus": "verified",
+    "summary": "علی بن محمد سمری شش روز پیش از مرگش توقیعی دریافت کرد که او را از تعیین جانشین بازداشت و غیبت کامل را اعلام کرد.",
+    "description": "علی بن محمد سمری، چهارمین نایب، در ۳۲۹ ق / ۹۴۱ م درگذشت. به گزارش صدوق و طوسی، شش روز پیش از مرگ، توقیعی به او رسید که می‌گفت در شش روز خواهد مرد و کسی را جانشین خود نکند، زیرا غیبت کامل آغاز شده است. با مرگ او، دوره غیبت صغری در سنت امامیه پایان یافت.",
+    "historicalContext": "نهاد نیابت در سال‌های پایانی با کاهش اقتدار و افزایش مدعیان روبه‌رو بود؛ طوسی می‌نویسد مدعیان پس از سمری در نظر جامعه «کافر پنهان و سردرگم» شمرده شدند.",
+    "significance": "پایان دوره نیابت و آغاز غیبت کبری؛ نقطه‌ای که کلام امامیه را ناچار به تبیین عقلانی غیبت طولانی کرد.",
+    "disputes": [
+      "این توقیع در منابعی نقل شده که ده‌ها سال پس از رویداد نگاشته شده‌اند؛ اصالت آن در پژوهش دانشگاهی مسلم دانسته نمی‌شود.",
+      "تاریخ مرگ سمری در منابع یکسان نیست، هرچند سال ۳۲۹ ق غالب است."
+    ],
+    "relatedPeople": ["ali-al-samarri", "muhammad-al-mahdi"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-deputies", "saduq-kamal", "tusi-ghayba"],
+    "featured": true
+  },
+  {
+    "id": "major-occultation-begins",
+    "title": "آغاز غیبت کبری و دوره حیرت",
+    "englishTitle": "The beginning of the Major Occultation and the era of perplexity",
+    "period": "p4-major-occultation",
+    "category": "occultation",
+    "dates": {
+      "hijri": "۳۲۹ ق",
+      "gregorian": "۹۴۱ م",
+      "sortYear": 941,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "پس از مرگ آخرین نایب، ارتباط سازمان‌یافته با امام غایب قطع شد و جامعه امامیه وارد دوره‌ای شد که منابع آن را «حیرت» می‌نامند.",
+    "description": "با مرگ آخرین نایب در ۳۲۹ ق / ۹۴۱ م، دوره‌ای آغاز شد که منابع امامیه آن را حیرت می‌نامند. پرسش‌های بنیادین جامعه این بود: آیا غیبت می‌تواند از عمر طبیعی انسان فراتر رود؟ آیا امام در غیبت درگذشته است؟ چه کسی اقتدار دینی جامعه را دارد؟ ایرانیکا می‌نویسد این بحران، محرک اصلی تدوین کلام غیبت در سده چهارم و پنجم شد.",
+    "historicalContext": "دوره‌ای که در آن بیشتر یاران نزدیک امامان از میان رفته بودند و جامعه امامیه به دنبال چارچوبی برای ادامه حیات دینی خود بود.",
+    "significance": "گذار از انتظار کوتاه‌مدت به تبیین بلندمدت غیبت؛ سرچشمه ادبیات کلامی غیبت.",
+    "disputes": [
+      "تعیین دقیق آغاز غیبت کبری بر پذیرش گزارش توقیع پایانی استوار است.",
+      "مرز میان غیبت صغری و کبری در منابع مختلف متفاوت توصیف شده است."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [],
+    "sourceIds": ["iranica-gayba", "iranica-deputies", "arjomand-absconditus"]
+  },
+  {
+    "id": "kulayni-kafi",
+    "title": "تدوین الکافی به دست کلینی",
+    "englishTitle": "Al-Kulayni compiles al-Kafi",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "پیش از ۳۲۹ ق",
+      "gregorian": "پیش از ۹۴۱ م",
+      "sortYear": 941,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "کلینی پس از بیست سال کار در بغداد، الکافی را به پایان رساند؛ مجموعه‌ای که روایات امامت و غیبت را در دسترس نسل‌های بعد گذاشت.",
+    "description": "محمد بن یعقوب کلینی، عالم ایرانی‌الاصل از کُلین نزدیک ری، بیست سال بر الکافی کار کرد و آن را در بغداد به پایان رساند. دو جلد نخست، معروف به اصول کافی، به امامت و شناخت حجت خدا اختصاص دارد و روایات مربوط به غیبت در همان بخش نقل شده است. ایرانیکا می‌نویسد پیش از کلینی، منابعی مانند محاسن برقی حتی به شمار امامان و آموزه غیبت نمی‌پرداختند.",
+    "historicalContext": "کلینی در دوره‌ای می‌نوشت که جامعه امامیه در حال تثبیت آموزه دوازده امام و غیبت بود.",
+    "significance": "الکافی نخستین مجموعه جامع حدیث امامیه و بستر اصلی انتقال روایات غیبت به سده‌های بعد است.",
+    "disputes": [
+      "تاریخ دقیق اتمام الکافی روشن نیست؛ تنها سال درگذشت مؤلف مستند است که خود در منابع ۳۲۸ یا ۳۲۹ ق آمده است."
+    ],
+    "relatedPeople": ["kulayni"],
+    "relatedLocations": ["baghdad", "ray", "qom"],
+    "sourceIds": ["iranica-kolayni", "iranica-mahdi-concept", "kulayni-kafi"]
+  },
+  {
+    "id": "ibn-qiba-polemics",
+    "title": "دفاع کلامی ابن قبه رازی از غیبت",
+    "englishTitle": "Ibn Qiba al-Razi's theological defence of the occultation",
+    "period": "p4-major-occultation",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "پیش از ۳۱۹ ق",
+      "gregorian": "پیش از ۹۳۱ م",
+      "sortYear": 917,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "ابن قبه رازی با استدلال‌های عقلی کوشید نشان دهد غیبت امام، نتیجه منطقی آموزه امامت است و هدایت الهی را از میان نمی‌برد.",
+    "description": "ابوجعفر محمد بن عبدالرحمان، معروف به ابن قبه رازی، متکلمی بود که از معتزله به تشیع گروید و در ری فعال بود. ایرانیکا او را از برجسته‌ترین متکلمان امامیه در نخستین سده غیبت می‌داند. او در آثاری مانند کتاب الانصاف فی الامامة و المسئلة المفردة، با تکیه بر آموزه امامت و مقایسه با نبوت، استدلال کرد که امام می‌تواند در غیبت باشد و این غیبت، حجت خدا را از زمین برنمی‌دارد.",
+    "historicalContext": "مکتب کلامی بغداد در اواخر سده سوم و اوایل سده چهارم در حال پذیرش روش‌های معتزلی بود.",
+    "significance": "زمینه‌ساز کلام غیبت در مکتب بغداد و پیش‌درآمد کار مفید و طوسی.",
+    "disputes": [
+      "از زندگی او اطلاعات اندکی در دست است و بیشتر آثارش پراکنده یا مفقود شده‌اند.",
+      "تاریخ دقیق مرگش معلوم نیست؛ ایرانیکا آن را پیش از ۳۱۹ ق / ۹۳۱ م می‌داند."
+    ],
+    "relatedPeople": ["ibn-qiba-razi"],
+    "relatedLocations": ["ray"],
+    "sourceIds": ["iranica-ebn-qeba", "iranica-gayba", "iranica-mahdi-concept"]
+  },
+  {
+    "id": "nuamani-ghayba",
+    "title": "تألیف کتاب الغیبة نعمانی",
+    "englishTitle": "Al-Nu'mani writes the Kitab al-Ghayba",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "میان ۳۴۰ تا ۳۶۰ ق",
+      "gregorian": "۹۵۰–۹۷۰ م",
+      "sortYear": 960,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "نعمانی کتاب الغیبة را برای جامعه‌ای نوشت که در حیرت بود؛ اثری که نخستین کاربرد اصطلاح «سفرا» در آن دیده می‌شود.",
+    "description": "محمد بن ابراهیم نعمانی، معروف به ابن ابی‌زینب، کتاب الغیبة را در پاسخ به حیرت جامعه امامیه نوشت. ایرانیکا می‌نویسد اصطلاح «سفرا» نخستین بار در این کتاب (ص ۱۱۳–۱۱۵) دیده می‌شود. نعمانی با گردآوری روایات امامان کوشید غیبت را توضیح دهد و پایه‌های نقلی کلام غیبت را فراهم کند.",
+    "historicalContext": "در میانه سده چهارم، نسل‌هایی که امام حاضر را ندیده بودند، به دنبال پشتوانه حدیثی برای باور خود بودند.",
+    "significance": "یکی از دو تک‌نگاری کهن درباره غیبت که به دست ما رسیده و منبع اصلی گزارش‌های بعدی است.",
+    "disputes": [
+      "سال درگذشت نعمانی در منابع ۹۵۶ یا ۹۷۱ م آمده و تاریخ تألیف کتاب روشن نیست."
+    ],
+    "relatedPeople": ["nuamani"],
+    "relatedLocations": [],
+    "sourceIds": ["iranica-deputies", "iranica-mahdi-concept", "numani-ghayba"]
+  },
+  {
+    "id": "saduq-kamal",
+    "title": "کمال‌الدین صدوق و تثبیت آموزه غیبت",
+    "englishTitle": "Al-Saduq's Kamal al-Din and the consolidation of the occultation doctrine",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "پیش از ۳۸۱ ق",
+      "gregorian": "۹۷۸–۹۹۱ م",
+      "sortYear": 985,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "شیخ صدوق با نگارش کمال‌الدین، روایت امامیه درباره تولد و غیبت امام دوازدهم را به شکل نظام‌مند تثبیت کرد.",
+    "description": "شیخ صدوق در سفر به نیشابور دید که شیعیان آنجا در مسئله غیبت سردرگم‌اند. ایرانیکا می‌نویسد او سپس کمال‌الدین و تمام‌النعمة را برای اثبات غیبت و رفع حیرت گرد آورد؛ یکی از نخستین آثار مستقل در این موضوع. صدوق در آن، توقیع پایانی و روایات تولد امام دوازدهم را نقل می‌کند و غیبت امام را با غیبت پیامبران مقایسه می‌کند.",
+    "historicalContext": "مکتب حدیثی قم در برابر کلام معتزلی‌گرای بغداد قرار داشت و صدوق نماینده اصلی جریان نخست بود.",
+    "significance": "کمال‌الدین شکل نهایی روایت امامیه درباره تولد و غیبت امام دوازدهم را تثبیت کرد.",
+    "disputes": [
+      "ایرانیکا (امیرمعزی) می‌نویسد شکل‌گیری کامل آموزه نیابت چهارگانه تا نیمه دوم سده چهارم قمری به درازا کشید.",
+      "تاریخ دقیق نگارش کمال‌الدین معلوم نیست؛ تنها بازه پیش از درگذشت مؤلف در ۳۸۱ ق روشن است."
+    ],
+    "relatedPeople": ["saduq"],
+    "relatedLocations": ["qom", "ray", "nishapur"],
+    "sourceIds": ["iranica-ebn-babawayh", "iranica-mahdi-concept", "saduq-kamal"]
+  },
+  {
+    "id": "mufid-death",
+    "title": "شیخ مفید و بازسازی کلامی غیبت",
+    "englishTitle": "Shaykh al-Mufid and the theological reconstruction of the occultation",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "۴۱۳ ق",
+      "gregorian": "۱۰۲۲ م",
+      "sortYear": 1022,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "شیخ مفید با الارشاد و الفصول العشرة، غیبت را با استدلال کلامی معتزلی‌تبار تبیین کرد و آن را از چارچوب آخرالزمانی جدا ساخت.",
+    "description": "محمد بن محمد بن نعمان، معروف به شیخ مفید، در ۴۱۳ ق / ۱۰۲۲ م درگذشت. ایرانیکا او را از کسانی می‌داند که غیبت را از بافت آخرالزمانی جدا کردند و به عنصری از خداشناسی شیعی تبدیل کردند. مفید در الارشاد زندگی‌نامه امامان را تدوین کرد و در آثاری مانند الفصول العشرة فی الغیبة به شبهات درباره غیبت پاسخ داد.",
+    "historicalContext": "مکتب بغداد در سده چهارم و پنجم، کلام امامیه را با روش‌های معتزلی بازسازی کرد.",
+    "significance": "مفید نقطه آغاز کلام نظام‌مند امامیه درباره امام غایب است.",
+    "disputes": [
+      "ایرانیکا در یک مورد سال درگذشت او را ۱۰۳۲ م نوشته که با ۴۱۳ ق / ۱۰۲۲ م در دیگر مدخل‌ها و منابع سازگار نیست؛ تاریخ ۱۰۲۲ م در این پروژه مبنا قرار گرفته است."
+    ],
+    "relatedPeople": ["mufid"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-bibliographies", "mufid-irshad", "mufid-fusul"]
+  },
+  {
+    "id": "murtada-death",
+    "title": "شریف مرتضی و تداوم عقل‌گرایی امامیه",
+    "englishTitle": "Sharif al-Murtada and Imami rationalism",
+    "period": "p4-major-occultation",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "۴۳۶ ق",
+      "gregorian": "۱۰۴۴ م",
+      "sortYear": 1044,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "شریف مرتضی در ۴۳۶ ق درگذشت؛ او همراه مفید و طوسی پاسخ کلامی به شبهه «تعطیل شریعت در غیبت» را صورت‌بندی کرد.",
+    "description": "علی بن حسین، شریف مرتضی، متکلم و فقیه برجسته بغداد، در ۴۳۶ ق / ۱۰۴۴ م درگذشت. ایرانیکا او را همراه شیخ مفید و شیخ طوسی از عالمانی می‌داند که با تکیه بر کلام معتزلی، این اتهام را که غیبت امام به تعطیل شریعت می‌انجامد رد کردند. او در آثاری مانند الشافی فی الامامة از آموزه امامت دفاع کرد.",
+    "historicalContext": "در سده پنجم، امامیه در بغداد به عنوان جامعه‌ای سازمان‌یافته با عالمان و مدارس شناخته می‌شد.",
+    "significance": "تثبیت پاسخ عقلانی به مسئله غیبت طولانی و پیوند آن با نظریه لطف و تکلیف.",
+    "disputes": [],
+    "relatedPeople": ["sharif-murtada"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-deputies"]
+  },
+  {
+    "id": "tusi-ghayba",
+    "title": "شیخ طوسی و تدوین کتاب الغیبة",
+    "englishTitle": "Shaykh al-Tusi and the Kitab al-Ghayba",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "۴۶۰ ق",
+      "gregorian": "۱۰۶۷ م",
+      "sortYear": 1067,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "شیخ طوسی در کتاب الغیبة، نظام‌مندترین تبیین کلامی غیبت تا آن زمان را نوشت و در کنار آن، روایات آخرالزمانی را نیز حفظ کرد.",
+    "description": "ابوجعفر محمد بن حسن طوسی، معمار کلام و فقه امامیه در سده پنجم، کتاب الغیبة را نوشت. ایرانیکا می‌نویسد مقدمه این کتاب، نظام‌مندترین تبیین کلامی غیبت تا آن زمان است و طوسی در کنار استدلال عقلی، بسیاری از روایات آخرالزمانی را نیز به‌عنوان دلیل نقلی حفظ کرد. با آثار او، آموزه دوازده امام و دو غیبت به شکل تثبیت‌شده درآمد.",
+    "historicalContext": "بغداد در سده پنجم مرکز علمی امامیه بود و طوسی پس از آشوب‌های سیاسی به نجف رفت.",
+    "significance": "کتاب الغیبة مرجع اصلی آثار بعدی در موضوع غیبت شد.",
+    "disputes": [
+      "تاریخ دقیق نگارش کتاب روشن نیست؛ سال ۴۶۰ ق سال درگذشت مؤلف است."
+    ],
+    "relatedPeople": ["tusi"],
+    "relatedLocations": ["baghdad"],
+    "sourceIds": ["iranica-gayba", "iranica-mahdi-concept", "tusi-ghayba"]
+  },
+  {
+    "id": "majlesi-bihar",
+    "title": "تدوین بحارالانوار",
+    "englishTitle": "The compilation of Bihar al-Anwar",
+    "period": "p4-major-occultation",
+    "category": "scholarship",
+    "dates": {
+      "hijri": "۱۱۱۰ ق",
+      "gregorian": "۱۶۹۹–۱۷۰۰ م",
+      "sortYear": 1699,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "محمدباقر مجلسی مجموعه بحارالانوار را گرد آورد و انبوه روایات مربوط به غیبت و ظهور را در یک دایرةالمعارف فراهم کرد.",
+    "description": "محمدباقر مجلسی، عالم برجسته دوره صفوی، مجموعه بحارالانوار را گرد آورد. این اثر دایرةالمعارفی، انبوهی از روایات شیعی از جمله روایات مربوط به غیبت و ظهور را در یک مجموعه فراهم کرد و در سده‌های بعد محل مراجعه گسترده شد. ایرانیکا تاریخ وفات او را ۱۶۹۹ یا ۱۷۰۰ م می‌دهد.",
+    "historicalContext": "این رویداد تنها به‌عنوان یک نقطه تداوم سنت مهدوی در دوره‌های متأخر آورده شده است و تاریخ صفوی در این پروژه بررسی نمی‌شود.",
+    "significance": "نمونه‌ای از انباشت و بازتولید سنت مهدوی در ادبیات حدیثی متأخر.",
+    "disputes": ["سال دقیق وفات مجلسی در منابع ۱۶۹۹ یا ۱۷۰۰ م آمده است."],
+    "relatedPeople": ["majlesi"],
+    "relatedLocations": [],
+    "sourceIds": ["iranica-majlesi", "majlesi-bihar"]
+  }
+]

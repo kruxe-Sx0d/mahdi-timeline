@@ -1,0 +1,38 @@
+[
+  {
+    "id": "politics",
+    "title": "سیاست و قدرت",
+    "englishTitle": "Politics and power",
+    "description": "رویدادهایی که با خلافت عباسی، جنبش‌های سیاسی و رقابت بر سر اقتدار پیوند دارند."
+  },
+  {
+    "id": "doctrine",
+    "title": "کلام و اندیشه",
+    "englishTitle": "Theology and ideas",
+    "description": "شکل‌گیری و دگرگونی آموزه‌های مربوط به مهدی، غیبت، رجعت و بداء."
+  },
+  {
+    "id": "imamate",
+    "title": "امامت و جانشینی",
+    "englishTitle": "Imamate and succession",
+    "description": "مسئله جانشینی امامان و مناقشات بر سر مصداق امام."
+  },
+  {
+    "id": "occultation",
+    "title": "غیبت و نیابت",
+    "englishTitle": "Occultation and representation",
+    "description": "آغاز، تداوم و پایان غیبت صغری و ساختار نیابت."
+  },
+  {
+    "id": "community",
+    "title": "جامعه و شبکه پیروان",
+    "englishTitle": "Community and networks",
+    "description": "شبکه وکالت، نامه‌نگاری، گردآوری وجوه و پیوند جوامع امامیه در عراق و ایران."
+  },
+  {
+    "id": "scholarship",
+    "title": "دانش و تألیف",
+    "englishTitle": "Scholarship and authorship",
+    "description": "تدوین آثار حدیثی و کلامی که سنت مهدوی را صورت‌بندی کردند."
+  }
+]
