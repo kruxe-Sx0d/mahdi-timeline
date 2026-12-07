@@ -26,6 +26,12 @@ Persian text is original; no passages are reproduced.
 - Deployment: static-only `wrangler.jsonc`, no `main`, assets from `./dist`, SPA fallback.
 - Release prep: `npx wrangler deploy --dry-run` passed — 15 asset files read from `dist`, "No bindings
   found", no publish performed.
+- Worker preview verified locally (`wrangler dev`): `/`, `/timeline`, `/timeline/mahdi-birth`, `/sources`
+  and an unknown path all return 200 `text/html` from `dist/` through the SPA fallback.
+- `compatibility_date` is `2026-12-07`, today's date in UTC. The host clock reads 2026-12-08 locally and
+  Cloudflare's runtime rejects a date later than the current UTC day as "in the future".
+- No historical images are used: no authentic, properly licensed photographs of these subjects were
+  needed, and no portraits were invented.
 
 ## Remaining for the user
 1. Upload the repository to GitHub (no push was made from here).

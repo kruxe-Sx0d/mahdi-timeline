@@ -25,8 +25,10 @@ React 19, TypeScript, Vite, Tailwind CSS 4, React Router, Vitest, ESLint, Wrangl
 
 ## Local development
 
+The repository ships a Bun lockfile; `npm install` works too.
+
 ```sh
-npm install
+bun install          # or: npm install
 npm run dev          # http://127.0.0.1:5351
 npm run validate:data
 npm test
