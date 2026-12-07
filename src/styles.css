@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/vazirmatn/index.css';
+@import '@fontsource-variable/inter/index.css';
+
+/*
+  Mahdi Timeline design tokens.
+  Two themes share one semantic palette: a deep ink-navy page with a muted gold
+  accent for the archive, and a warm paper light theme for reading.
+*/
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0f16;
+  --page-deep: #080b11;
+  --surface: #101722;
+  --surface-2: #151e2b;
+  --surface-3: #1c2836;
+  --line: #22303f;
+  --line-strong: #33455a;
+  --ink: #f0ebdf;
+  --ink-2: #d8d2c6;
+  --muted: #9dabb8;
+  --subtle: #7f8d9c;
+  --gold: #c9a227;
+  --gold-bright: #e6c56a;
+  --gold-deep: #8b6c1c;
+  --gold-wash: rgb(201 162 39 / 0.12);
+  --verified: #72b894;
+  --unverified: #d79a4e;
+  --disputed: #d08a8a;
+  --focus: #8ec2ff;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -30px rgb(0 0 0 / 0.9);
+  --shadow-raise: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 26px 60px -30px rgb(0 0 0 / 0.95);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f7f4ec;
+  --page-deep: #efeadd;
+  --surface: #fffdf8;
+  --surface-2: #f4efe3;
+  --surface-3: #ece5d6;
+  --line: #e0d8c7;
+  --line-strong: #c9bfa9;
+  --ink: #1a2330;
+  --ink-2: #303c4b;
+  --muted: #5c6774;
+  --subtle: #6d7885;
+  --gold: #8a6a14;
+  --gold-bright: #a5811f;
+  --gold-deep: #6d530f;
+  --gold-wash: rgb(138 106 20 / 0.1);
+  --verified: #2f7a56;
+  --unverified: #a5611c;
+  --disputed: #a24848;
+  --focus: #1f5fa8;
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 36px -32px rgb(52 40 12 / 0.4);
+  --shadow-raise: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 26px 50px -30px rgb(52 40 12 / 0.35);
+}
+
+@theme {
+  --font-sans: 'Vazirmatn Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-latin: 'Inter Variable', 'Vazirmatn Variable', ui-sans-serif, sans-serif;
+
+  --color-page: var(--page);
+  --color-page-deep: var(--page-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-wash: var(--gold-wash);
+  --color-verified: var(--verified);
+  --color-unverified: var(--unverified);
+  --color-disputed: var(--disputed);
+
+  --text-2xs: 0.6875rem;
+  --text-display: clamp(2.1rem, 1.15rem + 3.6vw, 3.75rem);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-raise: var(--shadow-raise);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: 96px;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgb(201 162 39 / 0.32);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.numeric {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'ss01';
+}
+
+/* A quiet gold wash behind the home hero and inner page headers. */
+.archive-glow {
+  background:
+    radial-gradient(58% 52% at 78% 6%, rgb(201 162 39 / 0.16) 0%, transparent 68%),
+    radial-gradient(70% 60% at 12% 0%, rgb(88 122 160 / 0.1) 0%, transparent 70%);
+}
+
+:root[data-theme='light'] .archive-glow {
+  background:
+    radial-gradient(58% 52% at 78% 6%, rgb(201 162 39 / 0.18) 0%, transparent 68%),
+    radial-gradient(70% 60% at 12% 0%, rgb(88 122 160 / 0.08) 0%, transparent 70%);
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to left, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.16;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.prose-fa p {
+  color: var(--ink-2);
+  line-height: 2;
+}
+
+.rail {
+  background: linear-gradient(to bottom, transparent, var(--line-strong) 6%, var(--line-strong) 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

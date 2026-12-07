@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0f16" />
+    <title>گاه‌شمار مهدویت | Mahdi Timeline</title>
+    <meta
+      name="description"
+      content="گاه‌شمار تعاملی و پژوهشی تاریخ مهدویت در تشیع دوازده‌امامی: از پیش‌زمینه‌های فکری تا غیبت صغری، نیابت چهار سفیر و تثبیت کلام امامیه."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var stored = localStorage.getItem('mahdi-theme')
+        var theme = stored === 'light' || stored === 'dark' ? stored : 'dark'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
