@@ -39,6 +39,22 @@ Persian text is original; no passages are reproduced.
 3. `npx wrangler login` then `npm run deploy`, or connect the repo through Workers Builds
    (`npm run build` / `npx wrangler deploy`).
 
+## Content and design expansion (2026-12-07)
+- Timeline grown from 31 to 47 events: new entries for Baghdad's foundation, the move to Samarra, al-Askari's
+  birth and designation, his imprisonment, the ghulat groups, the Waqifi revival, the "seat of the Imam",
+  al-Hallaj's claim, al-Samarri's accession, the four-deputy scheme taking shape, the births of al-Saduq,
+  al-Mufid and al-Majlisi, the Buyids in Baghdad and Karajaki.
+- 18 learning articles (`articles.json`) in three levels, 27 glossary terms, 16 short historical facts, a
+  seven-step reading path, article pages at `/learn/:id`, `/glossary` and `/facts`.
+- 21 biographies expanded (the four deputies and the two Imams most fully), and the main event descriptions rewritten.
+- Public verification UI removed: no verification badges, counters, filters or explanatory panels. The
+  `verificationStatus` metadata is preserved in the JSON and still checked by validation.
+- New source added: Iranica "BAGHDAD i" (Hugh Kennedy), read during this pass, now supports three events and
+  two articles.
+- Visual identity replaced with warm green glassmorphism: new token palette, `.glass` panels with a solid
+  fallback, aurora hero light, and long-form reading styles.
+- Checks: 41 Vitest tests, ESLint, TypeScript, data validation (2 warnings for undated people) all pass.
+
 ## Known limitations
 - Primary/classical Arabic texts (al-Kafi, Firaq al-Shi'a, Kamal al-Din, Kitab al-Ghayba, Bihar) were not
   collated directly; their bibliographic data comes from the Iranica bibliographies and they are marked
