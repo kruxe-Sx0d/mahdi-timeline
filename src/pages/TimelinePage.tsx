@@ -5,6 +5,7 @@ import { Container } from '../components/Container'
 import { EmptyState } from '../components/EmptyState'
 import { Filters } from '../components/Filters'
 import { PeriodJumpLinks, Timeline, UndatedSection } from '../components/Timeline'
+import { TimelineOverview } from '../components/TimelineOverview'
 import {
   categoryById,
   chronologicallySortedEvents,
@@ -100,6 +101,10 @@ export function TimelinePage() {
       </header>
 
       <div className="mt-8">
+        <TimelineOverview />
+      </div>
+
+      <div className="mt-6">
         <Filters
           filters={filters}
           onChange={updateFilters}

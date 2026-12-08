@@ -55,6 +55,26 @@ Persian text is original; no passages are reproduced.
   fallback, aurora hero light, and long-form reading styles.
 - Checks: 41 Vitest tests, ESLint, TypeScript, data validation (2 warnings for undated people) all pass.
 
+## Visual refresh and Shia editorial pass (2026-12-08)
+- Palette rebuilt around deep emerald and gilding (zari): new `--gold*` tokens, an eight-point star lattice,
+  mihrab-shaped photo frames and gilded dividers. Both themes still share one semantic palette.
+- Home hero pairs the intro panel with an arched photograph of the al-Askari shrine; a new gallery section
+  shows eight free-licensed photographs of Samarra, Kadhimiya, Najaf, Qom and Abbasid Baghdad.
+- Event pages can carry a photograph with caption, photographer and license (`image`, now with optional
+  `caption` and `sourceUrl`); six events use one.
+- Editorial pass: the names of the Imams are followed by honourifics (علیه‌السلام / عجّل‌الله تعالی فرجه),
+  the four deputies and the classical scholars by «رحمه‌الله», and the About page explains the convention.
+  No Imam is depicted; the photographs show shrines, cities and buildings.
+- Each figure credits its source file: Public domain, CC0, CC BY 2.0/3.0 and CC BY-SA 4.0 (Wikimedia Commons).
+- Light theme: cards switched from plain white to a three-tone glass gradient (mint → cream → blush) with a
+  gilded top hairline and greener borders; the dark theme got a faint plum corner. Added `--chart-1..6`
+  category colours used by the new chart and the event cards.
+- `TimelineOverview` on `/timeline` went through a marker plot and a density-ridge plot, both replaced by an
+  era overview: a proportional ribbon of the four periods over four tinted era cards, each with its Hijri and
+  Gregorian range, event count, one milestone title and a filter link. Colours come from `--chart-2/1/3/5`.
+- Checks: typecheck, ESLint, 41 Vitest tests, data validation (2 warnings for undated people) and the
+  production build pass.
+
 ## Known limitations
 - Primary/classical Arabic texts (al-Kafi, Firaq al-Shi'a, Kamal al-Din, Kitab al-Ghayba, Bihar) were not
   collated directly; their bibliographic data comes from the Iranica bibliographies and they are marked

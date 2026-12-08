@@ -15,8 +15,24 @@ const sections = [
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 border-t border-line/60 bg-page-deep/60">
-      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="relative mt-20 border-t border-gold-line/40 bg-page-deep/60">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[170px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <figure className="arch-frame relative m-0 hidden aspect-[3/4] lg:block">
+          <img
+            src="/images/jamkaran-mosque.jpg"
+            alt="گنبد فیروزه‌ای و دو گلدسته مسجد جمکران در قم، پس از باران با انعکاس بر سنگ‌فرش صحن"
+            className="absolute inset-0 size-full object-cover"
+            loading="lazy"
+          />
+          <span aria-hidden className="arch-ring" />
+          <figcaption className="absolute inset-x-0 bottom-0 z-10 px-3 pb-3 text-[10px] leading-relaxed text-white/85">
+            مسجد جمکران، قم
+            <span className="mt-0.5 block font-latin text-white/55" dir="ltr">
+              Photo: Fabien Dany · CC BY-SA 2.5
+            </span>
+          </figcaption>
+        </figure>
+
         <div>
           <p className="text-base font-bold text-ink">گاه‌شمار مهدویت</p>
           <p className="numeric mt-1 font-latin text-2xs tracking-[0.2em] text-subtle uppercase">
@@ -67,10 +83,14 @@ export function Footer() {
         </div>
       </Container>
 
+      <Container className="border-t border-line/60 py-4 text-center">
+        <p className="text-xs tracking-wide text-gold">اللَّهُمَّ صَلِّ عَلَی مُحَمَّدٍ وَ آلِ مُحَمَّد</p>
+      </Container>
+
       <Container className="flex flex-col gap-2 border-t border-line/60 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
           گاه‌شمار مهدویت یک پروژه مستقل پژوهشی و آموزشی است؛ متن‌های فارسی بازنویسی شده‌اند و نقل
-          طولانی از منابع ندارند.
+          طولانی از منابع ندارند. عکس‌ها از آرشیوهای آزاد (ویکی‌مدیا کامانز) با ذکر عکاس و مجوز آمده‌اند.
         </p>
         <p className="numeric">۱۴۰۵ / 2026</p>
       </Container>

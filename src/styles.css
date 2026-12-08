@@ -3,39 +3,56 @@
 @import '@fontsource-variable/inter/index.css';
 
 /*
-  Mahdi Timeline — warm green glass.
-  Deep forest surfaces, translucent sage glass and a soft natural accent.
+  Mahdi Timeline — emerald sanctuary.
+  Deep forest green, gilded (zari) accents and translucent sage glass.
   Both themes share one semantic palette; components use the semantic tokens
   only, so the light theme never needs its own class names.
 */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #07130f;
-  --page-deep: #050f0c;
-  --surface-solid: #103126;
-  --surface: rgb(24 52 42 / 0.58);
-  --surface-2: rgb(34 68 54 / 0.62);
-  --surface-3: rgb(44 82 65 / 0.66);
-  --glass: linear-gradient(155deg, rgb(170 225 190 / 0.09), rgb(16 40 31 / 0.62));
-  --glass-border: rgb(180 228 200 / 0.16);
+  --page: #04100c;
+  --page-deep: #030b08;
+  --surface-solid: #0d2b22;
+  --surface: rgb(19 48 39 / 0.6);
+  --surface-2: rgb(28 64 51 / 0.66);
+  --surface-3: rgb(38 80 63 / 0.7);
+  --glass: linear-gradient(
+    152deg,
+    rgb(232 209 158 / 0.11),
+    rgb(12 37 29 / 0.72) 46%,
+    rgb(34 30 46 / 0.62)
+  );
+  --glass-border: rgb(198 228 206 / 0.15);
   --glass-shadow:
     0 1px 0 rgb(255 255 255 / 0.06) inset,
-    0 26px 60px -38px rgb(0 0 0 / 0.9);
-  --line: rgb(168 214 186 / 0.14);
-  --line-strong: rgb(178 226 196 / 0.3);
-  --ink: #f1f7ed;
-  --ink-2: #d8e8da;
-  --muted: #a5bcab;
-  --subtle: #82998a;
-  --accent: #7fd0a2;
-  --accent-strong: #aae7bf;
-  --accent-deep: #2f6b4c;
-  --accent-wash: rgb(127 208 162 / 0.14);
+    0 30px 70px -40px rgb(0 0 0 / 0.95);
+  --line: rgb(186 216 192 / 0.13);
+  --line-strong: rgb(198 228 204 / 0.28);
+  --ink: #f7f4e8;
+  --ink-2: #e2e6d5;
+  --muted: #b0c2b3;
+  --subtle: #8b9e92;
+  --accent: #74cfa0;
+  --accent-strong: #b5edc9;
+  --accent-deep: #2c6b4c;
+  --accent-wash: rgb(116 207 160 / 0.13);
+  --gold: #d8b878;
+  --gold-strong: #f4e2b4;
+  --gold-deep: #8b6a2f;
+  --gold-line: rgb(216 184 120 / 0.34);
+  --gold-wash: rgb(216 184 120 / 0.12);
   --positive: #8bd7aa;
   --warn: #dfc07a;
   --dispute: #e2a48e;
-  --focus: #aae7bf;
+  --focus: #f4e2b4;
+  --pattern-tile: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='84'%20height='84'%20viewBox='0%200%2084%2084'%3E%3Cg%20fill='none'%20stroke='%23d8b878'%20stroke-opacity='0.16'%20stroke-width='1'%3E%3Crect%20x='28'%20y='28'%20width='28'%20height='28'/%3E%3Crect%20x='28'%20y='28'%20width='28'%20height='28'%20transform='rotate(45%2042%2042)'/%3E%3Cpath%20d='M0%2042h15M69%2042h15M42%200v15M42%2069v15'/%3E%3C/g%3E%3C/svg%3E");
+  --chart-1: #d9a95f;
+  --chart-2: #74cfa0;
+  --chart-3: #6fb9cc;
+  --chart-4: #cf8a6d;
+  --chart-5: #ab9dd8;
+  --chart-6: #a8bd6d;
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
     0 1px 0 rgb(255 255 255 / 0.08) inset,
@@ -44,35 +61,53 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --page: #f4f6ea;
-  --page-deep: #e9efdd;
-  --surface-solid: #fbfdf7;
-  --surface: rgb(255 255 252 / 0.64);
-  --surface-2: rgb(255 255 252 / 0.84);
-  --surface-3: rgb(240 247 236 / 0.9);
-  --glass: linear-gradient(155deg, rgb(255 255 255 / 0.82), rgb(231 244 233 / 0.55));
-  --glass-border: rgb(22 78 51 / 0.13);
+  --page: #f8f5e8;
+  --page-deep: #efe9d6;
+  --surface-solid: #fffdf4;
+  --surface: rgb(255 253 245 / 0.72);
+  --surface-2: rgb(240 250 241 / 0.9);
+  --surface-3: rgb(226 243 231 / 0.94);
+  --glass: linear-gradient(
+    148deg,
+    rgb(255 255 255 / 0.96) 0%,
+    rgb(220 245 230 / 0.9) 38%,
+    rgb(252 241 214 / 0.86) 70%,
+    rgb(249 230 227 / 0.84) 100%
+  );
+  --glass-border: rgb(44 92 60 / 0.2);
   --glass-shadow:
-    0 1px 0 rgb(255 255 255 / 0.85) inset,
-    0 20px 46px -36px rgb(18 48 32 / 0.45);
-  --line: rgb(22 78 51 / 0.15);
-  --line-strong: rgb(22 78 51 / 0.32);
-  --ink: #102419;
-  --ink-2: #1e3a2a;
-  --muted: #486250;
-  --subtle: #5d7358;
-  --accent: #1f6b47;
-  --accent-strong: #175539;
-  --accent-deep: #0f3d29;
-  --accent-wash: rgb(31 107 71 / 0.1);
+    0 1px 0 rgb(255 255 255 / 0.95) inset,
+    0 22px 44px -34px rgb(28 70 44 / 0.4);
+  --line: rgb(44 92 60 / 0.16);
+  --line-strong: rgb(44 92 60 / 0.34);
+  --ink: #131a10;
+  --ink-2: #23301f;
+  --muted: #50604a;
+  --subtle: #6b7659;
+  --accent: #1b6644;
+  --accent-strong: #124a31;
+  --accent-deep: #0c3624;
+  --accent-wash: rgb(27 102 68 / 0.09);
+  --gold: #8a6a2c;
+  --gold-strong: #6a4f1c;
+  --gold-deep: #4f3b13;
+  --gold-line: rgb(138 106 44 / 0.28);
+  --gold-wash: rgb(138 106 44 / 0.08);
   --positive: #1d6d48;
   --warn: #8a6a1f;
   --dispute: #9d4f3a;
-  --focus: #175539;
+  --focus: #6a4f1c;
+  --pattern-tile: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='84'%20height='84'%20viewBox='0%200%2084%2084'%3E%3Cg%20fill='none'%20stroke='%238a6a2c'%20stroke-opacity='0.2'%20stroke-width='1'%3E%3Crect%20x='28'%20y='28'%20width='28'%20height='28'/%3E%3Crect%20x='28'%20y='28'%20width='28'%20height='28'%20transform='rotate(45%2042%2042)'/%3E%3Cpath%20d='M0%2042h15M69%2042h15M42%200v15M42%2069v15'/%3E%3C/g%3E%3C/svg%3E");
+  --chart-1: #a8792a;
+  --chart-2: #1d7048;
+  --chart-3: #24687d;
+  --chart-4: #a15234;
+  --chart-5: #65519b;
+  --chart-6: #5c7231;
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
-    0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 24px 50px -32px rgb(18 48 32 / 0.35);
+    0 1px 0 rgb(255 255 255 / 0.95) inset,
+    0 24px 50px -32px rgb(28 48 32 / 0.32);
 }
 
 @theme {
@@ -94,6 +129,17 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-deep: var(--accent-deep);
   --color-accent-wash: var(--accent-wash);
+  --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-line: var(--gold-line);
+  --color-gold-wash: var(--gold-wash);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
   --color-positive: var(--positive);
   --color-warn: var(--warn);
   --color-dispute: var(--dispute);
@@ -130,17 +176,19 @@ body {
   overflow-x: hidden;
   line-height: 1.85;
   background-image:
-    radial-gradient(60% 48% at 82% -4%, rgb(127 208 162 / 0.16), transparent 62%),
-    radial-gradient(55% 45% at 8% 4%, rgb(168 214 186 / 0.1), transparent 60%),
-    radial-gradient(70% 60% at 50% 108%, rgb(47 107 76 / 0.16), transparent 65%);
+    radial-gradient(60% 48% at 84% -6%, rgb(216 184 120 / 0.12), transparent 62%),
+    radial-gradient(58% 46% at 78% 6%, rgb(116 207 160 / 0.14), transparent 64%),
+    radial-gradient(55% 45% at 6% 2%, rgb(160 208 176 / 0.09), transparent 60%),
+    radial-gradient(72% 62% at 50% 108%, rgb(44 107 76 / 0.2), transparent 66%);
   background-attachment: fixed;
 }
 
 :root[data-theme='light'] body {
   background-image:
-    radial-gradient(60% 48% at 82% -4%, rgb(31 107 71 / 0.1), transparent 62%),
-    radial-gradient(55% 45% at 8% 4%, rgb(138 176 120 / 0.12), transparent 60%),
-    radial-gradient(70% 60% at 50% 108%, rgb(31 107 71 / 0.08), transparent 65%);
+    radial-gradient(60% 48% at 84% -6%, rgb(138 106 44 / 0.1), transparent 62%),
+    radial-gradient(58% 46% at 78% 6%, rgb(27 102 68 / 0.09), transparent 64%),
+    radial-gradient(55% 45% at 6% 2%, rgb(150 176 120 / 0.12), transparent 60%),
+    radial-gradient(72% 62% at 50% 108%, rgb(27 102 68 / 0.08), transparent 66%);
 }
 
 h1,
@@ -154,7 +202,7 @@ h4 {
 }
 
 ::selection {
-  background: rgb(127 208 162 / 0.3);
+  background: rgb(216 184 120 / 0.32);
   color: var(--ink);
 }
 
@@ -175,6 +223,7 @@ h4 {
 .glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
+  border-top-color: var(--gold-line);
   box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
@@ -187,19 +236,28 @@ h4 {
   }
 }
 
-/* The hero light: layered green glows behind the glass. */
+/* The hero light: layered green and gold glows behind the glass. */
 .aurora {
   background:
-    radial-gradient(42% 46% at 78% 10%, rgb(127 208 162 / 0.26), transparent 70%),
-    radial-gradient(48% 50% at 16% 4%, rgb(168 214 186 / 0.16), transparent 70%),
-    radial-gradient(60% 48% at 52% 100%, rgb(47 107 76 / 0.28), transparent 72%);
+    radial-gradient(42% 46% at 80% 8%, rgb(116 207 160 / 0.24), transparent 70%),
+    radial-gradient(46% 44% at 18% 2%, rgb(216 184 120 / 0.16), transparent 72%),
+    radial-gradient(60% 48% at 52% 100%, rgb(44 107 76 / 0.3), transparent 72%);
 }
 
 :root[data-theme='light'] .aurora {
   background:
-    radial-gradient(42% 46% at 78% 10%, rgb(31 107 71 / 0.16), transparent 70%),
-    radial-gradient(48% 50% at 16% 4%, rgb(138 176 120 / 0.18), transparent 70%),
-    radial-gradient(60% 48% at 52% 100%, rgb(31 107 71 / 0.12), transparent 72%);
+    radial-gradient(42% 46% at 80% 8%, rgb(27 102 68 / 0.14), transparent 70%),
+    radial-gradient(46% 44% at 18% 2%, rgb(138 106 44 / 0.16), transparent 72%),
+    radial-gradient(60% 48% at 52% 100%, rgb(27 102 68 / 0.1), transparent 72%);
+}
+
+/* An eight-point star lattice, drawn in gold. */
+.pattern {
+  background-image: var(--pattern-tile);
+  background-size: 84px 84px;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
 .glass-grid {
@@ -207,8 +265,54 @@ h4 {
     linear-gradient(to left, var(--line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--line) 1px, transparent 1px);
   background-size: 84px 84px;
-  opacity: 0.5;
+  opacity: 0.4;
   mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+/* A mihrab-shaped frame for photographs. */
+.arch-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px 999px 20px 20px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 30px 70px -40px rgb(0 0 0 / 0.85);
+}
+
+.arch-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arch-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(3 11 8 / 0.78), rgb(3 11 8 / 0.1) 48%, transparent 70%);
+}
+
+/* A thin gilded inner ring, following the arch. */
+.arch-frame > .arch-ring {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgb(244 226 180 / 0.42);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(180deg, var(--gold-strong), var(--gold) 70%, var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  background: linear-gradient(to left, transparent, var(--gold-line) 18%, var(--gold-line) 82%, transparent);
 }
 
 /* ---------- long-form reading ---------- */

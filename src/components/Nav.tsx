@@ -21,10 +21,10 @@ function Brand() {
     <Link to="/" className="group flex items-center gap-3 rounded-sm">
       <span
         aria-hidden
-        className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-accent"
+        className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/60"
       >
-        <span className="absolute inset-x-0 top-1/2 h-px bg-accent opacity-40" />
-        <span className="size-2 rounded-full bg-accent" />
+        <span className="absolute inset-x-0 top-1/2 h-px bg-gold opacity-40" />
+        <span className="size-2 rounded-full bg-gold" />
       </span>
       <span className="flex flex-col gap-0.5 leading-tight">
         <span className="text-base font-bold text-ink">گاه‌شمار مهدویت</span>
@@ -87,6 +87,11 @@ export function Nav() {
           </button>
         </div>
       </Container>
+
+      <span
+        aria-hidden
+        className="block h-px w-full bg-gradient-to-l from-transparent via-gold/40 to-transparent"
+      />
 
       {open && (
         <div id="mobile-nav" className="border-t border-line/60 bg-page/90 backdrop-blur-xl md:hidden">

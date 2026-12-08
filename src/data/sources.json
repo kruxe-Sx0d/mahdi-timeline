@@ -18,13 +18,13 @@
     "publication": "به کوشش محمدجواد مشکور، تهران، ۱۹۷۳",
     "url": null,
     "verificationStatus": "needs_verification",
-    "scope": "گزارش فرقه‌نگارانه قمی از گروه‌های شیعه و تاریخ تولد امام حسن عسکری.",
+    "scope": "گزارش فرقه‌نگارانه قمی از گروه‌های شیعه و تاریخ تولد امام حسن عسکری علیه‌السلام.",
     "verificationNote": "کتاب‌شناختی از ایرانیکا؛ متن اصلی بررسی نشده است."
   },
   {
     "id": "kulayni-kafi",
     "title": "الکافی فی علم الدین",
-    "author": "محمد بن یعقوب کلینی",
+    "author": "محمد بن یعقوب کلینی رحمه‌الله",
     "type": "primary",
     "publication": "به کوشش علی‌اکبر غفاری، تهران، ۱۹۶۸، ۸ جلد",
     "url": null,
@@ -35,12 +35,12 @@
   {
     "id": "numani-ghayba",
     "title": "کتاب الغیبة",
-    "author": "محمد بن ابراهیم نعمانی",
+    "author": "محمد بن ابراهیم نعمانی رحمه‌الله",
     "type": "primary",
     "publication": "بیروت، ۱۹۸۳",
     "url": null,
     "verificationStatus": "needs_verification",
-    "scope": "تک‌نگاری کهن درباره غیبت امام دوازدهم و نخستین کاربرد اصطلاح «سفرا».",
+    "scope": "تک‌نگاری کهن درباره غیبت امام دوازدهم (عجّل‌الله تعالی فرجه) و نخستین کاربرد اصطلاح «سفرا».",
     "verificationNote": "اطلاعات از ایرانیکا؛ متن بررسی نشده است."
   },
   {
@@ -51,35 +51,35 @@
     "publication": "بیروت، ۱۴۱۲/۱۹۹۱",
     "url": null,
     "verificationStatus": "needs_verification",
-    "scope": "یکی از نخستین آثار مستقل در اثبات غیبت؛ نقل توقیع پایانی و روایات تولد امام دوازدهم.",
+    "scope": "یکی از نخستین آثار مستقل در اثبات غیبت؛ نقل توقیع پایانی و روایات تولد امام دوازدهم (عجّل‌الله تعالی فرجه).",
     "verificationNote": "اطلاعات کتاب‌شناختی و محتوای کلی از ایرانیکا؛ متن بررسی نشده است."
   },
   {
     "id": "mufid-irshad",
     "title": "الارشاد فی معرفة حجج الله علی العباد",
-    "author": "شیخ مفید",
+    "author": "شیخ مفید رحمه‌الله",
     "type": "classical",
     "publication": "به کوشش محمدکاظم کتبی، نجف، ۱۹۶۲",
     "url": null,
     "verificationStatus": "needs_verification",
-    "scope": "زندگینامه امامان دوازده‌گانه و گزارش تعیین جانشین امام هادی.",
+    "scope": "زندگینامه امامان دوازده‌گانه و گزارش تعیین جانشین امام هادی علیه‌السلام.",
     "verificationNote": "از فهرست منابع ایرانیکا؛ متن بررسی نشده است."
   },
   {
     "id": "mufid-fusul",
     "title": "الفصول العشرة فی الغیبة",
-    "author": "شیخ مفید",
+    "author": "شیخ مفید رحمه‌الله",
     "type": "classical",
     "publication": "نجف، ۱۹۵۱",
     "url": null,
     "verificationStatus": "needs_verification",
-    "scope": "رساله کلامی در پاسخ به شبهات درباره غیبت امام دوازدهم.",
+    "scope": "رساله کلامی در پاسخ به شبهات درباره غیبت امام دوازدهم (عجّل‌الله تعالی فرجه).",
     "verificationNote": "اطلاعات از ایرانیکا؛ متن بررسی نشده است."
   },
   {
     "id": "tusi-ghayba",
     "title": "کتاب الغیبة",
-    "author": "شیخ طوسی",
+    "author": "شیخ طوسی رحمه‌الله",
     "type": "classical",
     "publication": "به کوشش آقابزرگ تهرانی و محمدصادق موسوی، نجف، ۱۹۶۵",
     "url": null,
@@ -90,7 +90,7 @@
   {
     "id": "majlesi-bihar",
     "title": "بحارالانوار",
-    "author": "محمدباقر مجلسی",
+    "author": "محمدباقر مجلسی رحمه‌الله",
     "type": "classical",
     "publication": "تهران و قم، ۱۹۵۶–۱۹۷۲",
     "url": null,
@@ -227,7 +227,7 @@
     "publication": "Encyclopaedia Iranica (مدخل)",
     "url": "https://www.iranicaonline.org/articles/kolayni",
     "verificationStatus": "verified",
-    "scope": "زندگی کلینی، تاریخ درگذشت او و ساختار الکافی.",
+    "scope": "زندگی کلینی رحمه‌الله، تاریخ درگذشت او و ساختار الکافی.",
     "verificationNote": "صفحه باز و خوانده شد."
   },
   {
@@ -238,7 +238,7 @@
     "publication": "Encyclopaedia Iranica (مدخل)",
     "url": "https://www.iranicaonline.org/articles/ebn-babawayh-2",
     "verificationStatus": "verified",
-    "scope": "زندگی شیخ صدوق، تاریخ‌ها و نگارش کمال‌الدین.",
+    "scope": "زندگی شیخ صدوق رحمه‌الله، تاریخ‌ها و نگارش کمال‌الدین.",
     "verificationNote": "صفحه باز و خوانده شد."
   },
   {
@@ -249,7 +249,7 @@
     "publication": "Encyclopaedia Iranica (مدخل، ۲۰۱۱؛ آخرین ویرایش ۲۰۱۷)",
     "url": "https://www.iranicaonline.org/articles/majlesi-mohammad-baqer",
     "verificationStatus": "verified",
-    "scope": "زندگی محمدباقر مجلسی و جایگاه او در حدیث شیعی.",
+    "scope": "زندگی محمدباقر مجلسی رحمه‌الله و جایگاه او در حدیث شیعی.",
     "verificationNote": "صفحه باز و خوانده شد."
   },
   {
@@ -260,7 +260,7 @@
     "publication": "Encyclopaedia Iranica, Vol. I, Fasc. 4, pp. 372–373 (1983؛ آخرین ویرایش ۲۰۱۶)",
     "url": "https://www.iranicaonline.org/articles/abu-sahl-esmail-b",
     "verificationStatus": "verified",
-    "scope": "زندگی ابوسهل نوبختی، تاریخ‌ها و کتاب التنبیه.",
+    "scope": "زندگی ابوسهل نوبختی رحمه‌الله، تاریخ‌ها و کتاب التنبیه.",
     "verificationNote": "صفحه باز و خوانده شد."
   },
   {
@@ -271,7 +271,7 @@
     "publication": "Encyclopaedia Iranica, Vol. VIII, Fasc. 1, p. 45 (1997؛ آخرین ویرایش ۲۰۱۳)",
     "url": "https://www.iranicaonline.org/articles/ebn-qeba",
     "verificationStatus": "verified",
-    "scope": "زندگی و نقش کلامی ابن قبه رازی در نخستین سده غیبت.",
+    "scope": "زندگی و نقش کلامی ابن قبه رازی رحمه‌الله در نخستین سده غیبت.",
     "verificationNote": "صفحه باز و خوانده شد."
   },
   {

@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 
 import { Badge, ConfidenceBadge, ReliabilityBadge } from '../components/Badge'
 import { Container } from '../components/Container'
+import { EventFigure } from '../components/EventFigure'
 import { PersonCard } from '../components/PersonCard'
 import { SourceList } from '../components/SourceList'
 import {
@@ -111,6 +112,8 @@ export function EventDetail() {
           <p className="mt-6 border-s-2 border-accent ps-4 text-base leading-loose text-ink-2">
             {event.summary}
           </p>
+
+          {event.image && <EventFigure image={event.image} className="mt-6" />}
 
           <Section title="توضیح تاریخی">
             <p>{event.description}</p>

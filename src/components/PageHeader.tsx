@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Container } from './Container'
+import { Ornament } from './Ornament'
 
 /** Shared inner-page header with a glass panel and a soft green light behind it. */
 export function PageHeader({
@@ -38,6 +39,7 @@ export function PageHeader({
           </h1>
           {lead && <div className="mt-4 max-w-3xl text-base leading-loose text-muted">{lead}</div>}
           {children && <div className="mt-6">{children}</div>}
+          <Ornament className="mt-9 max-w-[240px]" />
         </div>
       </header>
     </Container>

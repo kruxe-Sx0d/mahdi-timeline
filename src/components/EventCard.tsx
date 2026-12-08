@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { categoryById } from '../data/index'
+import { categoryColor } from '../lib/categoryColors'
 import { formatDate } from '../utils/dateUtils'
 import { ConfidenceBadge, ReliabilityBadge } from './Badge'
 
@@ -24,7 +25,14 @@ export function EventCard({ event, order }: { event: HistoricalEvent; order?: nu
           )}
           <span className="numeric text-sm font-medium text-accent-strong">{formatDate(event.dates)}</span>
           <span aria-hidden className="h-3 w-px bg-line" />
-          <span className="text-xs text-muted">{category?.title ?? 'دسته‌بندی‌نشده'}</span>
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+            <span
+              aria-hidden
+              className="size-1.5 rounded-full"
+              style={{ background: categoryColor(event.category) }}
+            />
+            {category?.title ?? 'دسته‌بندی‌نشده'}
+          </span>
         </div>
 
         <h3 className="mt-2.5 text-lg leading-snug font-bold text-ink transition-colors group-hover:text-accent-strong">
