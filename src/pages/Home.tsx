@@ -368,10 +368,6 @@ export function Home() {
               </div>
             ))}
           </div>
-          <p className="mt-6 max-w-3xl text-sm leading-loose text-muted">
-            این آرشیو ادعای کامل بودن ندارد؛ رویدادها بر پایه اهمیت تاریخی برای موضوع مهدویت انتخاب
-            شده‌اند. متن‌های فارسی بازنویسی شده‌اند و نقل طولانی از منابع ندارند.
-          </p>
         </Container>
       </section>
     </>
