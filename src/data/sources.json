@@ -295,5 +295,115 @@
     "verificationStatus": "verified",
     "scope": "بنیان‌گذاری بغداد در ۱۴۵ قمری، انتقال پایتخت به سامرا در دوره معتصم، و حضور شیعیان و آل‌بویه در بغداد.",
     "verificationNote": "مدخل در این پژوهش باز و خوانده شد."
+  },
+  {
+    "id": "britannica-mutawakkil",
+    "title": "al-Mutawakkil",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (last updated 2026)",
+    "url": "https://www.britannica.com/biography/al-Mutawakkil",
+    "verificationStatus": "verified",
+    "scope": "دوره خلافت متوکل، سیاست او در قبال شیعیان و تخریب حرم کربلا، و کشته‌شدنش به دست سپاهیان ترک.",
+    "verificationNote": "صفحه در این پژوهش باز و خوانده شد؛ تاریخ‌ها و جزئیات از متن همان صفحه نقل شده است."
+  },
+  {
+    "id": "wikipedia-anarchy-samarra",
+    "title": "Anarchy at Samarra",
+    "author": "Wikipedia contributors",
+    "type": "encyclopedia",
+    "publication": "Wikipedia, English edition (accessed December 2026)",
+    "url": "https://en.wikipedia.org/wiki/Anarchy_at_Samarra",
+    "verificationStatus": "verified",
+    "scope": "دوره بی‌ثباتی ۸۶۱ تا ۸۷۰ م در سامرا، برکناری و کشته‌شدن چهار خلیفه و پایان آن با خلافت معتمد.",
+    "verificationNote": "مدخل در این پژوهش باز و خوانده شد؛ ارجاع‌های پانویس آن جداگانه بررسی نشده است."
+  },
+  {
+    "id": "britannica-zanj",
+    "title": "Zanj rebellion",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (last updated 1998)",
+    "url": "https://www.britannica.com/event/Zanj-rebellion",
+    "verificationStatus": "verified",
+    "scope": "قیام زنگیان ۸۶۹ تا ۸۸۳ م، رهبری علی بن محمد، تصرف بصره و سرکوب آن به دست موفق.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-qarmatian",
+    "title": "Qarmatian",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (last updated 2024)",
+    "url": "https://www.britannica.com/topic/Qarmatian",
+    "verificationStatus": "verified",
+    "scope": "جنبش قرمطیان، شورش ۹۰۳ تا ۹۰۶ م و حمله ۹۳۰ م به مکه و بردن حجرالاسود.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-fatimid",
+    "title": "Fatimid dynasty",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (last updated 2026)",
+    "url": "https://www.britannica.com/topic/Fatimid-dynasty",
+    "verificationStatus": "verified",
+    "scope": "پیدایش دولت فاطمی در ۹۰۹ م، لقب مهدی برای نخستین خلیفه و رقابت با عباسیان.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-hallaj",
+    "title": "al-Ḥallāj",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (last updated 2026)",
+    "url": "https://www.britannica.com/biography/al-Hallaj",
+    "verificationStatus": "verified",
+    "scope": "زندگی حلاج، اتهام‌های بدعت، بازداشت طولانی و اعدام او در بغداد در ۹۲۲ م.",
+    "verificationNote": "صفحه باز و خوانده شد؛ بخش‌هایی از متن با کمک هوش مصنوعی بریتانیکا تنظیم شده و متن اصلی نیز بررسی شد."
+  },
+  {
+    "id": "wikipedia-mourning-muharram",
+    "title": "Mourning of Muharram",
+    "author": "Wikipedia contributors",
+    "type": "encyclopedia",
+    "publication": "Wikipedia, English edition (accessed December 2026)",
+    "url": "https://en.wikipedia.org/wiki/Mourning_of_Muharram",
+    "verificationStatus": "verified",
+    "scope": "تاریخ آیین‌های عزاداری محرم، نخستین راهپیمایی عمومی عاشورا در بغداد در ۹۶۳ م و تنش‌های فرقه‌ای.",
+    "verificationNote": "مدخل باز و خوانده شد؛ بخش مربوط به بویهیان با ارجاع‌های درون‌متنی نقل شده است."
+  },
+  {
+    "id": "wikipedia-baghdad-manifesto",
+    "title": "Baghdad Manifesto",
+    "author": "Wikipedia contributors",
+    "type": "encyclopedia",
+    "publication": "Wikipedia, English edition (accessed December 2026)",
+    "url": "https://en.wikipedia.org/wiki/Baghdad_Manifesto",
+    "verificationStatus": "verified",
+    "scope": "بیانیه ۱۰۱۱ م خلیفه قادر علیه نسب فاطمیان، حضور عالمان سنی و شیعه دوازده‌امامی و قرائت آن در مساجد.",
+    "verificationNote": "مدخل باز و خوانده شد؛ کتاب‌شناسی آن به مقاله Jiwa (2018) ارجاع می‌دهد."
+  },
+  {
+    "id": "wikipedia-tughril",
+    "title": "Tughril I",
+    "author": "Wikipedia contributors",
+    "type": "encyclopedia",
+    "publication": "Wikipedia, English edition (accessed December 2026)",
+    "url": "https://en.wikipedia.org/wiki/Tughril",
+    "verificationStatus": "verified",
+    "scope": "ورود طغرل به بغداد در ۱۰۵۵ م، پایان حکومت آل‌بویه و فشار بر شیعیان و کتابخانه شیخ طوسی.",
+    "verificationNote": "مدخل باز و خوانده شد؛ گزارش آتش‌زدن کتابخانه به ابن جوزی و ابن حجر نسبت داده شده است."
+  },
+  {
+    "id": "wikipedia-siege-baghdad",
+    "title": "Siege of Baghdad",
+    "author": "Wikipedia contributors",
+    "type": "encyclopedia",
+    "publication": "Wikipedia, English edition (accessed December 2026)",
+    "url": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
+    "verificationStatus": "verified",
+    "scope": "محاصره و سقوط بغداد در ۱۲۵۸ م، کشته‌شدن مستعصم و پایان خلافت عباسی.",
+    "verificationNote": "مدخل باز و خوانده شد؛ تاریخ‌های محاصره از جعبه اطلاعات همان صفحه نقل شده است."
   }
 ]

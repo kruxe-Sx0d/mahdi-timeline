@@ -910,7 +910,15 @@
       "iranica-kolayni",
       "iranica-mahdi-concept",
       "kulayni-kafi"
-    ]
+    ],
+    "image": {
+      "src": "/images/quran-abbasid-folio-egypt.webp",
+      "alt": "برگی از قرآن دوره عباسی",
+      "caption": "برگ قرآنی از سده سوم هجری با خط کوفی؛ نمونه‌ای از سنت کتابت دوره عباسی.",
+      "credit": "نامشخص",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbasid_Koran_folio_from_Egypt.jpg"
+    }
   },
   {
     "id": "ibn-qiba-polemics",
@@ -1120,7 +1128,15 @@
       "iranica-gayba",
       "iranica-mahdi-concept",
       "tusi-ghayba"
-    ]
+    ],
+    "image": {
+      "src": "/images/najaf-wadi-salam.webp",
+      "alt": "قبرستان وادی‌السلام در نجف",
+      "caption": "بزرگ‌ترین قبرستان نجف در کنار حرم امام علی؛ نجف از سده پنجم کانون حوزه امامیه شد.",
+      "credit": "Mohammad Reza Jofar",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wadi-us-Salaam_20150218_18.jpg"
+    }
   },
   {
     "id": "majlesi-bihar",
@@ -1152,7 +1168,15 @@
     "sourceIds": [
       "iranica-majlesi",
       "majlesi-bihar"
-    ]
+    ],
+    "image": {
+      "src": "/images/isfahan-naqsh-jahan.webp",
+      "alt": "میدان نقش جهان اصفهان",
+      "caption": "میدان نقش جهان در دوره صفوی ساخته شد؛ اصفهان در همان دوره مرکز حوزه شیعی بود.",
+      "credit": "en:User:Arad",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naghshe_Jahan_Square_Isfahan_modified.jpg"
+    }
   },
   {
     "id": "baghdad-founded",
@@ -1591,7 +1615,15 @@
     "sourceIds": [
       "iranica-ebn-babawayh",
       "saduq-kamal"
-    ]
+    ],
+    "image": {
+      "src": "/images/qom-cemetery-19c.webp",
+      "alt": "نمای قبرستان و مسجد جامع قم",
+      "caption": "عکس اواخر سده نوزدهم از قم؛ شهر از سده سوم کانون حدیث امامیه بود.",
+      "credit": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vue_generale_du_cimetiere_et_de_la_Grande_Mosquee_de_Koum.jpg"
+    }
   },
   {
     "id": "mufid-birth",
@@ -1657,7 +1689,15 @@
     "sourceIds": [
       "iranica-baghdad",
       "iranica-bibliographies"
-    ]
+    ],
+    "image": {
+      "src": "/images/buyid-dinar-majd-al-dawla.webp",
+      "alt": "دینار طلای مجدالدوله دیلمی",
+      "caption": "سکه آخرین امیر آل‌بویه در ری؛ آل‌بویه از ۳۳۴ ق بر بغداد چیره شدند و از شیعیان پشتیبانی کردند.",
+      "credit": "Classical Numismatic Group; [1]",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gold_dinar_of_Majd_al-Dawla,_the_last_ruler_of_the_Buyid_amirate_of_Ray.jpg"
+    }
   },
   {
     "id": "majlesi-birth",
@@ -1719,5 +1759,434 @@
     "sourceIds": [
       "iranica-mahdi-concept"
     ]
+  },
+  {
+    "id": "mutawakkil-murder",
+    "title": "کشته‌شدن متوکل و آغاز بی‌ثباتی سامرا",
+    "englishTitle": "The murder of al-Mutawakkil",
+    "period": "p2-askari",
+    "category": "politics",
+    "dates": {
+      "hijri": "۴ شوال ۲۴۷ ق",
+      "gregorian": "۱۱ دسامبر ۸۶۱ م",
+      "sortYear": 861,
+      "precision": "day",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "متوکل، خلیفه عباسی، در سامرا به دست سپاهیان ترک کشته شد؛ رویدادی که زنجیره‌ای از برکناری و کشته‌شدن خلفا را آغاز کرد.",
+    "description": "متوکل در دسامبر ۸۶۱ در سامرا کشته شد. بر پایه بریتانیکا، او در سیاست داخلی به گروه‌های غیرسنتی سخت گرفت: کنیسه‌ها و کلیساهای بغداد ویران شدند، حرم امام حسین در کربلا تخریب شد و زیارت کربلا ممنوع گردید. او همچنین به سپاهیان ترک تکیه داشت. بریتانیکا می‌گوید این سپاهیان سرانجام او را به تحریک پسر بزرگش منتصر کشتند، چون منتصر از از دست دادن جانشینی می‌ترسید.",
+    "historicalContext": "سامرا از ۲۲۱ ق پایتخت عباسیان بود و دربار در آنجا زیر نفوذ فرماندهان ترک قرار داشت. کشته‌شدن متوکل، اقتدار خلیفه را در برابر همین فرماندهان آشکارا سست کرد و دوره‌ای از بی‌ثباتی آغاز شد که تاریخ‌نگاران آن را «آنارشی سامرا» می‌نامند.",
+    "significance": "این رویداد برای تاریخ امامیه مهم است، چون دهه‌های پایانی حضور امامان در سامرا در همین فضای بی‌ثباتی و نظارت گذشت. سیاست ضدشیعی متوکل نیز نشان می‌دهد که فشار بر جامعه شیعی، پیش از غیبت صغری، سابقه‌ای روشن داشت.",
+    "disputes": [
+      "میزان نقش مستقیم منتصر در طراحی قتل روشن نیست؛ بریتانیکا از «تحریک» او سخن می‌گوید و منابع دیگر نقش فرماندهان ترک را برجسته‌تر می‌کنند."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "samarra",
+      "baghdad"
+    ],
+    "sourceIds": [
+      "britannica-mutawakkil",
+      "wikipedia-anarchy-samarra"
+    ],
+    "image": {
+      "src": "/images/samarra-great-mosque.webp",
+      "alt": "ویرانه‌های مسجد جامع سامرا",
+      "caption": "مسجد جامع سامرا با مناره مارپیچی مالویه؛ پایتخت موقت عباسیان در ۲۲۱ ق بنیان گذاشته شد.",
+      "credit": "Mahdi Almasi",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Samarra_-_Dec_27,_2017_07.jpg"
+    }
+  },
+  {
+    "id": "anarchy-samarra",
+    "title": "آنارشی سامرا و بحران خلافت عباسی",
+    "englishTitle": "The Anarchy at Samarra",
+    "period": "p2-askari",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۴۷ تا ۲۵۶ ق",
+      "gregorian": "۸۶۱ تا ۸۷۰ م",
+      "sortYear": 861,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "در فاصله ۸۶۱ تا ۸۷۰ م چهار خلیفه عباسی برکنار یا کشته شدند و اقتدار مرکزی به دست فرماندهان نظامی افتاد.",
+    "description": "پس از متوکل، منتصر حدود شش ماه حکومت کرد و در ۸۶۲ درگذشت. مستعین در ۸۶۶ برکنار شد، معتز در ۸۶۹ کشته شد و مهتدی نیز در ۸۷۰ کشته شد. با رسیدن معتمد در ۸۷۰ و قدرت‌گرفتن موفق، برادر خلیفه، دوره آنارشی پایان یافت. در همین سال‌ها درآمد دولت کاهش یافت و شورش‌های علوی و دیگر قیام‌ها در ولایت‌ها گسترش یافت.",
+    "historicalContext": "ارتش ترک و کارگزاران دیوانی، خلیفه را به بازیچه‌ای در رقابت خود تبدیل کرده بودند. بحران مالی نیز توان سرکوب شورش‌ها را کم کرده بود.",
+    "significance": "بی‌ثباتی دربار، فضای سیاسی‌ای ساخت که در آن جنبش‌های مهدوی و علوی می‌توانستند رشد کنند. در همین سال‌ها امام حسن عسکری زیر نظارت عباسیان در سامرا زندگی می‌کرد و جامعه امامیه سازمان ارتباطی خود را با امامان گسترش می‌داد.",
+    "disputes": [
+      "تعیین سال پایان آنارشی (۸۷۰ یا کمی بعد) میان پژوهشگران یکسان نیست."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "samarra",
+      "baghdad"
+    ],
+    "sourceIds": [
+      "wikipedia-anarchy-samarra",
+      "britannica-mutawakkil"
+    ],
+    "image": {
+      "src": "/images/samarra-qasr-ashiq.webp",
+      "alt": "کاخ العاشق در سامرا",
+      "caption": "یکی از کاخ‌های عباسی سامرا؛ شهر در سده سوم هجری مرکز دربار و دستگاه خلافت بود.",
+      "credit": "Ekhlas Sami",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D9%82_01.JPG"
+    }
+  },
+  {
+    "id": "zanj-revolt",
+    "title": "قیام زنگیان در جنوب عراق",
+    "englishTitle": "The Zanj rebellion",
+    "period": "p2-askari",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۵۵ تا ۲۷۰ ق",
+      "gregorian": "۸۶۹ تا ۸۸۳ م",
+      "sortYear": 869,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "شورشی بزرگ از بردگان آفریقایی و کشاورزان جنوب عراق، سال‌ها خلافت عباسی را به چالش کشید و بصره را تصرف کرد.",
+    "description": "بر پایه بریتانیکا، در سپتامبر ۸۶۹ علی بن محمد، مردی ایرانی‌تبار که ادعای نسب علوی داشت، کارگران برده جنوب عراق را گرد آورد. او با پذیرش موضع خوارج، برابری در خلافت را تبلیغ کرد. شورشیان در ۸۷۰ بندر ابله را گرفتند و در ۸۷۱ بصره را غارت کردند. موفق، برادر خلیفه، سرانجام در ۸۸۳ قیام را سرکوب کرد.",
+    "historicalContext": "شرایط کار بردگان در باتلاق‌های نمکی جنوب عراق بسیار سخت بود. جنگ‌های داخلی سامرا نیز فرصت سرکوب را از دولت گرفته بود.",
+    "significance": "قیام زنگیان نشان می‌دهد که در همان سال‌های آغاز غیبت صغری، ادعاهای علوی و مهدوی در سراسر قلمرو عباسی فعال بود. این جنبش اما به سنت امامیه دوازده‌امامی تعلق نداشت و رهبر آن موضع خوارج داشت.",
+    "disputes": [
+      "توصیف دقیق ترکیب اجتماعی جنبش (بردگان، کشاورزان آزاد، قبایل عرب) در پژوهش‌ها متفاوت است."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "kufa",
+      "baghdad"
+    ],
+    "sourceIds": [
+      "britannica-zanj"
+    ],
+    "image": {
+      "src": "/images/map-abbasid-850.webp",
+      "alt": "نقشه خلافت عباسی در حدود ۸۵۰ میلادی",
+      "caption": "نقشه گستره خلافت عباسی در سده سوم هجری؛ سامرا در همین دوره پایتخت بود.",
+      "credit": "Cattette",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbasid_Caliphate_850AD.png"
+    }
+  },
+  {
+    "id": "qarmatian-insurrection",
+    "title": "شورش قرمطیان در عراق و شام",
+    "englishTitle": "The Qarmatian insurrection",
+    "period": "p3-minor-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۹۰ تا ۲۹۳ ق",
+      "gregorian": "۹۰۳ تا ۹۰۶ م",
+      "sortYear": 903,
+      "precision": "range",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "جنبشی اسماعیلی به رهبری پیروان حمدان قرمط در عراق و شام، دولت عباسی را در آغاز سده چهارم به تکاپو انداخت.",
+    "description": "بریتانیکا قرمطیان را شاخه‌ای از جنبش اسماعیلی می‌داند که امامت خلیفه فاطمی عبیدالله را نپذیرفت. این جنبش در عراق، یمن و به‌ویژه بحرین گسترش یافت و نام خود را از حمدان قرمط گرفت که در نیمه دوم سده نهم در جنوب عراق رهبری می‌کرد. شورش ۹۰۳ تا ۹۰۶ در سوریه و عراق، دولت عباسی را به واکنش گسترده واداشت.",
+    "historicalContext": "دعوت اسماعیلی در سده سوم در شهرهای مختلف قلمرو عباسی فعال بود و با شبکه‌ای از داعیان کار می‌کرد. رقابت با فاطمیان، تصویر این جنبش را پیچیده‌تر می‌کند.",
+    "significance": "قرمطیان نمونه‌ای از جنبش‌های مسیحایی-سیاسی همزمان با غیبت صغری‌اند. مقایسه آن‌ها با امامیه دوازده‌امامی نشان می‌دهد که «انتظار مهدی» در آن دوره یک تفسیر واحد نداشت.",
+    "disputes": [
+      "رابطه آغازین قرمطیان با دعوت فاطمی و دلایل جدایی آن‌ها از فاطمیان همچنان موضوع بحث پژوهشگران است."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "kufa",
+      "baghdad"
+    ],
+    "sourceIds": [
+      "britannica-qarmatian"
+    ],
+    "image": {
+      "src": "/images/map-qarmatians-913.webp",
+      "alt": "نقشه گستره قرمطیان در حدود ۹۱۳ میلادی",
+      "caption": "نقشه تقریبی سرزمین‌های زیر نفوذ قرمطیان در آغاز سده چهارم هجری.",
+      "credit": "BroXadal",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qarmatians_913_AD.png"
+    }
+  },
+  {
+    "id": "fatimid-caliphate",
+    "title": "اعلام خلافت فاطمی با لقب «مهدی»",
+    "englishTitle": "The proclamation of the Fatimid caliphate",
+    "period": "p3-minor-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۲۹۷ ق",
+      "gregorian": "۹۰۹ م",
+      "sortYear": 909,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "عبیدالله، امام اسماعیلی، در شمال آفریقا خود را خلیفه خواند و لقب مسیحایی «المهدی» گرفت؛ دولتی رقیب عباسیان پدید آمد.",
+    "description": "بر پایه بریتانیکا، دعوت اسماعیلی در سده نهم در بخش‌های زیادی از جهان اسلام ریشه گرفت. در ۹۰۹، امام اسماعیلی که در پنهان بود آشکار شد و با لقب «المهدی» خود را خلیفه خواند. فاطمیان خود را جانشین مشروع عباسیان می‌دانستند و در ۹۲۰ شهر مهدیه را در تونس بنیان گذاشتند.",
+    "historicalContext": "در همان دهه‌هایی که امامیه غیبت صغری را تجربه می‌کرد، جنبش اسماعیلی دولتی با ادعای مهدویت تأسیس کرد. این هم‌زمانی، مقایسه دو سنت را برای خواننده ممکن می‌کند.",
+    "significance": "فاطمیان نشان می‌دهند که ادعای مهدویت در سده چهارم می‌توانست به دولت تبدیل شود. امامیه دوازده‌امامی برخلاف آن‌ها، امام غایب را در دسترس دولت‌سازی نمی‌دانست و نیابت را در شبکه‌ای محدود سازمان داد.",
+    "disputes": [
+      "نسب فاطمیان به فاطمه زهرا از سوی مخالفان عباسی و برخی پژوهشگران مسلمان مورد تردید بود؛ این منازعه در بیانیه بغداد ۱۰۱۱ اوج گرفت."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [],
+    "sourceIds": [
+      "britannica-fatimid",
+      "wikipedia-baghdad-manifesto"
+    ],
+    "image": {
+      "src": "/images/fatimid-dinar-mahdia.webp",
+      "alt": "دینار فاطمی ضرب مهدیه",
+      "caption": "سکه طلای فاطمیان؛ فاطمیان در ۲۹۷ ق دولت خود را در شمال آفریقا بنیان گذاشتند و ادعای خلافت و مهدویت داشتند.",
+      "credit": "DrFO.Jr.Tn",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fatimid_dinar_-_Mahdia_-_Tunisia.jpg"
+    }
+  },
+  {
+    "id": "hallaj-execution",
+    "title": "اعدام حلاج در بغداد",
+    "englishTitle": "The execution of al-Hallaj",
+    "period": "p3-minor-occultation",
+    "category": "doctrine",
+    "dates": {
+      "hijri": "۳۰۹ ق",
+      "gregorian": "۲۶ مارس ۹۲۲ م",
+      "sortYear": 922,
+      "precision": "day",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "منصور حلاج، عارف و واعظ پرآوازه، پس از سال‌ها بازداشت در بغداد اعدام شد؛ سرنوشتی که بحث درباره ادعاهای او را تا امروز زنده نگه داشت.",
+    "description": "حلاج حدود ۸۵۸ در فارس زاده شد و در واسط بزرگ شد. او سال‌ها سفر کرد و به تبلیغ و آموزش عرفان پرداخت. گفته «انا الحق» او به ادعای الوهیت تفسیر شد. بر پایه بریتانیکا، او به بدعت و پیوند با جنبش‌های براندازنده متهم شد، مدتی طولانی در بغداد زندانی بود و در ۲۶ مارس ۹۲۲ اعدام شد. پیش‌تر، در ۹۰۸، ادعایی درباره ارتباط او با امام غایب نیز در منابع ثبت شده است.",
+    "historicalContext": "بغداد در آغاز سده چهارم صحنه رقابت کلامی، فشار سیاسی و جریان‌های عرفانی بود. اتهام پیوند با قرمطیان و حامیان قیام زنگی، پرونده حلاج را سیاسی کرد.",
+    "significance": "پرونده حلاج نشان می‌دهد که در دوره غیبت صغری، ادعاهای شخصی درباره ارتباط با جهان غیب چگونه سنجیده می‌شد. جامعه امامیه در همان سال‌ها با مدعیان نیابت نیز روبه‌رو بود و مرز میان عرفان، سیاست و مهدویت بحث‌انگیز بود.",
+    "disputes": [
+      "انگیزه‌های سیاسی و کلامی اعدام حلاج در منابع متفاوت تفسیر شده است؛ بریتانیکا همزمان بدعت، ادعای الوهیت و پیوند با جنبش‌های براندازنده را نام می‌برد."
+    ],
+    "relatedPeople": [
+      "hallaj"
+    ],
+    "relatedLocations": [
+      "baghdad"
+    ],
+    "sourceIds": [
+      "britannica-hallaj"
+    ],
+    "image": {
+      "src": "/images/baghdad-abbasid-palace.webp",
+      "alt": "قصر عباسی در بغداد",
+      "caption": "بنای بازمانده از بغداد عباسی در کرانه دجله؛ بغداد از ۱۴۵ ق مرکز خلافت بود.",
+      "credit": "Mohammed Qays Kazem",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbasid_Palace.jpg"
+    }
+  },
+  {
+    "id": "qarmatian-mecca",
+    "title": "حمله قرمطیان به مکه و بردن حجرالاسود",
+    "englishTitle": "The Qarmatian sack of Mecca",
+    "period": "p3-minor-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۳۱۷ ق",
+      "gregorian": "۹۳۰ م",
+      "sortYear": 930,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "ابوطاهر سلیمان جَنّابی، رهبر قرمطیان بحرین، در ۹۳۰ م به مکه حمله کرد و حجرالاسود را با خود برد.",
+    "description": "بر پایه بریتانیکا، ابوسعید جنابی و پسر و جانشینش ابوطاهر سلیمان چند بار به عراق حمله کردند و در ۹۳۰ م مکه را غارت کردند و حجرالاسود کعبه را بردند. این حمله شدیدترین ضربه نمادین به نظم عباسی و به حج در آن دوره بود.",
+    "historicalContext": "قرمطیان بحرین دولتی مستقل با ارتش و درآمد خود ساخته بودند و درگیری‌های داخلی عباسیان و رقابت با فاطمیان، مانع واکنش هماهنگ بود.",
+    "significance": "برای خواننده امروز، این رویداد نشان می‌دهد که ادعاهای مهدوی و اسماعیلی سده چهارم تا چه اندازه می‌توانستند نظم سیاسی و دینی را به چالش بکشند. امامیه دوازده‌امامی چنین مسیری را دنبال نکرد و اقتدار امام غایب را از راه نیابت و فقاهت تعریف کرد.",
+    "disputes": [
+      "تاریخ دقیق حمله و انگیزه‌های ابوطاهر در منابع یکسان نیست."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [],
+    "sourceIds": [
+      "britannica-qarmatian"
+    ]
+  },
+  {
+    "id": "ashura-baghdad",
+    "title": "نخستین عزاداری عمومی عاشورا در بغداد",
+    "englishTitle": "The first public Ashura procession in Baghdad",
+    "period": "p3-minor-occultation",
+    "category": "community",
+    "dates": {
+      "hijri": "۳۵۲ ق",
+      "gregorian": "۹۶۳ م",
+      "sortYear": 963,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "approximate",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "در دوره آل‌بویه، عزاداری عاشورا برای نخستین بار به شکلی عمومی در بغداد برگزار شد؛ آیینی که هویت شیعی را در فضای شهری نمایان کرد.",
+    "description": "بر پایه مدخل «Mourning of Muharram»، نخستین راهپیمایی‌های عمومی کربلا در دوره آل‌بویه برگزار شد. در عاشورای ۹۶۳، در حکومت معزالدوله، بازارهای بغداد بسته شد و عزاداران سیاه‌پوش در خیابان‌ها راه افتادند. این مراسم واکنش‌های خشونت‌آمیز سنی و مراسم رقیب را برانگیخت.",
+    "historicalContext": "آل‌بویه از ۹۴۵ بر بغداد مسلط شدند و در حالی که خلافت عباسی را حفظ می‌کردند، از شیعیان پشتیبانی می‌کردند. این پشتیبانی، امکان برگزاری علنی آیین‌های شیعی را فراهم کرد.",
+    "significance": "عزاداری عمومی، شکل تازه‌ای از حضور اجتماعی شیعیان بود. در دوره‌ای که امام غایب در دسترس نبود، آیین‌های جمعی و زیارت، پیوند جامعه با خاندان پیامبر را زنده نگه می‌داشت.",
+    "disputes": [
+      "برخی منابع سال ۹۶۲ را برای نخستین برگزاری ذکر می‌کنند؛ مدخل ویکی‌پدیا ۹۶۳ را آورده است."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "baghdad"
+    ],
+    "sourceIds": [
+      "wikipedia-mourning-muharram"
+    ],
+    "image": {
+      "src": "/images/karbala-1765.webp",
+      "alt": "نمای حرم کربلا در ۱۷۶۵",
+      "caption": "طرح کارستن نیبور از حرم امام حسین در کربلا.",
+      "credit": "Carsten Niebuhr",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husayn_Mosque,_Karbala,_Iraq_1765.jpg"
+    }
+  },
+  {
+    "id": "qadir-manifesto",
+    "title": "بیانیه بغداد: خلیفه قادر علیه فاطمیان",
+    "englishTitle": "The Baghdad Manifesto of al-Qadir",
+    "period": "p4-major-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۴۰۲ ق",
+      "gregorian": "۱۰۱۱ م",
+      "sortYear": 1011,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "خلیفه عباسی در ۱۰۱۱ عالمان سنی و شیعه دوازده‌امامی را گرد آورد و بیانیه‌ای علیه نسب فاطمیان صادر کرد.",
+    "description": "بر پایه مدخل «Baghdad Manifesto»، گسترش نفوذ فاطمیان تا نزدیک بغداد، خلیفه قادر را به واکنش واداشت. او مجمعی از عالمان سنی و شیعه دوازده‌امامی و چند علوی برجسته تشکیل داد. بیانیه، نسب فاطمیان به علی و اهل بیت را رد کرد و در مساجد قلمرو عباسی خوانده شد.",
+    "historicalContext": "در سده پنجم، بغداد هم مرکز خلافت عباسی و هم شهری با جامعه بزرگ شیعی بود. رقابت با فاطمیان اسماعیلی، خلیفه را به همراهی با شیعیان دوازده‌امامی در برابر اسماعیلیان سوق داد.",
+    "significance": "این رویداد نشان می‌دهد که «مهدویت» و «امامت» در سده پنجم موضوعی صرفاً کلامی نبود؛ دولت‌ها هم از آن برای مشروعیت‌سازی و مقابله با رقیب استفاده می‌کردند.",
+    "disputes": [
+      "ارزش تاریخی فهرست امضاکنندگان و اصالت برخی روایت‌های بیانیه در پژوهش‌های جدید بررسی شده است (از جمله مقاله Jiwa، ۲۰۱۸)."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "baghdad"
+    ],
+    "sourceIds": [
+      "wikipedia-baghdad-manifesto",
+      "britannica-fatimid"
+    ],
+    "image": {
+      "src": "/images/abbasid-dinar-muqtadi.webp",
+      "alt": "دینار خلیفه عباسی المقتدی",
+      "caption": "دینار دوره خلافت المقتدی (۴۶۷–۴۸۷ ق)؛ نمونه‌ای از تداوم سکه‌شناسی عباسی در سده پنجم.",
+      "credit": "Homo sapiens History",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dinar_of_Abbasid_caliph_of_Baghdad_al-muqtadi.jpg"
+    }
+  },
+  {
+    "id": "seljuq-baghdad",
+    "title": "ورود سلجوقیان به بغداد و پایان دوره بویهی",
+    "englishTitle": "The Seljuq entry into Baghdad",
+    "period": "p4-major-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۴۴۷ ق",
+      "gregorian": "۱۰۵۵ م",
+      "sortYear": 1055,
+      "precision": "year",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "طغرل، سلطان سلجوقی، در ۱۰۵۵ به دعوت خلیفه وارد بغداد شد، آخرین امیر بویهی را برکنار کرد و پشتیبانی دولتی از شیعیان پایان یافت.",
+    "description": "بر پایه مدخل «Tughril I»، طغرل در ۱۰۵۵ به دعوت خلیفه قائم وارد بغداد شد و به حکومت آل‌بویه در عراق پایان داد. ملک الرحیم، آخرین امیر بویهی، دستگیر و تبعید شد. همان مدخل، با ارجاع به ابن جوزی و ابن حجر، از فشار بر شیعیان و آتش‌زدن کتاب‌های شیخ طوسی و پنهان‌شدن او خبر می‌دهد.",
+    "historicalContext": "آل‌بویه بیش از یک سده از شیعیان بغداد پشتیبانی کرده بودند. با قدرت‌گرفتن سلجوقیان سنی، توازن قدرت در بغداد دگرگون شد و مراکز علمی شیعه زیر فشار قرار گرفت.",
+    "significance": "این دگرگونی، مسیر تاریخ امامیه را تغییر داد: شیخ طوسی بغداد را ترک کرد و نجف به کانون تازه حوزه امامیه تبدیل شد. تداوم غیبت کبری و شکل‌گیری نهاد مرجعیت علمی، در چنین شرایطی ادامه یافت.",
+    "disputes": [
+      "گستره و زمان دقیق آزار شیعیان در منابع متفاوت است؛ گزارش آتش‌زدن کتابخانه از ابن جوزی و ابن حجر نقل شده و ارزیابی مستقل آن نیازمند بررسی بیشتر است."
+    ],
+    "relatedPeople": [
+      "tusi"
+    ],
+    "relatedLocations": [
+      "baghdad"
+    ],
+    "sourceIds": [
+      "wikipedia-tughril"
+    ],
+    "image": {
+      "src": "/images/seljuq-coin-tapar.webp",
+      "alt": "سکه سلجوقی محمد بن ملکشاه",
+      "caption": "سکه سلطان محمد بن ملکشاه (۵۰۰–۵۱۱ ق)؛ سلجوقیان در ۴۴۷ ق وارد بغداد شدند و دوران پشتیبانی بویهی از شیعیان پایان یافت.",
+      "credit": "Classical Numismatic Group; [1]",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MuhammadITaparSeljuqCoin.jpg"
+    }
+  },
+  {
+    "id": "mongol-baghdad",
+    "title": "سقوط بغداد به دست مغولان",
+    "englishTitle": "The Mongol sack of Baghdad",
+    "period": "p4-major-occultation",
+    "category": "politics",
+    "dates": {
+      "hijri": "۴ صفر ۶۵۶ ق",
+      "gregorian": "۱۰ فوریه ۱۲۵۸ م",
+      "sortYear": 1258,
+      "precision": "day",
+      "alternatives": []
+    },
+    "dateReliability": "exact",
+    "confidence": "well-documented",
+    "verificationStatus": "verified",
+    "summary": "هلاکو بغداد را در ۱۲۵۸ گرفت؛ مستعصم کشته شد و خلافت عباسی، که سده‌ها چارچوب سیاسی جهان اسلام بود، فروپاشید.",
+    "description": "محاصره بغداد از ۲۹ یا ۳۰ ژانویه ۱۲۵۸ آغاز شد و در ۱۰ فوریه به تسلیم شهر انجامید. غارت شهر از ۱۳ فوریه شروع شد و مستعصم در ۲۰ فوریه همراه خانواده و درباریانش اعدام شد. به گزارش مدخل «Siege of Baghdad»، سقوط بغداد پایان خلافت پانصدساله عباسی بود، هرچند تأثیر آن بر «عصر طلایی اسلام» در پژوهش‌ها محل بحث است.",
+    "historicalContext": "دولت عباسی در سده هفتم تنها سایه‌ای از قدرت پیشین بود و مغولان پس از فتح ایران و سرزمین‌های شرقی به بین‌النهرین رسیدند.",
+    "significance": "با پایان خلافت عباسی، چارچوب سیاسی‌ای که مهدویت و امامت در برابر آن تعریف می‌شد دگرگون شد. مراکز شیعی در عراق، از جمله حله و نجف، در دوره ایلخانی موقعیت تازه‌ای یافتند.",
+    "disputes": [
+      "شمار کشته‌شدگان و میزان تخریب در منابع بسیار متفاوت است و آمارهای سنتی مورد نقد پژوهشگران قرار گرفته است."
+    ],
+    "relatedPeople": [],
+    "relatedLocations": [
+      "baghdad"
+    ],
+    "sourceIds": [
+      "wikipedia-siege-baghdad"
+    ],
+    "image": {
+      "src": "/images/baghdad-1258.webp",
+      "alt": "نگاره‌ای از سقوط بغداد در ۱۲۵۸",
+      "caption": "نگاره‌ای متأخر از محاصره و سقوط بغداد به دست مغولان؛ پایان خلافت عباسی.",
+      "credit": "Unknown authorUnknown author",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baghdad_1258.jpg"
+    }
   }
 ]
