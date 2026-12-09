@@ -17,6 +17,7 @@ Updated: 2026-12-09
   insurrection 903–906, Fatimid caliphate 909, execution of al-Hallaj 922, Qarmatian sack of Mecca 930,
   first public Ashura in Baghdad 963, Baghdad Manifesto 1011, Seljuq entry into Baghdad 1055, Mongol sack of
   Baghdad 1258. Ten new sources: Britannica (6 entries) and Wikipedia (4 entries), each opened and read.
+- **Dates:** for the three events where the source gave only a Gregorian date (Mutawakkil, Hallaj, Baghdad 1258), the exact Hijri day was removed and only the year is shown.
 - **Checks:** typecheck, ESLint, 49 Vitest tests, data validation (2 known person-date warnings), build pass.
   Headless Chrome screenshots: event page, article with map, About at 390 px; no layout overflow seen.
 - **Unverified / limits:** Iranica returns 403 from this network, so new events rest on Britannica and Wikipedia

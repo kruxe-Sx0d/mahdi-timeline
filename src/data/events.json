@@ -1767,13 +1767,13 @@
     "period": "p2-askari",
     "category": "politics",
     "dates": {
-      "hijri": "۴ شوال ۲۴۷ ق",
-      "gregorian": "۱۱ دسامبر ۸۶۱ م",
+      "hijri": "۲۴۷ ق",
+      "gregorian": "دسامبر ۸۶۱ م",
       "sortYear": 861,
-      "precision": "day",
+      "precision": "month",
       "alternatives": []
     },
-    "dateReliability": "exact",
+    "dateReliability": "approximate",
     "confidence": "well-documented",
     "verificationStatus": "verified",
     "summary": "متوکل، خلیفه عباسی، در سامرا به دست سپاهیان ترک کشته شد؛ رویدادی که زنجیره‌ای از برکناری و کشته‌شدن خلفا را آغاز کرد.",
@@ -2157,7 +2157,7 @@
     "period": "p4-major-occultation",
     "category": "politics",
     "dates": {
-      "hijri": "۴ صفر ۶۵۶ ق",
+      "hijri": "۶۵۶ ق",
       "gregorian": "۱۰ فوریه ۱۲۵۸ م",
       "sortYear": 1258,
       "precision": "day",
