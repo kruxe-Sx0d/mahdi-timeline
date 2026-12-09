@@ -1,6 +1,31 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-08
+Updated: 2026-12-09
+
+## Session A — repository sync, images, timeline expansion (2026-12-09)
+- **Session:** A. **Branch:** `content/expansion-session-a`. **Start commit:** `041c2ba` (fast-forward from `88bcf22`, two commits from the owner).
+- **Sync:** `git fetch` + fast-forward only. No push, no merge into `main`, no deploy.
+- **Images:** 30 new Commons files, converted to WebP (max 184 KB each, 3.2 MB total), plus the 9 inherited
+  JPGs = 39 entries in `src/data/images.json`. Every new file page was opened and its license read before
+  download; licenses are Public domain, CC0, CC BY 4.0 or CC BY-SA 3.0/4.0, each with creator and source URL.
+  The 9 inherited images are marked `licenseVerified: false` because this session did not re-open them.
+- **Image system:** new manifest `src/data/images.json` + `src/types/image.ts`; `ContextFigure`, `ImageArchive`
+  (photo section on `/about`), hero images on 7 articles (`imageId`), images on 15 more events.
+  `npm run validate:data` now fails on a missing file, an uncredited file, an event image without a manifest
+  entry, an unknown `imageId`, a malformed license/source URL, or a file over 25 MiB.
+- **Timeline:** 47 → 58 events (+11): murder of al-Mutawakkil, Anarchy at Samarra, Zanj revolt, Qarmatian
+  insurrection 903–906, Fatimid caliphate 909, execution of al-Hallaj 922, Qarmatian sack of Mecca 930,
+  first public Ashura in Baghdad 963, Baghdad Manifesto 1011, Seljuq entry into Baghdad 1055, Mongol sack of
+  Baghdad 1258. Ten new sources: Britannica (6 entries) and Wikipedia (4 entries), each opened and read.
+- **Checks:** typecheck, ESLint, 49 Vitest tests, data validation (2 known person-date warnings), build pass.
+  Headless Chrome screenshots: event page, article with map, About at 390 px; no layout overflow seen.
+- **Unverified / limits:** Iranica returns 403 from this network, so new events rest on Britannica and Wikipedia
+  rather than Iranica. Wikipedia entries are marked `verified` only in the sense that the page was read; their
+  footnotes were not collated. The burning of al-Tusi's library (1055) comes from Ibn al-Jawzi/Ibn Hajar via
+  Wikipedia and stays flagged in the event disputes. Commons rate-limited bulk downloads (HTTP 429), so one
+  search round was abandoned; 30 images were completed instead of the 50 upper target.
+- **Next:** merge the branch after review; re-verify the 9 inherited image licenses; consider Iranica access
+  (institutional or archive) before Session C's Iran articles; split the 710 kB JS bundle if it grows further.
 
 ## Status
 Phase 1 done. Phase 2 (research) done: 30 events, 20 people, 7 places, 4 periods, 6 categories, 24 sources.
