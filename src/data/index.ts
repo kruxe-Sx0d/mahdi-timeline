@@ -1,6 +1,7 @@
 import type { Category } from '../types/category'
 import type { Article, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
+import type { ImageCredit } from '../types/image'
 import type { Period } from '../types/period'
 import type { Person } from '../types/person'
 import type { Place } from '../types/place'
@@ -12,6 +13,7 @@ import categoriesJson from './categories.json'
 import eventsJson from './events.json'
 import factsJson from './facts.json'
 import glossaryJson from './glossary.json'
+import imagesJson from './images.json'
 import periodsJson from './periods.json'
 import peopleJson from './people.json'
 import placesJson from './places.json'
@@ -26,6 +28,7 @@ export const sources = sourcesJson as unknown as Source[]
 export const articles = articlesJson as unknown as Article[]
 export const glossary = glossaryJson as unknown as GlossaryTerm[]
 export const facts = factsJson as unknown as HistoricalFact[]
+export const images = imagesJson as unknown as ImageCredit[]
 
 export interface Datasets {
   events: HistoricalEvent[]
@@ -37,6 +40,7 @@ export interface Datasets {
   articles: Article[]
   glossary: GlossaryTerm[]
   facts: HistoricalFact[]
+  images: ImageCredit[]
 }
 
 export const datasets: Datasets = {
@@ -49,6 +53,7 @@ export const datasets: Datasets = {
   articles,
   glossary,
   facts,
+  images,
 }
 
 function indexById<T extends { id: string }>(items: T[]): Map<string, T> {
@@ -63,6 +68,7 @@ export const categoryById = indexById(categories)
 export const sourceById = indexById(sources)
 export const articleById = indexById(articles)
 export const termById = indexById(glossary)
+export const imageById = indexById(images)
 
 export const sortedPeriods = [...periods].sort((a, b) => a.order - b.order)
 export const chronologicallySortedEvents = sortEvents(events)
@@ -79,6 +85,7 @@ export const counts = {
   articles: articles.length,
   glossary: glossary.length,
   facts: facts.length,
+  images: images.length,
   undatedEvents: events.filter((e) => e.dates.sortYear === null).length,
 }
 

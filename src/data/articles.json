@@ -394,11 +394,35 @@
         ]
       }
     ],
-    "relatedEvents": ["uthman-death", "muhammad-uthman-death", "ibn-ruh-first-decree", "samarri-final-letter"],
-    "relatedPeople": ["uthman-al-amri", "muhammad-ibn-uthman", "husayn-ibn-ruh", "ali-al-samarri"],
-    "relatedArticles": ["sughra-kubra", "tawqiat-intro", "safara-historiography"],
-    "relatedTerms": ["naib-khass", "safir", "niyabat", "tawqi", "wikala"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba", "klemm-four-sufara"]
+    "relatedEvents": [
+      "uthman-death",
+      "muhammad-uthman-death",
+      "ibn-ruh-first-decree",
+      "samarri-final-letter"
+    ],
+    "relatedPeople": [
+      "uthman-al-amri",
+      "muhammad-ibn-uthman",
+      "husayn-ibn-ruh",
+      "ali-al-samarri"
+    ],
+    "relatedArticles": [
+      "sughra-kubra",
+      "tawqiat-intro",
+      "safara-historiography"
+    ],
+    "relatedTerms": [
+      "naib-khass",
+      "safir",
+      "niyabat",
+      "tawqi",
+      "wikala"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba",
+      "klemm-four-sufara"
+    ]
   },
   {
     "id": "tawqiat-intro",
@@ -430,11 +454,33 @@
         ]
       }
     ],
-    "relatedEvents": ["wikala-network", "tawqiat-collections", "ibn-ruh-first-decree", "samarri-final-letter"],
-    "relatedPeople": ["muhammad-ibn-uthman", "husayn-ibn-ruh", "ali-al-samarri"],
-    "relatedArticles": ["four-deputies-intro", "sughra-kubra", "wikala-network-article"],
-    "relatedTerms": ["tawqi", "naib-khass", "wikala", "ghaybat-sughra"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba", "saduq-kamal"]
+    "relatedEvents": [
+      "wikala-network",
+      "tawqiat-collections",
+      "ibn-ruh-first-decree",
+      "samarri-final-letter"
+    ],
+    "relatedPeople": [
+      "muhammad-ibn-uthman",
+      "husayn-ibn-ruh",
+      "ali-al-samarri"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "sughra-kubra",
+      "wikala-network-article"
+    ],
+    "relatedTerms": [
+      "tawqi",
+      "naib-khass",
+      "wikala",
+      "ghaybat-sughra"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba",
+      "saduq-kamal"
+    ]
   },
   {
     "id": "intizar",
@@ -466,11 +512,32 @@
         ]
       }
     ],
-    "relatedEvents": ["minor-occultation-begins", "major-occultation-begins", "hallaj-claim", "impostor-914"],
-    "relatedPeople": ["muhammad-al-mahdi", "husayn-ibn-ruh"],
-    "relatedArticles": ["ghayba-meaning", "sughra-kubra", "why-ghayba-doctrine"],
-    "relatedTerms": ["intizar", "qaim", "ghaybat-kubra", "mahdi"],
-    "sourceIds": ["iranica-gayba", "iranica-mahdi-concept", "iranica-deputies"]
+    "relatedEvents": [
+      "minor-occultation-begins",
+      "major-occultation-begins",
+      "hallaj-claim",
+      "impostor-914"
+    ],
+    "relatedPeople": [
+      "muhammad-al-mahdi",
+      "husayn-ibn-ruh"
+    ],
+    "relatedArticles": [
+      "ghayba-meaning",
+      "sughra-kubra",
+      "why-ghayba-doctrine"
+    ],
+    "relatedTerms": [
+      "intizar",
+      "qaim",
+      "ghaybat-kubra",
+      "mahdi"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-mahdi-concept",
+      "iranica-deputies"
+    ]
   },
   {
     "id": "why-ghayba-doctrine",
@@ -503,11 +570,38 @@
         ]
       }
     ],
-    "relatedEvents": ["abu-sahl-tanbih", "ibn-qiba-polemics", "mufid-death", "murtada-death", "tusi-ghayba"],
-    "relatedPeople": ["abu-sahl-nawbakhti", "ibn-qiba-razi", "mufid", "sharif-murtada", "tusi"],
-    "relatedArticles": ["occultation-theology", "ghayba-meaning", "safara-historiography"],
-    "relatedTerms": ["kalam", "mutakallim", "ghaybat", "imamat", "hujjat"],
-    "sourceIds": ["iranica-abu-sahl", "iranica-ebn-qeba", "iranica-mahdi-concept", "iranica-gayba"]
+    "relatedEvents": [
+      "abu-sahl-tanbih",
+      "ibn-qiba-polemics",
+      "mufid-death",
+      "murtada-death",
+      "tusi-ghayba"
+    ],
+    "relatedPeople": [
+      "abu-sahl-nawbakhti",
+      "ibn-qiba-razi",
+      "mufid",
+      "sharif-murtada",
+      "tusi"
+    ],
+    "relatedArticles": [
+      "occultation-theology",
+      "ghayba-meaning",
+      "safara-historiography"
+    ],
+    "relatedTerms": [
+      "kalam",
+      "mutakallim",
+      "ghaybat",
+      "imamat",
+      "hujjat"
+    ],
+    "sourceIds": [
+      "iranica-abu-sahl",
+      "iranica-ebn-qeba",
+      "iranica-mahdi-concept",
+      "iranica-gayba"
+    ]
   },
   {
     "id": "abbasid-caliphate",
@@ -540,11 +634,33 @@
         ]
       }
     ],
-    "relatedEvents": ["mutawakkil-samarra", "askari-surveillance", "samarra-capital", "baghdad-founded"],
-    "relatedPeople": ["ali-al-hadi", "hasan-al-askari", "muhammad-al-mahdi"],
-    "relatedArticles": ["samarra-city", "shia-community-abbasid", "wikala-network-article"],
-    "relatedTerms": ["khilafat-abbasi", "wikala", "imamat"],
-    "sourceIds": ["iranica-baghdad", "iranica-askari", "iranica-deputies"]
+    "relatedEvents": [
+      "mutawakkil-samarra",
+      "askari-surveillance",
+      "samarra-capital",
+      "baghdad-founded"
+    ],
+    "relatedPeople": [
+      "ali-al-hadi",
+      "hasan-al-askari",
+      "muhammad-al-mahdi"
+    ],
+    "relatedArticles": [
+      "samarra-city",
+      "shia-community-abbasid",
+      "wikala-network-article"
+    ],
+    "relatedTerms": [
+      "khilafat-abbasi",
+      "wikala",
+      "imamat"
+    ],
+    "sourceIds": [
+      "iranica-baghdad",
+      "iranica-askari",
+      "iranica-deputies"
+    ],
+    "imageId": "map-abbasid-850"
   },
   {
     "id": "samarra-city",
@@ -576,11 +692,34 @@
         ]
       }
     ],
-    "relatedEvents": ["mutawakkil-samarra", "mahdi-birth", "askari-death", "minor-occultation-begins", "samarra-capital"],
-    "relatedPeople": ["ali-al-hadi", "hasan-al-askari", "muhammad-al-mahdi"],
-    "relatedArticles": ["abbasid-caliphate", "shia-community-abbasid", "twelfth-imam"],
-    "relatedTerms": ["khilafat-abbasi", "ghaybat", "imamat"],
-    "sourceIds": ["iranica-askari", "iranica-baghdad", "iranica-deputies"]
+    "relatedEvents": [
+      "mutawakkil-samarra",
+      "mahdi-birth",
+      "askari-death",
+      "minor-occultation-begins",
+      "samarra-capital"
+    ],
+    "relatedPeople": [
+      "ali-al-hadi",
+      "hasan-al-askari",
+      "muhammad-al-mahdi"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate",
+      "shia-community-abbasid",
+      "twelfth-imam"
+    ],
+    "relatedTerms": [
+      "khilafat-abbasi",
+      "ghaybat",
+      "imamat"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-baghdad",
+      "iranica-deputies"
+    ],
+    "imageId": "samarra-great-mosque-2"
   },
   {
     "id": "shia-community-abbasid",
@@ -613,11 +752,36 @@
         ]
       }
     ],
-    "relatedEvents": ["succession-crisis", "wikala-network", "waqifi-revival", "minor-occultation-begins"],
-    "relatedPeople": ["hasan-al-askari", "jafar-al-askari", "uthman-al-amri", "muhammad-ibn-uthman"],
-    "relatedArticles": ["wikala-network-article", "succession-crisis-article", "abbasid-caliphate"],
-    "relatedTerms": ["imamiyya", "wikala", "waqifiyya", "ghulat", "nass"],
-    "sourceIds": ["iranica-askari", "iranica-gayba", "iranica-deputies"]
+    "relatedEvents": [
+      "succession-crisis",
+      "wikala-network",
+      "waqifi-revival",
+      "minor-occultation-begins"
+    ],
+    "relatedPeople": [
+      "hasan-al-askari",
+      "jafar-al-askari",
+      "uthman-al-amri",
+      "muhammad-ibn-uthman"
+    ],
+    "relatedArticles": [
+      "wikala-network-article",
+      "succession-crisis-article",
+      "abbasid-caliphate"
+    ],
+    "relatedTerms": [
+      "imamiyya",
+      "wikala",
+      "waqifiyya",
+      "ghulat",
+      "nass"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-gayba",
+      "iranica-deputies"
+    ],
+    "imageId": "kufa-mosque-1915"
   },
   {
     "id": "wikala-network-article",
@@ -650,11 +814,37 @@
         ]
       }
     ],
-    "relatedEvents": ["wikala-network", "tawqiat-collections", "muhammad-uthman-death", "ibn-ruh-qom", "seat-of-imam"],
-    "relatedPeople": ["uthman-al-amri", "muhammad-ibn-uthman", "husayn-ibn-ruh", "ali-al-samarri"],
-    "relatedArticles": ["tawqiat-intro", "four-deputies-intro", "shia-community-abbasid"],
-    "relatedTerms": ["wikala", "niyabat", "tawqi", "naib-khass", "safir"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba", "iranica-mahdi-concept"]
+    "relatedEvents": [
+      "wikala-network",
+      "tawqiat-collections",
+      "muhammad-uthman-death",
+      "ibn-ruh-qom",
+      "seat-of-imam"
+    ],
+    "relatedPeople": [
+      "uthman-al-amri",
+      "muhammad-ibn-uthman",
+      "husayn-ibn-ruh",
+      "ali-al-samarri"
+    ],
+    "relatedArticles": [
+      "tawqiat-intro",
+      "four-deputies-intro",
+      "shia-community-abbasid"
+    ],
+    "relatedTerms": [
+      "wikala",
+      "niyabat",
+      "tawqi",
+      "naib-khass",
+      "safir"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba",
+      "iranica-mahdi-concept"
+    ],
+    "imageId": "qom-cemetery-19c"
   },
   {
     "id": "succession-crisis-article",
@@ -687,11 +877,36 @@
         ]
       }
     ],
-    "relatedEvents": ["askari-death", "succession-crisis", "ghulat-after-askari", "impostor-914", "waqifi-revival"],
-    "relatedPeople": ["hasan-al-askari", "jafar-al-askari", "muhammad-al-mahdi", "uthman-al-amri"],
-    "relatedArticles": ["shia-community-abbasid", "four-deputies-intro", "safara-historiography"],
-    "relatedTerms": ["imamiyya", "waqifiyya", "ghulat", "nass", "ghaybat"],
-    "sourceIds": ["iranica-askari", "iranica-gayba", "arjomand-crisis"]
+    "relatedEvents": [
+      "askari-death",
+      "succession-crisis",
+      "ghulat-after-askari",
+      "impostor-914",
+      "waqifi-revival"
+    ],
+    "relatedPeople": [
+      "hasan-al-askari",
+      "jafar-al-askari",
+      "muhammad-al-mahdi",
+      "uthman-al-amri"
+    ],
+    "relatedArticles": [
+      "shia-community-abbasid",
+      "four-deputies-intro",
+      "safara-historiography"
+    ],
+    "relatedTerms": [
+      "imamiyya",
+      "waqifiyya",
+      "ghulat",
+      "nass",
+      "ghaybat"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-gayba",
+      "arjomand-crisis"
+    ]
   },
   {
     "id": "cities-of-shia",
@@ -730,11 +945,37 @@
         ]
       }
     ],
-    "relatedEvents": ["baghdad-founded", "samarra-capital", "kulayni-kafi", "ibn-ruh-qom", "buyid-baghdad"],
-    "relatedPeople": ["kulayni", "saduq", "hasan-al-askari", "husayn-ibn-ruh"],
-    "relatedArticles": ["samarra-city", "abbasid-caliphate", "wikala-network-article"],
-    "relatedTerms": ["imamiyya", "khilafat-abbasi", "hadith", "wikala"],
-    "sourceIds": ["iranica-baghdad", "iranica-askari", "iranica-kolayni", "iranica-deputies"]
+    "relatedEvents": [
+      "baghdad-founded",
+      "samarra-capital",
+      "kulayni-kafi",
+      "ibn-ruh-qom",
+      "buyid-baghdad"
+    ],
+    "relatedPeople": [
+      "kulayni",
+      "saduq",
+      "hasan-al-askari",
+      "husayn-ibn-ruh"
+    ],
+    "relatedArticles": [
+      "samarra-city",
+      "abbasid-caliphate",
+      "wikala-network-article"
+    ],
+    "relatedTerms": [
+      "imamiyya",
+      "khilafat-abbasi",
+      "hadith",
+      "wikala"
+    ],
+    "sourceIds": [
+      "iranica-baghdad",
+      "iranica-askari",
+      "iranica-kolayni",
+      "iranica-deputies"
+    ],
+    "imageId": "medina-nabawi-1908"
   },
   {
     "id": "occultation-theology",
@@ -767,11 +1008,40 @@
         ]
       }
     ],
-    "relatedEvents": ["abu-sahl-tanbih", "ibn-qiba-polemics", "mufid-death", "murtada-death", "tusi-ghayba", "karajaki-kalam"],
-    "relatedPeople": ["abu-sahl-nawbakhti", "ibn-qiba-razi", "mufid", "sharif-murtada", "tusi"],
-    "relatedArticles": ["why-ghayba-doctrine", "safara-historiography", "ghayba-meaning"],
-    "relatedTerms": ["kalam", "mutakallim", "hayra", "ghaybat", "imamat"],
-    "sourceIds": ["iranica-mahdi-concept", "iranica-abu-sahl", "iranica-ebn-qeba", "iranica-gayba"]
+    "relatedEvents": [
+      "abu-sahl-tanbih",
+      "ibn-qiba-polemics",
+      "mufid-death",
+      "murtada-death",
+      "tusi-ghayba",
+      "karajaki-kalam"
+    ],
+    "relatedPeople": [
+      "abu-sahl-nawbakhti",
+      "ibn-qiba-razi",
+      "mufid",
+      "sharif-murtada",
+      "tusi"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine",
+      "safara-historiography",
+      "ghayba-meaning"
+    ],
+    "relatedTerms": [
+      "kalam",
+      "mutakallim",
+      "hayra",
+      "ghaybat",
+      "imamat"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-abu-sahl",
+      "iranica-ebn-qeba",
+      "iranica-gayba"
+    ],
+    "imageId": "quran-birmingham-folio"
   },
   {
     "id": "safara-historiography",
@@ -804,10 +1074,36 @@
         ]
       }
     ],
-    "relatedEvents": ["wikala-network", "tawqiat-collections", "four-deputies-scheme", "samarri-final-letter"],
-    "relatedPeople": ["uthman-al-amri", "muhammad-ibn-uthman", "husayn-ibn-ruh", "ali-al-samarri"],
-    "relatedArticles": ["four-deputies-intro", "sughra-kubra", "occultation-theology"],
-    "relatedTerms": ["safir", "naib-khass", "niyabat", "tawqi"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba", "klemm-four-sufara", "arjomand-crisis", "hussain-occultation"]
+    "relatedEvents": [
+      "wikala-network",
+      "tawqiat-collections",
+      "four-deputies-scheme",
+      "samarri-final-letter"
+    ],
+    "relatedPeople": [
+      "uthman-al-amri",
+      "muhammad-ibn-uthman",
+      "husayn-ibn-ruh",
+      "ali-al-samarri"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "sughra-kubra",
+      "occultation-theology"
+    ],
+    "relatedTerms": [
+      "safir",
+      "naib-khass",
+      "niyabat",
+      "tawqi"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba",
+      "klemm-four-sufara",
+      "arjomand-crisis",
+      "hussain-occultation"
+    ],
+    "imageId": "karbala-1765"
   }
 ]

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 
 import { Container } from '../components/Container'
+import { ImageArchive } from '../components/ImageArchive'
 import { counts } from '../data/index'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { formatCount } from '../utils/dateUtils'
@@ -124,6 +125,8 @@ export function About() {
             بناهای تاریخی مربوط‌اند و همه از آرشیوهای آزاد، با نام عکاس و مجوز، گرفته شده‌اند.
           </p>
         </section>
+
+        <ImageArchive />
 
         <section>
           <h2 className="text-xl font-bold text-ink">فناوری</h2>

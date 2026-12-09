@@ -4,8 +4,9 @@ import { Link, useParams } from 'react-router'
 import { LevelBadge } from '../components/Badge'
 import { articleCategoryLabels } from '../components/ArticleCard'
 import { Container } from '../components/Container'
+import { ContextFigure } from '../components/ContextFigure'
 import { SourceList } from '../components/SourceList'
-import { articleById, eventById, personById, termById } from '../data/index'
+import { articleById, eventById, imageById, personById, termById } from '../data/index'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { formatCount } from '../utils/dateUtils'
 import { articleReadingTime } from '../utils/readingTime'
@@ -30,6 +31,7 @@ export function ArticlePage() {
   const relatedArticles = article.relatedArticles
     .map((id) => articleById.get(id))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+  const heroImage = article.imageId ? imageById.get(article.imageId) : undefined
 
   return (
     <Container className="py-8 sm:py-12">
@@ -74,6 +76,8 @@ export function ArticlePage() {
               </p>
             </div>
           </header>
+
+          {heroImage && <ContextFigure image={heroImage} className="mt-6" />}
 
           <div className="article-prose mt-8 flex flex-col gap-9">
             {article.sections.map((section, index) => (

@@ -1,16 +1,49 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
 import { datasets } from '../src/data/index'
 import { validateDatasets } from '../src/utils/dataValidation'
 
 const { errors, warnings } = validateDatasets(datasets)
 
+const imageDir = path.join(process.cwd(), 'public', 'images')
+const filesOnDisk = fs.existsSync(imageDir) ? fs.readdirSync(imageDir) : []
+const manifestFiles = new Set(datasets.images.map((image) => image.file.replace('/images/', '')))
+
+for (const image of datasets.images) {
+  const absolute = path.join(process.cwd(), 'public', image.file)
+  if (!fs.existsSync(absolute)) {
+    errors.push(`image "${image.id}": missing file public${image.file}`)
+    continue
+  }
+  const { size } = fs.statSync(absolute)
+  if (size > 25 * 1024 * 1024) {
+    errors.push(`image "${image.id}": ${(size / 1024 / 1024).toFixed(1)} MiB exceeds the 25 MiB asset limit`)
+  }
+}
+
+for (const file of filesOnDisk) {
+  if (!manifestFiles.has(file)) {
+    errors.push(`public/images/${file}: file has no entry in images.json`)
+  }
+}
+
+const unverified = datasets.images.filter((image) => !image.licenseVerified)
+const bytes = datasets.images.reduce((sum, image) => sum + (image.bytes ?? 0), 0)
+
 console.log(
   `Datasets: ${datasets.events.length} events, ${datasets.people.length} people, ` +
     `${datasets.places.length} places, ${datasets.periods.length} periods, ` +
-    `${datasets.categories.length} categories, ${datasets.sources.length} sources.`,
+    `${datasets.categories.length} categories, ${datasets.sources.length} sources, ` +
+    `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB).`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +
     `${datasets.sources.filter((s) => s.verificationStatus === 'needs_verification').length} needing verification.`,
+)
+console.log(
+  `Images: ${datasets.images.length - unverified.length} with a license checked against the file page, ` +
+    `${unverified.length} inherited without re-check.`,
 )
 
 for (const warning of warnings) console.warn(`warning: ${warning}`)

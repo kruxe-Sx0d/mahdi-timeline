@@ -25,6 +25,8 @@ export interface Article {
   relatedArticles: string[]
   relatedTerms: string[]
   sourceIds: string[]
+  /** Optional photograph from the image manifest (see images.json). */
+  imageId?: string
 }
 
 export interface GlossaryTerm {

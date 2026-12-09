@@ -143,6 +143,7 @@ export function validateDatasets(data: Datasets): ValidationResult {
   duplicates(data.articles, 'articles')
   duplicates(data.glossary, 'glossary')
   duplicates(data.facts, 'facts')
+  duplicates(data.images, 'images')
 
   for (const period of data.periods) {
     if (!ID_PATTERN.test(period.id)) errors.push(`period "${period.id}": id must be kebab-case`)
@@ -372,6 +373,46 @@ export function validateDatasets(data: Datasets): ValidationResult {
       for (const sourceId of fact.sourceIds) {
         if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
       }
+    }
+  }
+
+  for (const image of data.images) {
+    const path = `image "${image.id}"`
+    if (!ID_PATTERN.test(image.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!isNonEmptyString(image.file)) errors.push(`${path}: file required`)
+    else if (!image.file.startsWith('/images/')) errors.push(`${path}: file must live under /images/`)
+    if (!isNonEmptyString(image.title)) errors.push(`${path}: original title required`)
+    if (!isNonEmptyString(image.creator)) errors.push(`${path}: creator required (use "نامشخص" when unknown)`)
+    if (!isNonEmptyString(image.license)) errors.push(`${path}: license required`)
+    if (!isNonEmptyString(image.alt)) errors.push(`${path}: alt text required`)
+    if (!isNonEmptyString(image.caption)) errors.push(`${path}: caption required`)
+    if (!isNonEmptyString(image.sourceUrl)) errors.push(`${path}: sourceUrl required`)
+    else if (!validateUrl(image.sourceUrl)) errors.push(`${path}: malformed sourceUrl "${image.sourceUrl}"`)
+    if (image.licenseUrl && !validateUrl(image.licenseUrl)) {
+      errors.push(`${path}: malformed licenseUrl "${image.licenseUrl}"`)
+    }
+    if (typeof image.licenseVerified !== 'boolean') {
+      errors.push(`${path}: licenseVerified must be a boolean`)
+    }
+    if (image.bytes !== undefined && (typeof image.bytes !== 'number' || image.bytes <= 0)) {
+      errors.push(`${path}: bytes must be a positive number when present`)
+    }
+  }
+
+  const imageFiles = new Set(data.images.map((image) => image.file))
+  const imageIds = new Set(data.images.map((image) => image.id))
+  if (imageFiles.size !== data.images.length) {
+    errors.push('images: more than one entry points to the same file')
+  }
+
+  for (const event of data.events) {
+    if (event.image && !imageFiles.has(event.image.src)) {
+      errors.push(`event "${event.id}": image "${event.image.src}" has no entry in images.json`)
+    }
+  }
+  for (const article of data.articles) {
+    if (article.imageId && !imageIds.has(article.imageId)) {
+      errors.push(`article "${article.id}": unknown imageId "${article.imageId}"`)
     }
   }
 
