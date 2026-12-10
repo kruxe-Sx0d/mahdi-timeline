@@ -8,6 +8,7 @@ import type {
 } from '../types/common'
 import type { Article, ArticleCategory, ContentLevel, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
+import type { IranShiaCourse } from '../types/iranShia'
 import type { Step } from '../types/step'
 import type { Person } from '../types/person'
 import type { Source } from '../types/source'
@@ -106,7 +107,7 @@ function validateDatedFact(
 }
 
 /** Checks structure and integrity of every dataset. `needs_verification` is valid, not an error. */
-export function validateDatasets(data: Datasets): ValidationResult {
+export function validateDatasets(data: Datasets, extraSourceIds: string[] = []): ValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -429,6 +430,7 @@ export function validateDatasets(data: Datasets): ValidationResult {
     ...data.articles.flatMap((article) => article.sourceIds),
     ...data.glossary.flatMap((term) => term.sourceIds),
     ...data.facts.flatMap((fact) => fact.sourceIds),
+    ...extraSourceIds,
   ])
   for (const source of data.sources as Source[]) {
     if (!usedSources.has(source.id)) warnings.push(`source "${source.id}" is not referenced anywhere`)
@@ -524,6 +526,145 @@ export function validateSteps(steps: Step[], data: Datasets): ValidationResult {
 
   for (let index = 1; index <= steps.length; index += 1) {
     if (!orders.has(index)) warnings.push(`steps: no lesson with order ${index}`)
+  }
+
+  return { errors, warnings }
+}
+
+const LATIN_LETTER = /[A-Za-z]/
+
+/**
+ * Validates the C1 course «تاریخ تشیع در ایران». The course data is loaded
+ * lazily with its own routes, so it is checked separately from `validateDatasets`.
+ */
+export function validateIranShia(course: IranShiaCourse, data: Datasets): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+
+  if (!Array.isArray(course.lessons) || course.lessons.length === 0) {
+    errors.push('dataset "iranShia" is empty or not an array')
+    return { errors, warnings }
+  }
+  if (!ID_PATTERN.test(course.id)) errors.push(`iranShia "${course.id}": id must be kebab-case`)
+  if (!isNonEmptyString(course.title)) errors.push('iranShia: title required')
+  if (!isNonEmptyString(course.introduction)) errors.push('iranShia: introduction required')
+  if (course.lessons.length < 6 || course.lessons.length > 10) {
+    warnings.push(`iranShia: ${course.lessons.length} lessons is outside the 6–10 target`)
+  }
+
+  const termIds = new Set(data.glossary.map((term) => term.id))
+  const eventIds = new Set(data.events.map((event) => event.id))
+  const articleIds = new Set(data.articles.map((article) => article.id))
+  const sourceIds = new Set(data.sources.map((source) => source.id))
+  const lessonIds = new Set<string>()
+  const orders = new Set<number>()
+
+  for (const lesson of course.lessons) {
+    const path = `iranShia lesson "${lesson.id}"`
+    if (!ID_PATTERN.test(lesson.id)) errors.push(`${path}: id must be kebab-case`)
+    if (lessonIds.has(lesson.id)) errors.push(`${path}: duplicate id`)
+    lessonIds.add(lesson.id)
+
+    if (!Number.isInteger(lesson.order) || lesson.order < 1) {
+      errors.push(`${path}: order must be a positive integer`)
+    } else if (orders.has(lesson.order)) {
+      errors.push(`${path}: duplicate order ${lesson.order}`)
+    } else {
+      orders.add(lesson.order)
+    }
+
+    for (const field of ['title', 'subtitle', 'period', 'intro'] as const) {
+      if (!isNonEmptyString(lesson[field])) errors.push(`${path}: ${field} required`)
+      else if (LATIN_LETTER.test(lesson[field])) {
+        errors.push(`${path}: ${field} contains Latin letters`)
+      }
+    }
+    if (!Number.isFinite(lesson.durationMinutes) || lesson.durationMinutes < 1) {
+      errors.push(`${path}: durationMinutes must be a positive number`)
+    }
+    if (!Array.isArray(lesson.objectives) || lesson.objectives.length < 2) {
+      errors.push(`${path}: at least two learning objectives are required`)
+    } else {
+      lesson.objectives.forEach((objective, index) => {
+        if (!isNonEmptyString(objective)) errors.push(`${path}.objectives[${index}]: required`)
+        else if (LATIN_LETTER.test(objective)) {
+          errors.push(`${path}.objectives[${index}]: contains Latin letters`)
+        }
+      })
+    }
+    if (!Array.isArray(lesson.takeaways) || lesson.takeaways.length === 0) {
+      errors.push(`${path}: at least one takeaway is required`)
+    } else {
+      lesson.takeaways.forEach((takeaway, index) => {
+        if (!isNonEmptyString(takeaway)) errors.push(`${path}.takeaways[${index}]: required`)
+        else if (LATIN_LETTER.test(takeaway)) {
+          errors.push(`${path}.takeaways[${index}]: contains Latin letters`)
+        }
+      })
+    }
+
+    let bodyWords = 0
+    if (!Array.isArray(lesson.sections) || lesson.sections.length === 0) {
+      errors.push(`${path}: at least one section is required`)
+    } else {
+      lesson.sections.forEach((section, index) => {
+        const sectionPath = `${path}.sections[${index}]`
+        if (!isNonEmptyString(section.heading)) errors.push(`${sectionPath}: heading required`)
+        else if (LATIN_LETTER.test(section.heading)) {
+          errors.push(`${sectionPath}: heading contains Latin letters`)
+        }
+        if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+          return
+        }
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          if (!isNonEmptyString(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: required`)
+            return
+          }
+          if (LATIN_LETTER.test(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: contains Latin letters`)
+          }
+          bodyWords += paragraph.split(/\s+/).filter(Boolean).length
+        })
+      })
+    }
+    bodyWords += lesson.intro.split(/\s+/).filter(Boolean).length
+    if (bodyWords < 600) warnings.push(`${path}: only ${bodyWords} words of prose`)
+
+    if (!Array.isArray(lesson.chronology) || lesson.chronology.length === 0) {
+      errors.push(`${path}: at least one chronology entry is required`)
+    } else {
+      lesson.chronology.forEach((entry, index) => {
+        if (!isNonEmptyString(entry.date) || !isNonEmptyString(entry.label)) {
+          errors.push(`${path}.chronology[${index}]: date and label are required`)
+        }
+      })
+    }
+
+    for (const termId of lesson.terms) {
+      if (!termIds.has(termId)) errors.push(`${path}: unknown term "${termId}"`)
+    }
+    for (const eventId of lesson.events) {
+      if (!eventIds.has(eventId)) errors.push(`${path}: unknown event "${eventId}"`)
+    }
+    for (const articleId of lesson.articles) {
+      if (!articleIds.has(articleId)) errors.push(`${path}: unknown article "${articleId}"`)
+    }
+    if (!Array.isArray(lesson.sources) || lesson.sources.length === 0) {
+      errors.push(`${path}: at least one source is required`)
+    } else {
+      for (const sourceId of lesson.sources) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+  }
+
+  for (let index = 1; index <= course.lessons.length; index += 1) {
+    if (!orders.has(index)) warnings.push(`iranShia: no lesson with order ${index}`)
+  }
+  if (!course.lessons.some((lesson) => lesson.articles.length > 0)) {
+    warnings.push('iranShia: no lesson links to an existing article')
   }
 
   return { errors, warnings }

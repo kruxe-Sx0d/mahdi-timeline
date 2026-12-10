@@ -286,3 +286,100 @@ Persian text is original; no passages are reproduced.
   and h1 30 px on mobile; theme toggled light→dark at the end.
 - Visual spot-check: two 390 px light-theme screenshots (occultation-theology, succession-crisis-article).
   RTL order, heading wrapping and paragraph spacing looked correct. No other routes were screenshot.
+
+## Session C1 — تاریخ تشیع در ایران (2026-12-10)
+- **Session:** C1. **Branch:** `content/expansion-session-c1`. **Start commit:** `c5fffa1` on `main`.
+  **Final commit:** the commit that adds this report (HEAD of the branch).
+  `git merge-base --is-ancestor` confirmed `d9c34c0`, `9b5c111` and `c5fffa1` are all in `origin/main`.
+  No push, no merge into `main`, no deploy, no wrangler command.
+- **Research directory:** none exists in the repository. No PDF or book file was available, so every
+  claim rests on the online sources listed below, each opened and read in this session.
+- **Iranica access:** the 403 block seen in Sessions A and B was gone. Iranica was the main source;
+  Britannica was used for the Buyids, Seljuqs, Safavids and the 1979 revolution.
+
+### Structure
+- Landing page `/learn/iran-shia` (`src/pages/IranShiaPage.tsx`) and ten lesson pages at
+  `/learn/iran-shia/:lessonId` (`src/pages/IranShiaLessonPage.tsx`). Both routes are lazy in `src/App.tsx`.
+- Data: `src/data/iranShia.ts` + `src/data/iranShia/lesson-01.json` … `lesson-10.json`; types in
+  `src/types/iranShia.ts`. The course data sits in its own lazy chunk (`iranShia-*.js`), not in the entry.
+- Navigation: a card on `/learn`, a footer link, breadcrumbs, a lesson index in the sidebar and
+  previous/next links. The top navigation was left unchanged to avoid crowding at 768 px.
+- Lessons: 1 Iran before Islam; 2 early Shi'ite communities; 3 Tabaristan and Daylam (Zaydi); 4 Buyids;
+  5 Seljuqs, Mongols and Ilkhanids; 6 Safavids; 7 Afsharids and Zands; 8 Qajar and the Constitutional
+  Revolution; 9 Pahlavi and the 1979 revolution; 10 post-1979 institutions and religious diversity.
+  Lesson 9 was kept as one page; the post-1979 material became lesson 10, as the brief allows.
+
+### Word counts (Persian words, introduction + sections)
+| # | Lesson | Words |
+| --- | --- | --- |
+| 1 | iran-before-islam | 1002 |
+| 2 | early-shia-communities | 1044 |
+| 3 | tabaristan-daylam | 1018 |
+| 4 | buyid-period | 994 |
+| 5 | seljuq-mongol | 1038 |
+| 6 | safavid-establishment | 1130 |
+| 7 | afsharid-zand | 1096 |
+| 8 | qajar-constitutional | 1060 |
+| 9 | pahlavi-revolution | 1057 |
+| 10 | post-revolution-landscape | 1004 |
+| | **total** | **10443** |
+
+### Sources actually inspected (14 new records)
+- Iranica: `iranica-iran-islam-advent` (IRAN ix/2.1), `iranica-iran-islam-mongol` (IRAN ix/2.2),
+  `iranica-iran-shiism-safavids` (Hamid Algar, IRAN ix/2.3), `iranica-qom` (Andreas Drechsler),
+  `iranica-alids-tabaristan`, `iranica-buyids` (Tilman Nagel), `iranica-constitutional-revolution`,
+  `iranica-nader-shah`, `iranica-afsharids` (John R. Perry), `iranica-zand` (John R. Perry).
+- Britannica: `britannica-buyid`, `britannica-safavid`, `britannica-seljuq`, `britannica-iranian-revolution`.
+- Reused existing records: `iranica-baghdad`, `iranica-bibliographies`, `britannica-zaydiyyah`.
+- No existing source record, verification status or note was changed. No image was added or edited.
+
+### Claims marked `needs_verification`
+| Page / slug | Lesson | Heading | Claim | Missing evidence |
+| --- | --- | --- | --- | --- |
+| qajar-constitutional | دوره قاجار و انقلاب مشروطه | نهادها، آموزش و زندگی دینی | درآمد حوزه‌های علمیه قاجار از موقوفات، وجوه شرعی و کمک بازاریان بود. | یک پژوهش درباره اقتصاد حوزه در دوره قاجار؛ مدخل ایرانیکا این جزئیات را نمی‌دهد. |
+| pahlavi-revolution | دوره پهلوی و انقلاب ۱۳۵۷ | حوزه قم: نهادی که از دل فشار رشد کرد | پس از پایان حکومت رضاشاه، فضای سیاسی بازتر شد و گروه‌های مذهبی فعالیت بیشتری یافتند. | منبعی درباره سال‌های ۱۳۲۰ تا ۱۳۳۲؛ مدخل ایرانیکا از رضاشاه به دهه ۱۹۶۰ می‌پرد. |
+| qajar-constitutional | دوره قاجار و انقلاب مشروطه | زمینه‌های انقلاب مشروطه | روزنامه‌های ایرانی در استانبول، قاهره و لندن منتشر می‌شدند. | فهرست مطبوعات خارج از کشور؛ ایرانیکا فقط از حلقه استانبول سخن می‌گوید. |
+
+### Missing glossary terms (defined in the lessons, not linked)
+شیخیه، قزلباش، اصولیه، اخباریه، مشروطه، صفویه، افشاریه، زندیه، قاجاریه، پهلوی، مرجعیت،
+ولایت فقیه، حوزه علمیه، سربداران، ناصریه، قاسمیه، جبل عامل.
+
+### Unresolved historical disagreements (stated in the lessons)
+- اثر حمله مغول بر گسترش تشیع: ایرانیکا نظریه «موج پیوسته» را رد می‌کند.
+- سهم اجبار و سهم پذیرش تدریجی در شیعه‌شدن ایران در دوره صفوی.
+- انگیزه‌های نادرشاه از طرح مذهب جعفری: سیاست خارجی در برابر اصلاح دینی.
+- مواضع عالمان در مشروطه: مشروطه‌خواه، مشروعه‌خواه و سکوت.
+- آمار کشته‌شدگان انقلاب ۱۳۵۷: منابع عددهای متفاوت می‌دهند.
+- هویت دینی آل بویه: زیدی در آغاز، امامیه در ادامه، بدون یکدستی.
+
+### Validation and checks
+- `validateIranShia` added to `src/utils/dataValidation.ts`: unique kebab ids, consecutive order, required
+  fields, sections, chronology, objectives, takeaways, cross-references to terms/events/articles/sources,
+  and a Latin-letter guard on Persian prose. `scripts/validate-data.ts` runs it and counts the new sources
+  as used. New test file `src/utils/iranShia.test.ts`.
+- `npm run check`: pass. Typecheck, ESLint, **61 tests in 9 files**, data validation with the 2 inherited
+  person-date warnings, production build.
+- Headless Chrome 158 over CDP (`scripts/iran-shia-check.mjs`), production preview: **125/125 checks**.
+  Landing title, ten lesson links, scope note; every lesson rendered its title, 4–5 sections, objectives,
+  chronology, source cards with external links and glossary chips; each table-of-contents anchor was clicked
+  and scrolled; each glossary chip opened its term; a related article link resolved; previous/next moved to
+  the next lesson; no verification wording; no horizontal overflow at 1280×900 and 390×844; body text 16–17 px
+  and h1 30 px on mobile; theme toggled dark→light→dark.
+- Visual spot-check: two 390 px light-theme screenshots (landing, Safavid lesson). RTL order, heading wrap
+  and card spacing looked correct. No other route was screenshotted.
+
+### Performance
+- Before (Session B continuation): entry `index` 252.32 kB (gzip 78.33) + shared `data` 383.18 kB
+  (gzip 86.00) = 679.90 kB (gzip 175.12); CSS 51.27 kB (gzip 10.52).
+- After: entry `index` 686.91 kB (gzip 175.72); CSS 51.40 kB (gzip 10.55). The ten lessons are in the lazy
+  `iranShia` chunk, 128.79 kB (gzip 31.76), loaded only on `/learn/iran-shia*`. First load grows by about
+  7 kB raw (0.6 kB gzip), mostly the 14 new source records.
+- `IranShiaPage` 5.42 kB (2.01 gzip) and `IranShiaLessonPage` 9.30 kB (2.54 gzip) are separate route chunks.
+
+### Remaining work
+- The post-1979 lesson stops around the mid-2000s, where the Iranica entry ends; later developments need
+  newer sources.
+- No new images were added. The section has no photographs; a later image task could add licensed views of
+  Qom, Isfahan and Tabriz.
+- The glossary lacks the terms listed above; adding them needs new opened sources.
+- C2 (تاریخچه مهدویت در ایران) was not started, as required.

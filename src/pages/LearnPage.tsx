@@ -1,4 +1,4 @@
-import { BookOpen } from 'lucide-react'
+import { ArrowLeft, BookOpen } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { ArticleCard, articleCategoryLabels } from '../components/ArticleCard'
@@ -67,6 +67,25 @@ export function LearnPage() {
         <div className="mt-8">
           <LearningPath />
         </div>
+
+        <aside className="glass mt-10 flex flex-col gap-3 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p className="text-2xs tracking-wide text-accent-strong">بخش تازه</p>
+            <h2 className="mt-1 text-xl font-bold text-ink">تاریخ تشیع در ایران</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-loose text-muted">
+              ده درس از فتح اسلامی تا دوره معاصر: قم و ری، زیدیه طبرستان، آل بویه، صفویان، قاجار،
+              مشروطه و انقلاب ۱۳۵۷. این دوره تاریخ عمومی تشیع در ایران است و مکمل گام‌های هفت‌گانه
+              درباره غیبت و مهدویت است.
+            </p>
+          </div>
+          <Link
+            to="/learn/iran-shia"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-pill border border-accent/50 px-4 py-2 text-sm text-accent-strong transition-colors hover:bg-accent-wash"
+          >
+            دیدن دوره
+            <ArrowLeft className="size-4" aria-hidden />
+          </Link>
+        </aside>
       </Container>
 
       <Container className="pb-16">

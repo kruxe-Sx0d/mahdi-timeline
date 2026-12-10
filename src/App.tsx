@@ -11,6 +11,12 @@ import { Home } from './pages/Home'
  */
 const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })))
 const StepPage = lazy(() => import('./pages/StepPage').then((m) => ({ default: m.StepPage })))
+const IranShiaPage = lazy(() =>
+  import('./pages/IranShiaPage').then((m) => ({ default: m.IranShiaPage })),
+)
+const IranShiaLessonPage = lazy(() =>
+  import('./pages/IranShiaLessonPage').then((m) => ({ default: m.IranShiaLessonPage })),
+)
 const ArticlePage = lazy(() =>
   import('./pages/ArticlePage').then((m) => ({ default: m.ArticlePage })),
 )
@@ -73,6 +79,8 @@ export function App() {
               <Route path="timeline/:eventId" element={<EventDetail />} />
               <Route path="learn" element={<LearnPage />} />
               <Route path="learn/steps/:stepId" element={<StepPage />} />
+              <Route path="learn/iran-shia" element={<IranShiaPage />} />
+              <Route path="learn/iran-shia/:lessonId" element={<IranShiaLessonPage />} />
               <Route path="learn/:articleId" element={<ArticlePage />} />
               <Route path="glossary" element={<GlossaryPage />} />
               <Route path="facts" element={<FactsPage />} />
