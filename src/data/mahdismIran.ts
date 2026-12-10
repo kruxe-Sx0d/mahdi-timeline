@@ -1,8 +1,9 @@
 import type { Course, CourseLesson } from '../types/course'
 
 import lesson05 from './mahdismIran/lesson-05.json'
+import lesson06 from './mahdismIran/lesson-06.json'
 
-const lessons = [lesson05] as CourseLesson[]
+const lessons = [lesson05, lesson06] as CourseLesson[]
 
 export const mahdismIranCourse: Course = {
   id: 'mahdism-iran',
