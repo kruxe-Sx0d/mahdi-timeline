@@ -402,3 +402,34 @@ Persian text is original; no passages are reproduced.
   Qom, Isfahan and Tabriz.
 - The glossary lacks the terms listed above; adding them needs new opened sources.
 - C2 (تاریخچه مهدویت در ایران) was not started, as required.
+
+### Correction: date of Fatima Maʿṣūma's death (2026-12-10, second pass)
+- The lesson and the chronology had been changed to 202 AH on the owner's request. The cited Iranica entry on
+  Qom gives 201/816–17, so the text now says the year is not settled instead of picking one date.
+- Lesson 2, paragraph on Qom under the ʿAlids, now reads: the year of her death is not the same in all
+  sources; Iranica gives 201 AH (816–17 CE) and says she died on the way to Khorasan; some reports also give
+  202 AH. No claim is made about the day or month.
+- Chronology entry 2 now reads `۲۰۱ یا ۲۰۲ ق / ۸۱۶–۸۱۷ م`. The entry has no sort year or numeric field, so no
+  other field needed a change.
+- Sources opened in this pass: Iranica, `QOM` (Andreas Drechsler, last updated 2012), read in full — states
+  "the death of Fāṭema Maʿṣuma … in the city in 201/816-17". No page that states 202 AH could be opened:
+  several open sources (al-Islam.org, Ijtihad Network, al-Shia, WikiFiqh) all repeat 201 AH, and Britannica
+  has no entry for her. The 202 report is therefore recorded below as `needs_verification`; the project holds
+  no source for it.
+- «قطیفی» in lesson 6: confirmed. The Iranica article `IRAN ix/2.3, Shiʿism in Iran Since the Safavids` names
+  "Ebrāhim Qaṭifi" as the scholar who opposed Karaki on the ḵarāj and royal stipends. That article returned
+  403 when opened directly this session; the name comes from its indexed text and from a Cambridge
+  `Iranian Studies` article that cites "Ibrahim al-Qatifi (d. 945/1539)". The spelling stays «قطیفی».
+- The same sentence in lesson 6 now reads «قطیفی و نیز فضل هندی، شاگرد مجلسی» so that only Fazl Hindi is tied
+  to Majlisi as his student; Qaṭifi died in 945/1539 and was not Majlisi's student.
+- No other occurrence of the date or the name exists in lessons, timeline events, facts, glossary, biographies
+  or tests. Image `alt` and `caption` strings only name the shrine and carry no date.
+
+| Page / slug | Lesson | Heading | Claim | Missing evidence |
+| --- | --- | --- | --- | --- |
+| early-shia-communities | دوره‌های نخستین | قم: از مهاجرت اشعریان تا پایگاه امامیه | برخی گزارش‌ها سال درگذشت فاطمه معصومه را ۲۰۲ قمری می‌نویسند. | یک منبع بازشده (دانشنامه یا پژوهش) که ۲۰۲ ق را ذکر کند؛ همه منابع بازشده ۲۰۱ ق را می‌دهند. |
+
+### Merge plan for this pass
+- Branch `content/expansion-session-c1` → `main`, non-squash. `origin/main` was `c5fffa1` and an ancestor of
+  the branch, so a fast-forward is possible. If the fast-forward fails, the fallback is a `--no-ff` merge
+  commit. No rebase, no squash, no force-push, no branch deletion, no wrangler command.
