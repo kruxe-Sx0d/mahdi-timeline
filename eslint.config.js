@@ -24,4 +24,9 @@ export default tseslint.config(
     files: ['scripts/**/*.ts', '**/*.config.{ts,js}'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // Node scripts that drive Chrome use both Node and whatwg globals (fetch, WebSocket).
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 )
