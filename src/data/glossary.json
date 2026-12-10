@@ -540,5 +540,425 @@
       "iranica-deputies",
       "iranica-gayba"
     ]
+  },
+  {
+    "id": "imam",
+    "term": "امام",
+    "englishTerm": "imam",
+    "definition": "در معنای عام، پیشنماز و رهبر نماز جماعت؛ در کاربرد شیعی، جانشین پیامبر در رهبری دینی و سیاسی جامعه.",
+    "historicalContext": "بریتانیکا یادآوری می‌کند که واژه امام در اسلام چند معنا دارد و مرز فهم سنی و شیعی از آن، در اختلاف بر سر جانشینی پیامبر شکل گرفت.",
+    "relatedTerms": [
+      "imamat",
+      "imamiyya",
+      "twelver"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya"
+    ],
+    "sourceIds": [
+      "britannica-imamate"
+    ]
+  },
+  {
+    "id": "ahl-al-bayt",
+    "term": "اهل بیت",
+    "englishTerm": "Ahl al-Bayt",
+    "definition": "خاندان پیامبر؛ در کاربرد شیعی، علی، فاطمه، حسن، حسین و امامان از نسل آنان.",
+    "historicalContext": "ادعای نسب به اهل بیت، در سده‌های نخست به معیار مهمی برای مشروعیت رهبری تبدیل شد و گروه‌های مختلف شیعی آن را به شکل‌های متفاوت به کار بردند.",
+    "relatedTerms": [
+      "alids",
+      "imamat",
+      "sayyid"
+    ],
+    "relatedArticles": [
+      "imamat-in-imamiyya",
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-zaydiyyah",
+      "britannica-twelver"
+    ]
+  },
+  {
+    "id": "sahaba",
+    "term": "صحابه",
+    "englishTerm": "Companions",
+    "definition": "کسانی که پیامبر را دیده و با او همنشین بوده‌اند؛ جایگاه آنان در نقل حدیث و در فهم تاریخ صدر اسلام مهم است.",
+    "historicalContext": "اختلاف بر سر عدالت و اعتبار صحابه، یکی از تفاوت‌های مهم حدیث شیعی و سنی است؛ در مجموعه‌های شیعی، روایت اهل بیت جایگاهی محوری دارد.",
+    "relatedTerms": [
+      "hadith",
+      "sunna",
+      "rawi"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-hadith",
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "sunna",
+    "term": "سنت",
+    "englishTerm": "Sunna",
+    "definition": "روش و گفتار و کردار پیامبر که در حدیث نقل می‌شود و در فقه و کلام مرجع است.",
+    "historicalContext": "سنت در کنار قرآن، دومین منبع اصلی فهم دین شد؛ شیعیان گفتار امامان را نیز در ادامه سنت پیامبر می‌دانند.",
+    "relatedTerms": [
+      "hadith",
+      "sahaba",
+      "isnad"
+    ],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "britannica-hadith"
+    ]
+  },
+  {
+    "id": "isnad",
+    "term": "سند",
+    "englishTerm": "isnad",
+    "definition": "زنجیره نام راویان که پیش از متن حدیث می‌آید و راه نقل آن را نشان می‌دهد.",
+    "historicalContext": "بریتانیکا توضیح می‌دهد که سند برای امکان بررسی صحت روایت ساخته شد؛ پیوستگی یا گسستگی سند، مبنای دسته‌بندی احادیث شد.",
+    "relatedTerms": [
+      "hadith",
+      "rawi",
+      "matn",
+      "rijal"
+    ],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "britannica-hadith"
+    ]
+  },
+  {
+    "id": "matn",
+    "term": "متن",
+    "englishTerm": "matn",
+    "definition": "بخش اصلی حدیث، یعنی سخنی که نقل می‌شود، جدا از زنجیره سند.",
+    "historicalContext": "نقد حدیث هم به سند و هم به متن نگاه می‌کند؛ عالمان شیعه نیز در بررسی روایات غیبت، هر دو بخش را می‌سنجیدند.",
+    "relatedTerms": [
+      "hadith",
+      "isnad"
+    ],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "britannica-hadith"
+    ]
+  },
+  {
+    "id": "rawi",
+    "term": "راوی",
+    "englishTerm": "rawi",
+    "definition": "کسی که حدیث را از دیگری می‌شنود و آن را نقل می‌کند.",
+    "historicalContext": "شناخت راویان و ارزیابی اعتبار آنان، علم رجال را پدید آورد؛ این دانش برای سنجش روایات مربوط به غیبت و نیابت نیز به کار آمد.",
+    "relatedTerms": [
+      "isnad",
+      "rijal",
+      "hadith"
+    ],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "britannica-hadith"
+    ]
+  },
+  {
+    "id": "taqiyya",
+    "term": "تقیه",
+    "englishTerm": "taqiyyah",
+    "definition": "پنهان‌کردن باور یا انجام‌ندادن برخی وظایف دینی هنگام خطر جانی یا آسیب جدی.",
+    "historicalContext": "بریتانیکا تقیه را واکنشی به فشار و شکست‌های سیاسی شیعیان می‌داند و می‌گوید حدود و الزام آن میان عالمان مورد اختلاف بوده است.",
+    "relatedTerms": [
+      "imamiyya",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "britannica-taqiyya"
+    ]
+  },
+  {
+    "id": "khilafat",
+    "term": "خلافت",
+    "englishTerm": "caliphate",
+    "definition": "نهاد رهبری سیاسی جامعه مسلمانان پس از پیامبر که خلیفه در رأس آن قرار داشت.",
+    "historicalContext": "بریتانیکا خلافت را دولتی سیاسی-دینی می‌داند که پس از ۶۳۲ م شکل گرفت. اختلاف بر سر انتخاب ابوبکر، نقطه آغاز جدایی راه شیعه و سنی شد.",
+    "relatedTerms": [
+      "bayat",
+      "khilafat-abbasi",
+      "umma"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "bayat",
+    "term": "بیعت",
+    "englishTerm": "bay'ah",
+    "definition": "پیمان وفاداری و پذیرش رهبری کسی که با دست‌دادن یا تعهد گروهی انجام می‌شد.",
+    "historicalContext": "در صدر اسلام، انتخاب خلیفه با بیعت گروهی از بزرگان مدینه انجام شد؛ همین شیوه، موضوع بحث مشروعیت در برابر نصب الهی امام شد.",
+    "relatedTerms": [
+      "khilafat",
+      "sahaba",
+      "imamat"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "umma",
+    "term": "امت",
+    "englishTerm": "ummah",
+    "definition": "جامعه مؤمنان که پیوند دینی آنان از پیوند قبیله‌ای فراتر می‌رود.",
+    "historicalContext": "رهبری امت، مسئله اصلی بحث خلافت و امامت بود؛ هر دو سنت، خود را پاسخ درست به نیاز امت به رهبری می‌دانستند.",
+    "relatedTerms": [
+      "khilafat",
+      "imamat"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "alids",
+    "term": "علویان",
+    "englishTerm": "Alids",
+    "definition": "منسوبان و طرفداران علی بن ابی‌طالب و فرزندان او.",
+    "historicalContext": "در سده‌های نخست، جنبش‌های علوی با انگیزه‌های سیاسی و دینی گوناگون شکل گرفتند؛ همه آن‌ها لزوماً امامیه نبودند.",
+    "relatedTerms": [
+      "ahl-al-bayt",
+      "kaysaniyya",
+      "zaydiyya"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "britannica-caliphate",
+      "britannica-imamate"
+    ]
+  },
+  {
+    "id": "zaydiyya",
+    "term": "زیدیه",
+    "englishTerm": "Zaydiyyah",
+    "definition": "شاخه‌ای از تشیع که به امامت زید بن علی باور دارد و امام را بر پایه دانش و قیام می‌شناسد.",
+    "historicalContext": "بریتانیکا می‌گوید زیدیان از نظر فقهی به سنیان نزدیک‌ترند و امامت را با نصب الهی نمی‌شناسند؛ آنان در یمن دولت تشکیل دادند.",
+    "relatedTerms": [
+      "alids",
+      "imamiyya",
+      "ismailiyya"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-zaydiyyah"
+    ]
+  },
+  {
+    "id": "ismailiyya",
+    "term": "اسماعیلیه",
+    "englishTerm": "Isma'iliyyah",
+    "definition": "شاخه‌ای از تشیع که امامت را پس از امام صادق به اسماعیل و پسرش محمد می‌رساند.",
+    "historicalContext": "بریتانیکا پیدایش اسماعیلیه را پس از وفات امام صادق (۷۶۵ م) می‌داند و می‌گوید گروهی اسماعیل را امام غایب شمردند؛ دولت فاطمی از این جریان برخاست.",
+    "relatedTerms": [
+      "fatimiyan",
+      "qarmatiyan",
+      "ghaybat"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-ismailism"
+    ]
+  },
+  {
+    "id": "fatimiyan",
+    "term": "فاطمیان",
+    "englishTerm": "Fatimids",
+    "definition": "دولت اسماعیلی در شمال آفریقا و مصر (۹۰۹–۱۱۷۱ م) که خود را خلیفه و رقیب عباسیان می‌دانست.",
+    "historicalContext": "نخستین خلیفه فاطمی با لقب «المهدی» در ۹۰۹ م ظهور کرد؛ این ادعای مهدوی، همزمان با غیبت صغری، رقیبی سیاسی برای عباسیان ساخت.",
+    "relatedTerms": [
+      "ismailiyya",
+      "mahdi",
+      "qarmatiyan"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-fatimid",
+      "britannica-ismailism"
+    ]
+  },
+  {
+    "id": "qarmatiyan",
+    "term": "قرمطیان",
+    "englishTerm": "Qarmatians",
+    "definition": "جنبش اسماعیلی که در عراق، یمن و بحرین فعال بود و امامت فاطمیان را نپذیرفت.",
+    "historicalContext": "قرمطیان در ۹۰۳ تا ۹۰۶ شورش کردند و در ۹۳۰ مکه را غارت کردند؛ نمونه‌ای از جنبش مسیحایی که به قدرت نظامی رسید.",
+    "relatedTerms": [
+      "ismailiyya",
+      "fatimiyan"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-qarmatian",
+      "britannica-ismailism"
+    ]
+  },
+  {
+    "id": "buyids",
+    "term": "آل بویه",
+    "englishTerm": "Buyids",
+    "definition": "دودمانی دیلمی از سده چهارم قمری که بر بغداد و بخش‌هایی از ایران حکومت کرد.",
+    "historicalContext": "آل بویه از ۹۴۵ بر بغداد مسلط شدند و در حالی که خلافت عباسی را نگه داشتند، از شیعیان و آیین‌های عمومی آنان پشتیبانی کردند.",
+    "relatedTerms": [
+      "khilafat-abbasi",
+      "imamiyya"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate",
+      "cities-of-shia"
+    ],
+    "sourceIds": [
+      "iranica-baghdad",
+      "wikipedia-mourning-muharram"
+    ]
+  },
+  {
+    "id": "twelver",
+    "term": "دوازده‌امامی",
+    "englishTerm": "Twelver",
+    "definition": "شاخه اصلی تشیع که به دوازده امام و غیبت امام دوازدهم باور دارد.",
+    "historicalContext": "بریتانیکا شیعه دوازده‌امامی را بزرگ‌ترین شاخه شیعی می‌داند که امامت را از علی تا محمد بن حسن ادامه می‌دهد و بازگشت او را در آخرالزمان انتظار می‌کشد.",
+    "relatedTerms": [
+      "imamiyya",
+      "ghaybat",
+      "mahdi"
+    ],
+    "relatedArticles": [
+      "twelfth-imam",
+      "imamat-in-imamiyya"
+    ],
+    "sourceIds": [
+      "britannica-twelver"
+    ]
+  },
+  {
+    "id": "quraysh",
+    "term": "قریش",
+    "englishTerm": "Quraysh",
+    "definition": "قبیله پیامبر در مکه که بیشتر خلفای نخست و اموی و عباسی از آن برخاستند.",
+    "historicalContext": "بریتانیکا می‌گوید سنیان بعدها نسب قریشی را شرط مشروعیت خلافت دانستند؛ در برابر آن، شیعیان نسب خانوادگی پیامبر را معیار امامت شمردند.",
+    "relatedTerms": [
+      "khilafat",
+      "umawiyan",
+      "alids"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "umawiyan",
+    "term": "امویان",
+    "englishTerm": "Umayyads",
+    "definition": "دودمان خلافت در دمشق (۶۶۱–۷۵۰ م) که پس از خلفای راشدین حکومت کرد.",
+    "historicalContext": "بریتانیکا دوره اموی را دورانی با گرایش بیشتر به حکومت دودمانی می‌داند؛ در همین دوره، جنبش‌های علوی و شیعی شکل گرفتند.",
+    "relatedTerms": [
+      "khilafat",
+      "alids",
+      "quraysh"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "rashidun",
+    "term": "خلفای راشدین",
+    "englishTerm": "Rashidun",
+    "definition": "چهار خلیفه نخست: ابوبکر، عمر، عثمان و علی که سنیان آنان را «راه‌یافته» می‌خوانند.",
+    "historicalContext": "بریتانیکا این دوره (۶۳۲–۶۶۱ م) را دوره شکل‌گیری سازمان اداری و قضایی جامعه مسلمان می‌داند؛ اختلاف بر سر خلیفه چهارم، ریشه جدایی شیعه و سنی است.",
+    "relatedTerms": [
+      "khilafat",
+      "bayat",
+      "sahaba"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "sayyid",
+    "term": "سید",
+    "englishTerm": "sayyid",
+    "definition": "عنوانی برای منسوبان به خاندان پیامبر که در جوامع شیعی جایگاه اجتماعی داشته‌اند.",
+    "historicalContext": "بریتانیکا در بحث زیدیه از «سید»ها به‌عنوان طبقه‌ای برگرفته از نسب پیامبر یاد می‌کند که با اثبات شایستگی به رهبری می‌رسیدند.",
+    "relatedTerms": [
+      "ahl-al-bayt",
+      "alids"
+    ],
+    "relatedArticles": [
+      "cities-of-shia"
+    ],
+    "sourceIds": [
+      "britannica-zaydiyyah"
+    ]
+  },
+  {
+    "id": "wakil",
+    "term": "وکیل",
+    "englishTerm": "wakil",
+    "definition": "نماینده یا کارگزار امام که در شهرها وجوه و نامه‌ها را اداره می‌کرد.",
+    "historicalContext": "شبکه وکالت پیش از غیبت صغری شکل گرفت و در دوره نیابت، ابزار ارتباط جامعه با امام غایب بود؛ نایبان خاص در ادامه همین سنت شناخته می‌شوند.",
+    "relatedTerms": [
+      "wikala",
+      "safir",
+      "niyabat"
+    ],
+    "relatedArticles": [
+      "wikala-network-article"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
   }
 ]

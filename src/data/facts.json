@@ -4,143 +4,509 @@
     "title": "چرا سامرا در تاریخ غیبت اهمیت دارد؟",
     "content": "سامرا در سده سوم قمری پایتخت نظامی عباسیان بود؛ شهری که خلفا برای دور شدن از بغداد و اسکان سپاه ترک ساختند. امام هادی علیه‌السلام و امام حسن عسکری علیه‌السلام را از مدینه به همین شهر آوردند تا زیر نظر باشند. بر پایه ایرانیکا، این انتقال در سال ۲۳۳ یا ۲۳۴ قمری رخ داد. تولد امام دوازدهم (عجّل‌الله تعالی فرجه) و آغاز غیبت نیز در همین شهر دانسته شده است. به همین دلیل، سامرا تنها یک پایتخت سیاسی نیست؛ نقطه تلاقی قدرت عباسی و تاریخ امامیه است.",
     "relatedPeriod": "p2-askari",
-    "relatedEvents": ["mutawakkil-samarra", "mahdi-birth", "minor-occultation-begins"],
-    "relatedArticles": ["samarra-city", "abbasid-caliphate"],
-    "sourceIds": ["iranica-askari", "iranica-baghdad"]
+    "relatedEvents": [
+      "mutawakkil-samarra",
+      "mahdi-birth",
+      "minor-occultation-begins"
+    ],
+    "relatedArticles": [
+      "samarra-city",
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-baghdad"
+    ]
   },
   {
     "id": "sughra-duration",
     "title": "غیبت صغری تقریباً چه مدت طول کشید؟",
     "content": "غیبت صغری از سال ۲۶۰ قمری، هم‌زمان با درگذشت امام حسن عسکری علیه‌السلام، آغاز شد و در سال ۳۲۹ قمری با درگذشت علی بن محمد سمری رحمه‌الله پایان یافت. این مدت حدود شصت و نه سال است. در این دوره، بر پایه روایت امامیه، چهار نایب به‌ترتیب واسطه ارتباط شیعیان با امام بودند. پایان دوره با توقیعی اعلام شد که در آن تعیین جانشین برای نایب خاص رد شده بود.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["minor-occultation-begins", "samarri-final-letter", "major-occultation-begins"],
-    "relatedArticles": ["sughra-kubra", "four-deputies-intro"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba"]
+    "relatedEvents": [
+      "minor-occultation-begins",
+      "samarri-final-letter",
+      "major-occultation-begins"
+    ],
+    "relatedArticles": [
+      "sughra-kubra",
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba"
+    ]
   },
   {
     "id": "four-deputies-list",
     "title": "چهار نایب خاص چه کسانی بودند؟",
     "content": "در روایت امامیه، چهار نفر به‌ترتیب نایب امام دوازدهم (عجّل‌الله تعالی فرجه) بودند: عثمان بن سعید عمری (درگذشته حدود ۸۸۰ میلادی)، محمد بن عثمان عمری (درگذشته ۹۱۷)، حسین بن روح نوبختی (نایب از ۹۱۷، درگذشته ۱۹ ژوئن ۹۳۸) و علی بن محمد سمری (درگذشته ۹۴۱). این چهار نفر وجوه شرعی را جمع می‌کردند، پرسش‌ها را می‌رساندند و پاسخ‌ها را بازمی‌گرداندند. پژوهشگران معاصر یادآور می‌شوند که صورت‌بندی نهایی این فهرست در سده چهارم قمری انجام شده است.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["uthman-death", "muhammad-uthman-death", "ibn-ruh-death", "samarri-final-letter"],
-    "relatedArticles": ["four-deputies-intro", "safara-historiography"],
-    "sourceIds": ["iranica-deputies", "klemm-four-sufara"]
+    "relatedEvents": [
+      "uthman-death",
+      "muhammad-uthman-death",
+      "ibn-ruh-death",
+      "samarri-final-letter"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro",
+      "safara-historiography"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "klemm-four-sufara"
+    ]
   },
   {
     "id": "tawqi-meaning-fact",
     "title": "توقیع در ادبیات تاریخی شیعه به چه معناست؟",
     "content": "توقیع به پاسخ مکتوب کوتاهی گفته می‌شود که به امام نسبت داده می‌شود. در دوره غیبت صغری، این پاسخ‌ها از راه نایبان به شیعیان می‌رسید و معمولاً در پاسخ به پرسشی مشخص نوشته می‌شد. موضوع آن‌ها می‌توانست فقهی، کلامی یا اجتماعی باشد. نخستین توقیع تازه دوره حسین بن روح رحمه‌الله در ۲۴ شوال ۳۰۵ قمری صادر شد و آخرین آن در سال ۳۲۹ قمری، شش روز پیش از درگذشت سمری رسید.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["tawqiat-collections", "ibn-ruh-first-decree", "samarri-final-letter"],
-    "relatedArticles": ["tawqiat-intro", "wikala-network-article"],
-    "sourceIds": ["iranica-deputies", "iranica-gayba", "saduq-kamal"]
+    "relatedEvents": [
+      "tawqiat-collections",
+      "ibn-ruh-first-decree",
+      "samarri-final-letter"
+    ],
+    "relatedArticles": [
+      "tawqiat-intro",
+      "wikala-network-article"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-gayba",
+      "saduq-kamal"
+    ]
   },
   {
     "id": "succession-crisis-why",
     "title": "چرا پس از وفات امام حسن عسکری علیه‌السلام بحران جانشینی شکل گرفت؟",
     "content": "سه عامل اصلی این بحران را ساخت. نخست، امام عسکری علیه‌السلام زیر نظارت عباسی بود و فرزندش به‌طور عمومی شناخته‌شده نبود. دوم، برادرش جعفر مدعی جایگاه امامت شد و میراث امام میان مادر و جعفر تقسیم شد. سوم، جامعه امامیه در آن زمان یکدست نبود و بر پایه ایرانیکا به چهارده گروه تقسیم شد؛ برخی مرگ امام را انکار کردند و برخی امامت جعفر را پذیرفتند. اجماع بر امامت محمد بن حسن (عجّل‌الله تعالی فرجه)، حاصل چند دهه بحث و استدلال بود، نه امری بدیهی در روز درگذشت پدر.",
     "relatedPeriod": "p2-askari",
-    "relatedEvents": ["askari-death", "succession-crisis", "ghulat-after-askari"],
-    "relatedArticles": ["succession-crisis-article", "shia-community-abbasid"],
-    "sourceIds": ["iranica-askari", "iranica-gayba", "arjomand-crisis"]
+    "relatedEvents": [
+      "askari-death",
+      "succession-crisis",
+      "ghulat-after-askari"
+    ],
+    "relatedArticles": [
+      "succession-crisis-article",
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-gayba",
+      "arjomand-crisis"
+    ]
   },
   {
     "id": "first-ghayba-books",
     "title": "نخستین کتاب‌های مهم درباره غیبت چه بودند؟",
     "content": "دو اثر در شکل‌گیری ادبیات غیبت جای ویژه‌ای دارند: کتاب الغیبة نعمانی رحمه‌الله، نوشته‌شده در سده چهارم قمری، و کمال‌الدین و تمام‌النعمة صدوق رحمه‌الله، که پس از سرگردانی شیعیان نیشابور تدوین شد. صدوق در این کتاب کوشید نشان دهد که غیبت امری پیش‌بینی‌شده است. بعدها کتاب الغیبة شیخ طوسی رحمه‌الله، با رویکردی نظام‌مندتر، به یکی از منابع اصلی این بحث تبدیل شد. این سه اثر، سه مرحله از پاسخ امامیه به یک پرسش واحد را نشان می‌دهند.",
     "relatedPeriod": "p4-major-occultation",
-    "relatedEvents": ["nuamani-ghayba", "saduq-kamal", "tusi-ghayba"],
-    "relatedArticles": ["why-ghayba-doctrine", "occultation-theology"],
-    "sourceIds": ["iranica-mahdi-concept", "iranica-ebn-babawayh", "numani-ghayba"]
+    "relatedEvents": [
+      "nuamani-ghayba",
+      "saduq-kamal",
+      "tusi-ghayba"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine",
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept",
+      "iranica-ebn-babawayh",
+      "numani-ghayba"
+    ]
   },
   {
     "id": "qom-importance",
     "title": "چرا قم در تاریخ تشیع اهمیت پیدا کرد؟",
     "content": "قم از سده دوم قمری با استقرار خاندان‌های عرب اشعری، به مرکزی برای حدیث و فقه امامیه تبدیل شد. صدوق رحمه‌الله در این شهر پرورش یافت و کلینی رحمه‌الله نیز پیش از رفتن به بغداد در قم و ری فعال بود. در دوره غیبت صغری، حسین بن روح رحمه‌الله با عالمان قم مکاتبه داشت؛ نشانه‌ای از اینکه قم فقط یک شهر محلی نبود، بلکه یکی از طرف‌های اصلی گفت‌وگوی دینی جامعه شیعه بود.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["ibn-ruh-qom", "saduq-kamal", "kulayni-kafi"],
-    "relatedArticles": ["cities-of-shia", "wikala-network-article"],
-    "sourceIds": ["iranica-deputies", "iranica-ebn-babawayh", "iranica-kolayni"]
+    "relatedEvents": [
+      "ibn-ruh-qom",
+      "saduq-kamal",
+      "kulayni-kafi"
+    ],
+    "relatedArticles": [
+      "cities-of-shia",
+      "wikala-network-article"
+    ],
+    "sourceIds": [
+      "iranica-deputies",
+      "iranica-ebn-babawayh",
+      "iranica-kolayni"
+    ]
   },
   {
     "id": "early-scholars-explained",
     "title": "علمای اولیه شیعه چگونه مسئله غیبت را توضیح می‌دادند؟",
     "content": "پاسخ اولیه بر نقل تکیه داشت: نشان دادن اینکه غیبت در روایات پیش‌بینی شده است. سپس متکلمانی مانند ابوسهل نوبختی رحمه‌الله و ابن قبه رازی رحمه‌الله زبان استدلال عقلی را به کار بردند. ابوسهل رحمه‌الله در کتاب التنبیه، که میان ۲۹۰ تا ۳۱۳ قمری نوشته شد، بحران غیبت را توصیف کرد. در سده پنجم، مفید و طوسی رحمه‌الله نظریه «لطف» را پیش بردند: امام، حتی پنهان، شرط امکان هدایت و تکلیف دینی است. این انتقال از نقل به استدلال، مهم‌ترین تحول کلام غیبت است.",
     "relatedPeriod": "p4-major-occultation",
-    "relatedEvents": ["abu-sahl-tanbih", "ibn-qiba-polemics", "mufid-death"],
-    "relatedArticles": ["occultation-theology", "why-ghayba-doctrine"],
-    "sourceIds": ["iranica-abu-sahl", "iranica-ebn-qeba", "iranica-mahdi-concept"]
+    "relatedEvents": [
+      "abu-sahl-tanbih",
+      "ibn-qiba-polemics",
+      "mufid-death"
+    ],
+    "relatedArticles": [
+      "occultation-theology",
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-abu-sahl",
+      "iranica-ebn-qeba",
+      "iranica-mahdi-concept"
+    ]
   },
   {
     "id": "kafi-fact",
     "title": "الکافی چگونه تدوین شد؟",
     "content": "الکافی اثر محمد بن یعقوب کلینی رحمه‌الله، مهم‌ترین مجموعه حدیثی امامیه در سده چهارم قمری است. بر پایه ایرانیکا، کلینی آن را در مدت حدود بیست سال در بغداد تدوین کرد و مجموعه در هشت جلد منتشر شد که دو جلد نخست آن «الاصول» است. کلینی از کولن نزدیک ری برخاست و در قم و سپس بغداد فعال بود. اهمیت الکافی در این است که نخستین مجموعه جامع امامیه است که آموزه غیبت و امامت را در کنار حدیث فقهی گرد آورده است.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["kulayni-kafi", "minor-occultation-begins"],
-    "relatedArticles": ["why-ghayba-doctrine", "cities-of-shia"],
-    "sourceIds": ["iranica-kolayni", "kulayni-kafi"]
+    "relatedEvents": [
+      "kulayni-kafi",
+      "minor-occultation-begins"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine",
+      "cities-of-shia"
+    ],
+    "sourceIds": [
+      "iranica-kolayni",
+      "kulayni-kafi"
+    ]
   },
   {
     "id": "radwa-legend",
     "title": "کوه رضوی چه نسبتی با نخستین آموزه غیبت دارد؟",
     "content": "پس از مرگ محمد بن حنفیه در سال ۸۱ قمری، گروهی از پیروانش مرگ او را نپذیرفتند و گفتند او در کوه رضوی پنهان شده و روزی بازمی‌گردد. ایرانیکا این رویداد را نقطه آغاز آموزه غیبت در تاریخ تشیع می‌داند. همین گروه، کیسانیه، مفاهیم رجعت و بداء را نیز مطرح کردند. بنابراین پیش از غیبت امام دوازدهم (عجّل‌الله تعالی فرجه)، جامعه شیعه الگویی آماده برای فهم پنهان‌شدن امام داشت.",
     "relatedPeriod": "p1-background",
-    "relatedEvents": ["ibn-hanafiyya-death", "mukhtar-revolt"],
-    "relatedArticles": ["mahdi-in-islamic-thought", "ghayba-meaning"],
-    "sourceIds": ["iranica-kaysaniya", "iranica-gayba"]
+    "relatedEvents": [
+      "ibn-hanafiyya-death",
+      "mukhtar-revolt"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "ghayba-meaning"
+    ],
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-gayba"
+    ]
   },
   {
     "id": "first-decree-305",
     "title": "نخستین توقیع دوره حسین بن روح چه زمانی رسید؟",
     "content": "بر پایه گزارش ایرانیکا، نخستین توقیع تازه در دوره نیابت حسین بن روح رحمه‌الله در ۲۴ شوال سال ۳۰۵ قمری، برابر با ۹ آوریل ۹۱۸ میلادی صادر شد. این تاریخ چند سال پس از آغاز نیابت او بود و نشان می‌دهد که ارتباط مکتوب در آن دوره فاصله زمانی داشت. همین جزئیات کوچک به پژوهشگران کمک می‌کند تا روایت‌های مختلف درباره نظم و پیوستگی ارتباط با امام را بسنجند.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["ibn-ruh-first-decree", "muhammad-uthman-death"],
-    "relatedArticles": ["tawqiat-intro", "four-deputies-intro"],
-    "sourceIds": ["iranica-gayba", "iranica-deputies"]
+    "relatedEvents": [
+      "ibn-ruh-first-decree",
+      "muhammad-uthman-death"
+    ],
+    "relatedArticles": [
+      "tawqiat-intro",
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-deputies"
+    ]
   },
   {
     "id": "samarri-final-days",
     "title": "توقیع پایانی شش روز پیش از درگذشت سمری رسید",
     "content": "آخرین توقیع شناخته‌شده دوره غیبت صغری، بر پایه ایرانیکا، شش روز پیش از درگذشت علی بن محمد سمری رحمه‌الله در سال ۳۲۹ قمری رسید. در این توقیع اعلام شده بود که جانشینی برای او تعیین نمی‌شود. با این پیام، دوره‌ای که در آن چهار نایب واسطه ارتباط بودند پایان یافت و غیبت کبری آغاز شد. این جزئیات نشان می‌دهد که پایان نیابت خاص یک تصمیم نهادی بود، نه صرفاً یک رویداد طبیعی.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["samarri-final-letter", "major-occultation-begins"],
-    "relatedArticles": ["sughra-kubra", "tawqiat-intro"],
-    "sourceIds": ["iranica-gayba", "iranica-deputies"]
+    "relatedEvents": [
+      "samarri-final-letter",
+      "major-occultation-begins"
+    ],
+    "relatedArticles": [
+      "sughra-kubra",
+      "tawqiat-intro"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-deputies"
+    ]
   },
   {
     "id": "waqifiyya-two-occultations",
     "title": "واقفیه چه آموزه‌ای درباره غیبت داشت؟",
     "content": "واقفیه پس از مرگ موسی کاظم علیه‌السلام در سال ۱۸۳ قمری، مرگ او را نپذیرفتند و گفتند او در غیبت است و بازمی‌گردد. ایرانیکا گزارش می‌کند که آن‌ها به دو غیبت باور داشتند، یعنی الگویی که پیش‌تر در کیسانیه نیز دیده می‌شد. این نکته مهم است: دو مرحله‌ای بودن غیبت، پیش از امام دوازدهم (عجّل‌الله تعالی فرجه) نیز در جامعه شیعه شناخته شده بود.",
     "relatedPeriod": "p1-background",
-    "relatedEvents": ["musa-kazim-death", "waqifi-revival"],
-    "relatedArticles": ["mahdi-in-islamic-thought", "sughra-kubra"],
-    "sourceIds": ["iranica-gayba", "iranica-kaysaniya"]
+    "relatedEvents": [
+      "musa-kazim-death",
+      "waqifi-revival"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "sughra-kubra"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-kaysaniya"
+    ]
   },
   {
     "id": "seat-45-years",
     "title": "«جایگاه امام» چرا چهل و پنج سال اداره شد؟",
     "content": "ایرانیکا گزارش می‌کند که محمد بن عثمان عمری رحمه‌الله، نایب دوم، حدود چهل و پنج سال تا سال ۳۰۴ قمری «جایگاه امام» را اداره کرد. این عبارت نشان می‌دهد که نیابت فقط یک رابطه شخصی نبود؛ یک منصب اداری و مالی با تداوم نهادی بود. همین تداوم، به جامعه شیعه امکان داد بدون حضور آشکار امام، ساختار خود را حفظ کند.",
     "relatedPeriod": "p3-minor-occultation",
-    "relatedEvents": ["wikala-network", "muhammad-uthman-death", "seat-of-imam"],
-    "relatedArticles": ["wikala-network-article", "four-deputies-intro"],
-    "sourceIds": ["iranica-gayba", "iranica-deputies"]
+    "relatedEvents": [
+      "wikala-network",
+      "muhammad-uthman-death",
+      "seat-of-imam"
+    ],
+    "relatedArticles": [
+      "wikala-network-article",
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-deputies"
+    ]
   },
   {
     "id": "buyid-shia",
     "title": "آل‌بویه و شیعیان بغداد",
     "content": "آل‌بویه از سال ۳۳۴ قمری بر بغداد مسلط شدند. آن‌ها خود شیعه بودند و برخی از امرایشان از زیارتگاه‌های شیعی در شهر پشتیبانی کردند. ایرانیکا یادآور می‌شود که زیارتگاه کاظمین در آن دوره هم توسط شیعیان و هم سنیان گرامی داشته می‌شد. این دوره نشان می‌دهد که تشیع در بغداد، پیش از صفویه نیز حضوری اجتماعی و سیاسی داشت.",
     "relatedPeriod": "p4-major-occultation",
-    "relatedEvents": ["buyid-baghdad", "mufid-death"],
-    "relatedArticles": ["cities-of-shia", "occultation-theology"],
-    "sourceIds": ["iranica-baghdad", "iranica-bibliographies"]
+    "relatedEvents": [
+      "buyid-baghdad",
+      "mufid-death"
+    ],
+    "relatedArticles": [
+      "cities-of-shia",
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "iranica-baghdad",
+      "iranica-bibliographies"
+    ]
   },
   {
     "id": "mufid-works",
     "title": "شیخ مفید چند اثر نوشت؟",
     "content": "محمد بن محمد بن نعمان رحمه‌الله، معروف به شیخ مفید رحمه‌الله، میان سال‌های ۳۳۸ تا ۴۱۳ قمری می‌زیست. بر پایه ایرانیکا، مک‌درموت فهرستی شامل ۱۷۲ عنوان از آثار او را گرد آورده است. این حجم آثار نشان می‌دهد که کلام امامیه در سده چهارم و پنجم قمری به مرحله نظام‌سازی رسیده بود. مفید در آثاری مانند الارشاد و الفصول العشرة، هم تاریخ امامان را روایت کرد و هم از آموزه غیبت دفاع کرد.",
     "relatedPeriod": "p4-major-occultation",
-    "relatedEvents": ["mufid-death", "murtada-death"],
-    "relatedArticles": ["occultation-theology", "safara-historiography"],
-    "sourceIds": ["iranica-bibliographies", "mufid-irshad"]
+    "relatedEvents": [
+      "mufid-death",
+      "murtada-death"
+    ],
+    "relatedArticles": [
+      "occultation-theology",
+      "safara-historiography"
+    ],
+    "sourceIds": [
+      "iranica-bibliographies",
+      "mufid-irshad"
+    ]
+  },
+  {
+    "id": "baghdad-founding-fact",
+    "title": "چرا بغداد ساخته شد؟",
+    "content": "بغداد را منصور عباسی در ۱۴۵ قمری بنیان گذاشت و به پایتختی برگزید. پیش از آن، مرکز خلافت در دمشق بود. بغداد در نقطه‌ای میان دجله و فرات ساخته شد تا دسترسی به راه‌های تجاری و کشاورزی آسان باشد. بر پایه ایرانیکا، این شهر به‌زودی به مرکز اداری و فرهنگی جهان اسلام تبدیل شد.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [
+      "baghdad-founded"
+    ],
+    "relatedArticles": [
+      "abbasid-caliphate"
+    ],
+    "sourceIds": [
+      "iranica-baghdad"
+    ]
+  },
+  {
+    "id": "samarra-transfer-fact",
+    "title": "چرا پایتخت به سامرا منتقل شد؟",
+    "content": "در دوره معتصم، خلیفه عباسی، دربار از بغداد به سامرا منتقل شد. ایرانیکا این انتقال را در دوره معتصم ثبت کرده است. سامرا شهری تازه بود که در ۲۲۱ قمری ساخته شد و سپاهیان ترک در آن جای گرفتند. همین نزدیکی دربار و سپاه، بعدها به دخالت نظامیان در خلافت انجامید.",
+    "relatedPeriod": "p2-askari",
+    "relatedEvents": [
+      "samarra-capital",
+      "mutawakkil-samarra"
+    ],
+    "relatedArticles": [
+      "samarra-city"
+    ],
+    "sourceIds": [
+      "iranica-baghdad"
+    ]
+  },
+  {
+    "id": "safir-word-fact",
+    "title": "واژه «سفیر» از کجا آمد؟",
+    "content": "بر پایه ایرانیکا، نعمانی در کتاب الغیبة نخستین‌بار اصطلاح «سفرا» را برای نایبان چهارگانه به کار برد. پیش از او، منابع از «وکیل» و «باب» سخن می‌گفتند. واژه سفیر به معنای فرستاده و واسطه است و در دوره غیبت صغری به نمایندگان امام اطلاق شد.",
+    "relatedPeriod": "p3-minor-occultation",
+    "relatedEvents": [
+      "wikala-network",
+      "four-deputies-scheme"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-deputies"
+    ]
+  },
+  {
+    "id": "deputy-tenures-fact",
+    "title": "هر نایب چه مدت نیابت کرد؟",
+    "content": "در گزارش‌های امامیه، عثمان بن سعید از آغاز غیبت تا درگذشتش در ۸۸۰ م، محمد بن عثمان تا ۹۱۷، حسین بن روح تا ۹۳۸ و علی بن محمد سمری تا ۹۴۱ نیابت داشتند. ایرانیکا این تاریخ‌ها را از منابع کهن گرد آورده است؛ مدت هر دوره میان نایبان متفاوت بود.",
+    "relatedPeriod": "p3-minor-occultation",
+    "relatedEvents": [
+      "uthman-death",
+      "muhammad-uthman-death",
+      "ibn-ruh-death",
+      "samarri-final-letter"
+    ],
+    "relatedArticles": [
+      "four-deputies-intro"
+    ],
+    "sourceIds": [
+      "iranica-deputies"
+    ]
+  },
+  {
+    "id": "nass-election-fact",
+    "title": "نصب الهی یا انتخاب مردم؟",
+    "content": "بریتانیکا تفاوت اصلی امامت و خلافت را در همین نقطه می‌بیند: در فهم شیعی، امام از سوی خدا برگزیده می‌شود و دانش ویژه دینی دارد؛ در فهم سنی، خلیفه رهبر سیاسی جامعه است که بزرگان مسلمان او را برمی‌گزینند. این اختلاف از ماجرای جانشینی پیامبر آغاز شد.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [],
+    "relatedArticles": [
+      "imamat-in-imamiyya"
+    ],
+    "sourceIds": [
+      "britannica-imamate",
+      "britannica-caliphate"
+    ]
+  },
+  {
+    "id": "qaim-title-fact",
+    "title": "لقب «قائم» چه معنایی دارد؟",
+    "content": "در ادبیات امامیه، امام دوازدهم را «قائم» نیز می‌خوانند؛ لقبی که بر قیام او در پایان انتظار دلالت دارد. این لقب در روایات و در آثار کلامی سده‌های چهارم و پنجم به کار رفته و در کنار «مهدی» و «حجت» جای گرفته است.",
+    "relatedPeriod": "p4-major-occultation",
+    "relatedEvents": [
+      "major-occultation-begins"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-mahdi-concept"
+    ]
+  },
+  {
+    "id": "hayra-period-fact",
+    "title": "«حیرت» چه دوره‌ای بود؟",
+    "content": "ایرانیکا دوره پس از پایان نیابت خاص در ۳۲۹ قمری را دوره «حیرت» می‌نامد: زمانی که ارتباط سازمان‌یافته با امام قطع شد و جامعه امامیه باید جایگاه دینی خود را بدون نایب مشخص بازتعریف می‌کرد. پاسخ این بحران، شکل‌گیری کلام غیبت و مرجعیت عالمان بود.",
+    "relatedPeriod": "p4-major-occultation",
+    "relatedEvents": [
+      "major-occultation-begins"
+    ],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "iranica-gayba"
+    ]
+  },
+  {
+    "id": "kaysani-ghayba-fact",
+    "title": "نخستین آموزه غیبت کجا پدید آمد؟",
+    "content": "ایرانیکا ریشه بحث غیبت را در جریان کیسانی می‌بیند. پس از مرگ محمد بن حنفیه، گروهی از پیروانش باور کردند او نمرده و در کوه رضوی پنهان است و بازخواهد گشت. این الگو بعدها در کلام امامیه درباره امام دوازدهم بازتاب یافت، هرچند محتوای اعتقادی آن متفاوت است.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [
+      "ibn-hanafiyya-death"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-gayba",
+      "iranica-kaysaniya"
+    ]
+  },
+  {
+    "id": "saduq-method-fact",
+    "title": "صدوق چگونه غیبت را توضیح داد؟",
+    "content": "شیخ صدوق در کمال‌الدین و تمام‌النعمة، با گردآوری روایات و پاسخ به شبهه‌ها، غیبت امام دوازدهم را توضیح داد. ایرانیکا این کتاب را یکی از نخستین آثار مستقل در اثبات غیبت می‌داند. صدوق در قم می‌زیست و اثرش پاسخی به پرسش‌های جامعه امامیه در سده چهارم بود.",
+    "relatedPeriod": "p3-minor-occultation",
+    "relatedEvents": [
+      "saduq-kamal"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-ebn-babawayh"
+    ]
+  },
+  {
+    "id": "twelver-name-fact",
+    "title": "چرا «دوازده‌امامی»؟",
+    "content": "این نام از باور به دوازده امام گرفته شده است. بریتانیکا فهرست آنان را از علی بن ابی‌طالب تا محمد بن حسن ادامه می‌دهد و می‌گوید امام دوازدهم در غیبت است و در آخرالزمان بازمی‌گردد. شیعه دوازده‌امامی بزرگ‌ترین شاخه تشیع امروز است.",
+    "relatedPeriod": "p4-major-occultation",
+    "relatedEvents": [],
+    "relatedArticles": [
+      "twelfth-imam"
+    ],
+    "sourceIds": [
+      "britannica-twelver"
+    ]
+  },
+  {
+    "id": "taqiyya-reason-fact",
+    "title": "تقیه چرا در تشیع اهمیت یافت؟",
+    "content": "بریتانیکا تقیه را پنهان‌کردن باور هنگام خطر جانی تعریف می‌کند و آن را با تاریخ فشار و شکست‌های سیاسی شیعیان پیوند می‌دهد. حدود و الزام تقیه میان عالمان مورد اختلاف است؛ بر پایه همین مدخل، خطر باید جدی و گریزناپذیر باشد و تقیه مجوز ساده‌انگاری در دین نیست.",
+    "relatedPeriod": "p2-askari",
+    "relatedEvents": [
+      "askari-surveillance"
+    ],
+    "relatedArticles": [
+      "shia-community-abbasid"
+    ],
+    "sourceIds": [
+      "britannica-taqiyya"
+    ]
+  },
+  {
+    "id": "isnad-purpose-fact",
+    "title": "سند حدیث چه کاری می‌کند؟",
+    "content": "سند، زنجیره راویان یک حدیث است و متن، سخن نقل‌شده. بریتانیکا می‌گوید سند برای امکان بررسی صحت روایت ساخته شد: اگر زنجیره پیوسته و راویان شناخته‌شده باشند، روایت جایگاه بهتری می‌یابد. این روش، پایه علم رجال و نقد حدیث شد.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [],
+    "relatedArticles": [
+      "occultation-theology"
+    ],
+    "sourceIds": [
+      "britannica-hadith"
+    ]
+  },
+  {
+    "id": "zaydi-imam-fact",
+    "title": "زیدیان امام را چگونه می‌شناسند؟",
+    "content": "بریتانیکا می‌گوید زیدیان، برخلاف امامیه و اسماعیلیه، امامت را بر پایه دانش و شایستگی می‌شناسند، نه نصب الهی. امام زیدی با قیام خود را نشان می‌دهد و لازم نیست تا پایان عمر امام بماند. زیدیه در یمن دولت تشکیل داد و امروز نیز پیروانی دارد.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-zaydiyyah"
+    ]
+  },
+  {
+    "id": "ismaili-split-fact",
+    "title": "اسماعیلیه چگونه از امامیه جدا شد؟",
+    "content": "پس از وفات امام جعفر صادق در ۷۶۵ م، گروهی اسماعیل، پسر بزرگ امام، را امام دانستند و گروهی امامت را به پسر او رساندند. بریتانیکا این آغاز اسماعیلیه می‌داند. اسماعیلیان بعدها دولت فاطمی را در شمال آفریقا و مصر بنیان گذاشتند.",
+    "relatedPeriod": "p1-background",
+    "relatedEvents": [],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-ismailism"
+    ]
   }
 ]

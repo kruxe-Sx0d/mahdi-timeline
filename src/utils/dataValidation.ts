@@ -8,6 +8,7 @@ import type {
 } from '../types/common'
 import type { Article, ArticleCategory, ContentLevel, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
+import type { Step } from '../types/step'
 import type { Person } from '../types/person'
 import type { Source } from '../types/source'
 import type { Datasets } from '../data/index'
@@ -425,9 +426,104 @@ export function validateDatasets(data: Datasets): ValidationResult {
     ...data.events.flatMap((event) => event.sourceIds),
     ...data.people.flatMap((person) => person.sourceIds),
     ...data.places.flatMap((place) => place.sourceIds),
+    ...data.articles.flatMap((article) => article.sourceIds),
+    ...data.glossary.flatMap((term) => term.sourceIds),
+    ...data.facts.flatMap((fact) => fact.sourceIds),
   ])
   for (const source of data.sources as Source[]) {
     if (!usedSources.has(source.id)) warnings.push(`source "${source.id}" is not referenced anywhere`)
+  }
+
+  return { errors, warnings }
+}
+
+/**
+ * Validates the seven-step course. Kept separate from `validateDatasets`
+ * because `steps.json` is loaded lazily with the lesson route.
+ */
+export function validateSteps(steps: Step[], data: Datasets): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+
+  if (!Array.isArray(steps) || steps.length === 0) {
+    errors.push('dataset "steps" is empty or not an array')
+    return { errors, warnings }
+  }
+
+  const termIds = new Set(data.glossary.map((term) => term.id))
+  const eventIds = new Set(data.events.map((event) => event.id))
+  const articleIds = new Set(data.articles.map((article) => article.id))
+  const sourceIds = new Set(data.sources.map((source) => source.id))
+  const orders = new Set<number>()
+
+  for (const step of steps) {
+    const path = `step "${step.id}"`
+    if (!ID_PATTERN.test(step.id)) errors.push(`${path}: id must be kebab-case`)
+    if (!Number.isInteger(step.order) || step.order < 1) {
+      errors.push(`${path}: order must be a positive integer`)
+    } else if (orders.has(step.order)) {
+      errors.push(`${path}: duplicate order ${step.order}`)
+    } else {
+      orders.add(step.order)
+    }
+    if (!isNonEmptyString(step.title)) errors.push(`${path}: title required`)
+    if (!isNonEmptyString(step.subtitle)) errors.push(`${path}: subtitle required`)
+    if (!isNonEmptyString(step.intro)) errors.push(`${path}: intro required`)
+    if (!Number.isFinite(step.durationMinutes) || step.durationMinutes < 1) {
+      errors.push(`${path}: durationMinutes must be a positive number`)
+    }
+    if (!Array.isArray(step.objectives) || step.objectives.length < 2) {
+      errors.push(`${path}: at least two learning objectives are required`)
+    } else if (!step.objectives.every(isNonEmptyString)) {
+      errors.push(`${path}: objectives must be non-empty strings`)
+    }
+    if (!Array.isArray(step.takeaways) || step.takeaways.length === 0) {
+      errors.push(`${path}: at least one takeaway is required`)
+    } else if (!step.takeaways.every(isNonEmptyString)) {
+      errors.push(`${path}: takeaways must be non-empty strings`)
+    }
+    if (!Array.isArray(step.sections) || step.sections.length === 0) {
+      errors.push(`${path}: at least one section is required`)
+    } else {
+      step.sections.forEach((section, index) => {
+        const sectionPath = `${path}.sections[${index}]`
+        if (!isNonEmptyString(section.heading)) errors.push(`${sectionPath}: heading required`)
+        if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+        } else if (!section.paragraphs.every(isNonEmptyString)) {
+          errors.push(`${sectionPath}: paragraphs must be non-empty strings`)
+        }
+      })
+    }
+    if (!Array.isArray(step.chronology) || step.chronology.length === 0) {
+      errors.push(`${path}: at least one chronology entry is required`)
+    } else {
+      step.chronology.forEach((entry, index) => {
+        if (!isNonEmptyString(entry.date) || !isNonEmptyString(entry.label)) {
+          errors.push(`${path}.chronology[${index}]: date and label are required`)
+        }
+      })
+    }
+    for (const termId of step.terms) {
+      if (!termIds.has(termId)) errors.push(`${path}: unknown term "${termId}"`)
+    }
+    for (const eventId of step.events) {
+      if (!eventIds.has(eventId)) errors.push(`${path}: unknown event "${eventId}"`)
+    }
+    for (const articleId of step.articles) {
+      if (!articleIds.has(articleId)) errors.push(`${path}: unknown article "${articleId}"`)
+    }
+    if (!Array.isArray(step.sources) || step.sources.length === 0) {
+      errors.push(`${path}: at least one source is required`)
+    } else {
+      for (const sourceId of step.sources) {
+        if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+  }
+
+  for (let index = 1; index <= steps.length; index += 1) {
+    if (!orders.has(index)) warnings.push(`steps: no lesson with order ${index}`)
   }
 
   return { errors, warnings }

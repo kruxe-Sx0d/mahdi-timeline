@@ -405,5 +405,82 @@
     "verificationStatus": "verified",
     "scope": "محاصره و سقوط بغداد در ۱۲۵۸ م، کشته‌شدن مستعصم و پایان خلافت عباسی.",
     "verificationNote": "مدخل باز و خوانده شد؛ تاریخ‌های محاصره از جعبه اطلاعات همان صفحه نقل شده است."
+  },
+  {
+    "id": "britannica-imamate",
+    "title": "imamate",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/imamate",
+    "verificationStatus": "verified",
+    "scope": "تعریف امامت در اسلام، تفاوت فهم سنی و شیعی از رهبری، و پیوند آن با اختلاف جانشینی پیامبر.",
+    "verificationNote": "صفحه باز و خوانده شد؛ خلاصه‌های تهیه‌شده با هوش مصنوعی بریتانیکا نیز در متن اصلی بررسی شد."
+  },
+  {
+    "id": "britannica-caliphate",
+    "title": "Caliphate",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/caliphate",
+    "verificationStatus": "verified",
+    "scope": "پیدایش خلافت پس از پیامبر، انتخاب ابوبکر، خلفای راشدین، امویان و عباسیان و بحث مشروعیت و نسب.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-hadith",
+    "title": "Hadith",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/hadith",
+    "verificationStatus": "verified",
+    "scope": "ساختار حدیث، سند و متن، راویان، تفاوت مجموعه‌های سنی و شیعی و چهار کتاب اصلی شیعه.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-taqiyya",
+    "title": "Taqiyyah",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/taqiyyah",
+    "verificationStatus": "verified",
+    "scope": "معنای تقیه، پشتوانه قرآنی آن، کاربرد تاریخی در میان شیعیان و اختلاف عالمان درباره حدود آن.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-twelver",
+    "title": "Twelver Shiʿah",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/Twelver-Shia",
+    "verificationStatus": "verified",
+    "scope": "باورهای شیعه دوازده‌امامی، فهرست دوازده امام، غیبت امام دوازدهم و انتظار بازگشت او.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-zaydiyyah",
+    "title": "Zaydiyyah",
+    "author": "Britannica Editors",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/Zaydiyyah",
+    "verificationStatus": "verified",
+    "scope": "زیدیه، امامت بر پایه دانش و قیام، تفاوت با امامیه و تاریخ زیدیان یمن.",
+    "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "britannica-ismailism",
+    "title": "Ismāʿīliyyah",
+    "author": "Andrew J. Newman",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Britannica (accessed December 2026)",
+    "url": "https://www.britannica.com/topic/Ismailite",
+    "verificationStatus": "verified",
+    "scope": "پیدایش اسماعیلیه پس از امام جعفر صادق، غیبت اسماعیل، دولت فاطمی و شاخه‌های مستعلی و نزاری.",
+    "verificationNote": "صفحه باز و خوانده شد؛ نویسنده مدخل در صفحه ذکر شده است."
   }
 ]

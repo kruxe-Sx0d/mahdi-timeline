@@ -2,9 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { datasets } from '../src/data/index'
-import { validateDatasets } from '../src/utils/dataValidation'
+import { steps } from '../src/data/steps'
+import { validateDatasets, validateSteps } from '../src/utils/dataValidation'
 
 const { errors, warnings } = validateDatasets(datasets)
+const stepResult = validateSteps(steps, datasets)
+errors.push(...stepResult.errors)
+warnings.push(...stepResult.warnings)
 
 const imageDir = path.join(process.cwd(), 'public', 'images')
 const filesOnDisk = fs.existsSync(imageDir) ? fs.readdirSync(imageDir) : []
@@ -35,7 +39,8 @@ console.log(
   `Datasets: ${datasets.events.length} events, ${datasets.people.length} people, ` +
     `${datasets.places.length} places, ${datasets.periods.length} periods, ` +
     `${datasets.categories.length} categories, ${datasets.sources.length} sources, ` +
-    `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB).`,
+    `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB), ` +
+    `${steps.length} steps.`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +

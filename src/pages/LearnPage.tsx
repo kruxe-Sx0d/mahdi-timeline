@@ -1,4 +1,5 @@
 import { BookOpen } from 'lucide-react'
+import { Link } from 'react-router'
 
 import { ArticleCard, articleCategoryLabels } from '../components/ArticleCard'
 import { Container } from '../components/Container'
@@ -38,10 +39,12 @@ export function LearnPage() {
         title="آشنایی با مهدویت"
         lead={
           <>
-            این بخش برای کسانی نوشته شده است که می‌خواهند از ابتدا شروع کنند. مسیر پیشنهادی، از ساده‌ترین
-            پرسش‌ها آغاز می‌شود و به بحث‌های کلامی و تاریخی مفصل‌تر می‌رسد. در مجموع{' '}
-            <span className="numeric text-ink-2">{formatCount(counts.articles)}</span> مقاله و{' '}
-            <span className="numeric text-ink-2">{formatCount(counts.glossary)}</span> واژه در دسترس است.
+            اگر تازه شروع کرده‌اید، از مقاله <Link to="/learn/islam-to-twelver-shia" className="text-accent-strong underline-offset-4 hover:underline">«از اسلام تا تشیع دوازده‌امامی»</Link>{' '}
+            آغاز کنید و سپس هفت گام را به‌ترتیب بخوانید. هر گام یک درس کوتاه است با اهداف مشخص، گاه‌شمار،
+            نکته‌های کلیدی و منابع. در مجموع{' '}
+            <span className="numeric text-ink-2">{formatCount(counts.articles)}</span> مقاله،{' '}
+            <span className="numeric text-ink-2">{formatCount(counts.glossary)}</span> واژه و{' '}
+            <span className="numeric text-ink-2">{formatCount(counts.facts)}</span> دانستنی در دسترس است.
           </>
         }
       >
@@ -59,7 +62,7 @@ export function LearnPage() {
         <SectionHeading
           eyebrow="مسیر یادگیری"
           title="هفت گام تا فهم تاریخ غیبت"
-          description="اگر نمی‌دانید از کجا شروع کنید، این ترتیب پیشنهادی است. هر گام می‌تواند در چند دقیقه خوانده شود."
+          description="یک دوره کوتاه و پیوسته: از جهان پس از پیامبر تا غیبت کبری. هر گام بر گام پیشین سوار می‌شود و با فهرست اهداف، گاه‌شمار و منابع همراه است."
         />
         <div className="mt-8">
           <LearningPath />
