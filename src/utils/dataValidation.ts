@@ -8,7 +8,7 @@ import type {
 } from '../types/common'
 import type { Article, ArticleCategory, ContentLevel, GlossaryTerm, HistoricalFact } from '../types/content'
 import type { HistoricalEvent } from '../types/event'
-import type { IranShiaCourse } from '../types/iranShia'
+import type { Course } from '../types/course'
 import type { Step } from '../types/step'
 import type { Person } from '../types/person'
 import type { Source } from '../types/source'
@@ -537,19 +537,23 @@ const LATIN_LETTER = /[A-Za-z]/
  * Validates the C1 course «تاریخ تشیع در ایران». The course data is loaded
  * lazily with its own routes, so it is checked separately from `validateDatasets`.
  */
-export function validateIranShia(course: IranShiaCourse, data: Datasets): ValidationResult {
+/**
+ * Validates a multi-lesson course. `label` prefixes every message so the two
+ * courses (C1 and C2) stay distinguishable in the validation output.
+ */
+export function validateCourse(course: Course, data: Datasets, label: string): ValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
 
   if (!Array.isArray(course.lessons) || course.lessons.length === 0) {
-    errors.push('dataset "iranShia" is empty or not an array')
+    errors.push(`dataset "${label}" is empty or not an array`)
     return { errors, warnings }
   }
-  if (!ID_PATTERN.test(course.id)) errors.push(`iranShia "${course.id}": id must be kebab-case`)
-  if (!isNonEmptyString(course.title)) errors.push('iranShia: title required')
-  if (!isNonEmptyString(course.introduction)) errors.push('iranShia: introduction required')
+  if (!ID_PATTERN.test(course.id)) errors.push(`${label} "${course.id}": id must be kebab-case`)
+  if (!isNonEmptyString(course.title)) errors.push(`${label}: title required`)
+  if (!isNonEmptyString(course.introduction)) errors.push(`${label}: introduction required`)
   if (course.lessons.length < 6 || course.lessons.length > 10) {
-    warnings.push(`iranShia: ${course.lessons.length} lessons is outside the 6–10 target`)
+    warnings.push(`${label}: ${course.lessons.length} lessons is outside the 6–10 target`)
   }
 
   const termIds = new Set(data.glossary.map((term) => term.id))
@@ -560,7 +564,7 @@ export function validateIranShia(course: IranShiaCourse, data: Datasets): Valida
   const orders = new Set<number>()
 
   for (const lesson of course.lessons) {
-    const path = `iranShia lesson "${lesson.id}"`
+    const path = `${label} lesson "${lesson.id}"`
     if (!ID_PATTERN.test(lesson.id)) errors.push(`${path}: id must be kebab-case`)
     if (lessonIds.has(lesson.id)) errors.push(`${path}: duplicate id`)
     lessonIds.add(lesson.id)
@@ -661,11 +665,21 @@ export function validateIranShia(course: IranShiaCourse, data: Datasets): Valida
   }
 
   for (let index = 1; index <= course.lessons.length; index += 1) {
-    if (!orders.has(index)) warnings.push(`iranShia: no lesson with order ${index}`)
+    if (!orders.has(index)) warnings.push(`${label}: no lesson with order ${index}`)
   }
   if (!course.lessons.some((lesson) => lesson.articles.length > 0)) {
-    warnings.push('iranShia: no lesson links to an existing article')
+    warnings.push(`${label}: no lesson links to an existing article`)
   }
 
   return { errors, warnings }
+}
+
+/** C1 — «تاریخ تشیع در ایران». */
+export function validateIranShia(course: Course, data: Datasets): ValidationResult {
+  return validateCourse(course, data, 'iranShia')
+}
+
+/** C2 — «تاریخ اندیشه مهدویت در ایران». */
+export function validateMahdism(course: Course, data: Datasets): ValidationResult {
+  return validateCourse(course, data, 'mahdismIran')
 }

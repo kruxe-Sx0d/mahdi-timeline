@@ -17,6 +17,12 @@ const IranShiaPage = lazy(() =>
 const IranShiaLessonPage = lazy(() =>
   import('./pages/IranShiaLessonPage').then((m) => ({ default: m.IranShiaLessonPage })),
 )
+const MahdismIranPage = lazy(() =>
+  import('./pages/MahdismIranPage').then((m) => ({ default: m.MahdismIranPage })),
+)
+const MahdismIranLessonPage = lazy(() =>
+  import('./pages/MahdismIranLessonPage').then((m) => ({ default: m.MahdismIranLessonPage })),
+)
 const ArticlePage = lazy(() =>
   import('./pages/ArticlePage').then((m) => ({ default: m.ArticlePage })),
 )
@@ -81,6 +87,8 @@ export function App() {
               <Route path="learn/steps/:stepId" element={<StepPage />} />
               <Route path="learn/iran-shia" element={<IranShiaPage />} />
               <Route path="learn/iran-shia/:lessonId" element={<IranShiaLessonPage />} />
+              <Route path="learn/mahdism-iran" element={<MahdismIranPage />} />
+              <Route path="learn/mahdism-iran/:lessonId" element={<MahdismIranLessonPage />} />
               <Route path="learn/:articleId" element={<ArticlePage />} />
               <Route path="glossary" element={<GlossaryPage />} />
               <Route path="facts" element={<FactsPage />} />

@@ -636,5 +636,27 @@
     "verificationStatus": "verified",
     "scope": "زمینه‌ها و روند انقلاب ۱۳۵۷، نقش اسلام شیعی و شکل‌گیری جمهوری اسلامی.",
     "verificationNote": "صفحه باز و خوانده شد."
+  },
+  {
+    "id": "iranica-shaykhism",
+    "title": "SHAYKHISM",
+    "author": "Denis Hermann",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica (2017؛ آخرین ویرایش دسامبر ۲۰۱۷)",
+    "url": "https://www.iranicaonline.org/articles/shaykhism",
+    "verificationStatus": "verified",
+    "scope": "خاستگاه و تحول مکتب شیخیه، سید کاظم رشتی، رکن رابع، شاخه‌های کرمانی و تبریزی، و نسبت شیخیه با بابیه.",
+    "verificationNote": "صفحه در این نشست باز و کامل خوانده شد."
+  },
+  {
+    "id": "iranica-ahsai",
+    "title": "AḤSĀʾĪ, SHAIKH AḤMAD",
+    "author": "Denis M. MacEoin",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica, Vol. I, Fasc. 7, pp. 674–679 (1984؛ آخرین ویرایش ۲۰۱۸)",
+    "url": "https://www.iranicaonline.org/articles/ahsai-shaikh-ahmad",
+    "verificationStatus": "verified",
+    "scope": "زندگی، آموزش و آموزه‌های شیخ احمد احسایی: معاد، بدن میانی، علم خدا، جایگاه امامان و ماجرای تکفیر او.",
+    "verificationNote": "صفحه در این نشست باز و خوانده شد."
   }
 ]
