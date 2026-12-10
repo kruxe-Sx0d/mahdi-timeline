@@ -649,6 +649,28 @@
     "verificationNote": "صفحه در این نشست باز و خوانده شد."
   },
   {
+    "id": "iranica-bahaism-i",
+    "title": "BAHAISM i. The Faith",
+    "author": "Juan R. I. Cole",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica, Vol. III, Fasc. 4, pp. 438–446 (1988؛ آخرین ویرایش ۲۰۱۶)",
+    "url": "https://www.iranicaonline.org/articles/bahaism-i",
+    "verificationStatus": "verified",
+    "scope": "تاریخ آیین بهائی، ادعای ۱۸۶۳، کتاب اقدس، نهادها و گسترش جامعه؛ با توجه به دیدگاه درون‌جامعه‌ای نویسنده.",
+    "verificationNote": "صفحه در این نشست باز و خوانده شد."
+  },
+  {
+    "id": "iranica-azali-babism",
+    "title": "AZALI BABISM",
+    "author": "Denis M. MacEoin",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica, Vol. III, Fasc. 2, pp. 188–190 (1987)",
+    "url": "https://www.iranicaonline.org/articles/azali-babism",
+    "verificationStatus": "verified",
+    "scope": "صبح ازل، جانشینی باب، شکاف ۱۸۶۶، ازلیان دوره مشروطه و وضعیت جامعه ازلی.",
+    "verificationNote": "صفحه در این نشست باز و خوانده شد."
+  },
+  {
     "id": "iranica-babism-ii",
     "title": "BABISM ii. Babi executions and uprisings",
     "author": "Denis M. MacEoin",
