@@ -111,3 +111,87 @@ Persian text is original; no passages are reproduced.
   verified because each is supported by a fetched reference page.
 - One Iranica entry gives 1032 CE for al-Mufid's death (elsewhere 413/1022); the project uses 1022 and
   records the discrepancy on the event.
+
+## Session B — educational expansion (2026-12-10)
+- Starting commit: `d9c34c0` (Session A, already on `origin/main`). Branch: `content/expansion-session-b`.
+  No push, merge, deploy or wrangler command was run.
+- Baseline production build before the work: JS 710.65 kB (gzip 184.75 kB), CSS 50.86 kB. Counts were
+  18 articles, 27 glossary terms, 16 facts, 44 sources after no changes; images untouched.
+
+### Content
+- **Seven Steps**: rebuilt as a real course in `src/data/steps.json` (7 lessons, no. 1–7), with learning
+  objectives, 3–4 explanatory sections, a short chronology, key takeaways, glossary terms, timeline events,
+  further-reading articles and sources. New lazy page `/learn/steps/:stepId` (`src/pages/StepPage.tsx`) with
+  previous/next navigation and a lesson index. The hub list (`src/lib/learningPath.ts`,
+  `components/LearningPath.tsx`) now opens the lessons. A test keeps the hub titles in sync with the data.
+- **Foundations**: new beginner article «از اسلام تا تشیع دوازده‌امامی» (`islam-to-twelver-shia`) explains
+  Islam as a historical tradition, the succession question, the rise of Shi'ism, Imamate vs caliphate, the
+  Twelve Imams and the two Occultations. It uses only the Britannica entries added in this session. Learn
+  page intro now starts readers there and shows the article/fact counts.
+- **Glossary**: 27 → **50** terms. Added: imam, ahl-al-bayt, sahaba, sunna, isnad, matn, rawi, taqiyya,
+  khilafat, bayat, umma, alids, zaydiyya, ismailiyya, fatimiyan, qarmatiyan, buyids, twelver, quraysh,
+  umawiyan, rashidun, sayyid, wakil. Each carries a plain definition, historical context, cross-references
+  and at least one source. Stopped at 50 instead of padding to 60: no source-supported claims were invented.
+- **Did You Know**: 16 → **30** facts, built only from already verified sources (Iranica entries on Baghdad,
+  the deputies, the Occultation, Kulyani, Ibn Babawayh, the Mahdi concept and al-Askari, plus the seven new
+  Britannica entries). No duplicate ids, no split facts.
+- **Articles**: 18 → 19. The other background articles were not rewritten (see remaining work).
+
+### Sources
+- Added 7 Britannica entries: imamate, caliphate, hadith, taqiyya, twelver Shi'ism, Zaydiyyah, Isma'ilism
+  (44 sources total). Iranica still returns 403, so no Iranica re-check was attempted.
+- No Session A source, status or note was changed; no `needs_verification` record was upgraded.
+- New claims marked internal: none. Every new fact/glossary claim points at one of the inspected entries;
+  where the sources disagree (birth of the twelfth Imam), the text says so instead of asserting one account.
+
+### Public UI
+- Inspected the rendering paths of `SourcesPage`, `About`, `Home`, `ArticlePage`, `EventDetail`, `SourceList`,
+  `TermCard`, `FactCard`, `Badge` and the new `StepPage`. No page or component rendered a verification badge;
+  the leaks were prose in `SourcesPage` and `About` claiming that texts were not collated/reviewed. Those
+  sentences were rewritten as ordinary bibliography guidance. Unused `verificationLabels` was removed from
+  `utils/dateUtils.ts`. All data fields and values stay intact.
+- New test `src/utils/publicUi.test.ts` fails if `needs_verification`, `verificationStatus`, `verificationNote`
+  or Persian review wording appears in `src/pages` or `src/components`.
+
+### Validation
+- `validateSteps` added to `src/utils/dataValidation.ts`: unique kebab-case ids, consecutive order, required
+  title/subtitle/intro/objectives/takeaways/sections/chronology, positive duration and cross-references to
+  terms, events, articles and sources. `scripts/validate-data.ts` runs it and prints the step count.
+- The unused-source warning now also counts articles, glossary and facts (it used to look only at
+  events/people/places), so the new Britannica entries no longer show as unreferenced. Two warnings remain,
+  both inherited (people with no dates).
+- New tests: `src/utils/steps.test.ts` (structure, cross-references, duplicate order, hub sync) and
+  `src/utils/publicUi.test.ts`. Total: **55 tests in 8 files, all passing**.
+
+### Performance
+- All educational routes are lazy (`LearnPage`, `StepPage`, `ArticlePage`, `GlossaryPage`, `FactsPage`,
+  `SourcesPage`, `About`, `TimelinePage`, `EventDetail`, `NotFound`). Only Home, Nav and Footer stay eager.
+- Final build: entry `index` 252.32 kB (gzip 78.34 kB) + shared `data` 383.18 kB (gzip 86.00 kB) =
+  **635.50 kB (gzip 164.34 kB)** on first load, versus 710.65 kB (184.75 kB) at baseline: about 10.6% less
+  JavaScript despite 1 article, 14 facts, 23 terms and the course data. CSS 51.27 kB (gzip 10.52 kB).
+- `StepPage` chunk 42.47 kB (gzip 11.72 kB) contains the full lesson text and loads only on `/learn/steps/*`.
+  Other route chunks are 1–14 kB. No new dependency was added.
+
+### Checks run
+- `npm run typecheck`: pass. `npm run lint`: pass. `npm run test`: 55/55 pass. `npm run validate:data`: pass
+  with 2 inherited warnings. `npm run build`: pass.
+- Headless Chrome 158 over CDP (`scripts/browser-check.mjs`, 45 checks, all passed) against the production
+  preview: glossary full and partial search (24/50 results), clear button, term card render, related-term link
+  and hash target, back navigation; all seven lessons opened with next navigation, objectives/chronology/
+  takeaways/sources present, step→glossary and step→article links, article body rendered; hub links to all
+  seven lessons and the new foundations article; facts page 30 cards and fact→article link; no horizontal
+  overflow on `/`, `/learn`, `/glossary`, `/facts`, a step page, `/about`, `/sources` at 1280×900 and
+  390×844; lesson prose 16 px at both widths; theme toggle dark→light→dark with `localStorage` persistence;
+  no verification wording in the visible text.
+- Visual spot-check: one 390 px screenshot of the glossary and one of a step page (both captured in the dark
+  theme; the light theme was exercised by the toggle checks, not screenshotted). RTL order, heading sizes and
+  cards look correct.
+
+### Remaining work
+- Glossary is 50 terms, below the 60–100 target; adding entries needs new opened sources.
+- The 18 older background articles were not rewritten for readability; the new overview covers the beginner
+  path instead. Densest candidates for a later pass: `occultation-theology`, `safara-historiography`,
+  `imamat-in-imamiyya`, `why-ghayba-doctrine`, `succession-crisis-article`.
+- Lesson texts run about 6–9 minutes each (the `durationMinutes` field), under the 10–15 minute target;
+  further reading links make up the difference.
+- Alphabetical navigation for the glossary was not added; search and related links already exist.
