@@ -1,18 +1,34 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { About } from './pages/About'
-import { ArticlePage } from './pages/ArticlePage'
-import { EventDetail } from './pages/EventDetail'
-import { FactsPage } from './pages/FactsPage'
-import { GlossaryPage } from './pages/GlossaryPage'
 import { Home } from './pages/Home'
-import { LearnPage } from './pages/LearnPage'
-import { NotFound } from './pages/NotFound'
-import { SourcesPage } from './pages/SourcesPage'
-import { TimelinePage } from './pages/TimelinePage'
+
+/**
+ * Educational pages are split out of the initial bundle so that the lesson text,
+ * glossary and article bodies are only downloaded when the reader opens them.
+ */
+const LearnPage = lazy(() => import('./pages/LearnPage').then((m) => ({ default: m.LearnPage })))
+const StepPage = lazy(() => import('./pages/StepPage').then((m) => ({ default: m.StepPage })))
+const ArticlePage = lazy(() =>
+  import('./pages/ArticlePage').then((m) => ({ default: m.ArticlePage })),
+)
+const GlossaryPage = lazy(() =>
+  import('./pages/GlossaryPage').then((m) => ({ default: m.GlossaryPage })),
+)
+const FactsPage = lazy(() => import('./pages/FactsPage').then((m) => ({ default: m.FactsPage })))
+const SourcesPage = lazy(() =>
+  import('./pages/SourcesPage').then((m) => ({ default: m.SourcesPage })),
+)
+const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
+const TimelinePage = lazy(() =>
+  import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })),
+)
+const EventDetail = lazy(() =>
+  import('./pages/EventDetail').then((m) => ({ default: m.EventDetail })),
+)
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -29,6 +45,14 @@ function ScrollManager() {
   return null
 }
 
+function PageFallback() {
+  return (
+    <div className="flex min-h-[50svh] items-center justify-center px-6 py-20 text-sm text-muted">
+      در حال بارگذاری…
+    </div>
+  )
+}
+
 export function App() {
   return (
     <BrowserRouter>
@@ -42,18 +66,21 @@ export function App() {
       <div className="flex min-h-svh flex-col bg-page">
         <Nav />
         <main id="main" className="flex-1">
-          <Routes>
-            <Route index element={<Home />} />
-            <Route path="timeline" element={<TimelinePage />} />
-            <Route path="timeline/:eventId" element={<EventDetail />} />
-            <Route path="learn" element={<LearnPage />} />
-            <Route path="learn/:articleId" element={<ArticlePage />} />
-            <Route path="glossary" element={<GlossaryPage />} />
-            <Route path="facts" element={<FactsPage />} />
-            <Route path="sources" element={<SourcesPage />} />
-            <Route path="about" element={<About />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route index element={<Home />} />
+              <Route path="timeline" element={<TimelinePage />} />
+              <Route path="timeline/:eventId" element={<EventDetail />} />
+              <Route path="learn" element={<LearnPage />} />
+              <Route path="learn/steps/:stepId" element={<StepPage />} />
+              <Route path="learn/:articleId" element={<ArticlePage />} />
+              <Route path="glossary" element={<GlossaryPage />} />
+              <Route path="facts" element={<FactsPage />} />
+              <Route path="sources" element={<SourcesPage />} />
+              <Route path="about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>

@@ -1,10 +1,4 @@
-import type {
-  Confidence,
-  DatePrecision,
-  DateReliability,
-  HistoricalDate,
-  VerificationStatus,
-} from '../types/common'
+import type { Confidence, DatePrecision, DateReliability, HistoricalDate } from '../types/common'
 import type { HistoricalEvent } from '../types/event'
 import type { Period } from '../types/period'
 
@@ -41,11 +35,6 @@ export const confidenceLabels: Record<Confidence, string> = {
   'traditionally-reported': 'روایت سنتی',
   disputed: 'رویداد مورد اختلاف',
   uncertain: 'نامطمئن',
-}
-
-export const verificationLabels: Record<VerificationStatus, string> = {
-  verified: 'بازبینی‌شده',
-  needs_verification: 'نیازمند بازبینی',
 }
 
 /**
