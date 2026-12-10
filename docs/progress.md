@@ -319,10 +319,29 @@ Persian text is original; no passages are reproduced.
 | 5 | seljuq-mongol | 1038 |
 | 6 | safavid-establishment | 1130 |
 | 7 | afsharid-zand | 1096 |
-| 8 | qajar-constitutional | 1060 |
+| 8 | qajar-constitutional | 1069 |
 | 9 | pahlavi-revolution | 1057 |
 | 10 | post-revolution-landscape | 1004 |
-| | **total** | **10443** |
+| | **total** | **10452** |
+
+### Corrections after review (2026-12-10)
+- Lesson 2 (`early-shia-communities`): the death year of Fatima Maʿṣūma is now **202 AH** in both the
+  paragraph and the chronology entry (was 201 AH). The owner asked for this date; the Iranica entry on Qom
+  gives the year as 201/816–17, so the two dates differ by one year and the lesson follows the owner's date.
+- Lesson 6 (`safavid-establishment`): the name «قاطفی» was a typo and is now «قطیفی» (al-Qaṭīfī).
+- Lesson 8 (`qajar-constitutional`): one 39-word sentence about the students of Waḥīd Bihbahānī was split
+  into four short sentences. No fact changed; the lesson grew from 1060 to 1069 words.
+
+### Reading level for ages 15 to 80
+- Measured on the ten lesson bodies: mean sentence length 12.6–15.4 Persian words; no sentence is longer
+  than 38 words after the lesson 8 fix. Short sentences keep the text readable for a 15-year-old and still
+  carry the detail an adult reader expects.
+- Every lesson opens with a plain-language introduction and 3–4 learning objectives, defines each technical
+  term at first use (نقیب، تقیه، غالی، اجتهاد), and closes with takeaways, a chronology and source cards, so a
+  reader can enter at any level and still follow the argument.
+- Latin-script guard: `validateIranShia` rejects Latin letters inside Persian prose, so no untranslated
+  term blocks a younger reader.
+- No reading-level claim is made for the ten older articles outside this course; they were not re-measured.
 
 ### Sources actually inspected (14 new records)
 - Iranica: `iranica-iran-islam-advent` (IRAN ix/2.1), `iranica-iran-islam-mongol` (IRAN ix/2.2),
