@@ -3,17 +3,30 @@ import path from 'node:path'
 
 import { datasets } from '../src/data/index'
 import { iranShiaCourse } from '../src/data/iranShia'
+import { mahdismIranCourse } from '../src/data/mahdismIran'
 import { steps } from '../src/data/steps'
-import { validateDatasets, validateIranShia, validateSteps } from '../src/utils/dataValidation'
+import {
+  validateDatasets,
+  validateIranShia,
+  validateMahdism,
+  validateSteps,
+} from '../src/utils/dataValidation'
 
-const iranShiaSourceIds = iranShiaCourse.lessons.flatMap((lesson) => lesson.sources)
-const { errors, warnings } = validateDatasets(datasets, iranShiaSourceIds)
+const courseSourceIds = [
+  ...iranShiaCourse.lessons.flatMap((lesson) => lesson.sources),
+  ...mahdismIranCourse.lessons.flatMap((lesson) => lesson.sources),
+]
+const { errors, warnings } = validateDatasets(datasets, courseSourceIds)
 const stepResult = validateSteps(steps, datasets)
 errors.push(...stepResult.errors)
 warnings.push(...stepResult.warnings)
-const iranShiaResult = validateIranShia(iranShiaCourse, datasets)
-errors.push(...iranShiaResult.errors)
-warnings.push(...iranShiaResult.warnings)
+for (const result of [
+  validateIranShia(iranShiaCourse, datasets),
+  validateMahdism(mahdismIranCourse, datasets),
+]) {
+  errors.push(...result.errors)
+  warnings.push(...result.warnings)
+}
 
 const imageDir = path.join(process.cwd(), 'public', 'images')
 const filesOnDisk = fs.existsSync(imageDir) ? fs.readdirSync(imageDir) : []
@@ -45,7 +58,8 @@ console.log(
     `${datasets.places.length} places, ${datasets.periods.length} periods, ` +
     `${datasets.categories.length} categories, ${datasets.sources.length} sources, ` +
     `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB), ` +
-    `${steps.length} steps, ${iranShiaCourse.lessons.length} Iran-Shia lessons.`,
+    `${steps.length} steps, ${iranShiaCourse.lessons.length} Iran-Shia lessons, ` +
+    `${mahdismIranCourse.lessons.length} Mahdism-in-Iran lessons.`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +

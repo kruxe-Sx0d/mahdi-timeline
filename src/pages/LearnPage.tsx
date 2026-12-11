@@ -89,6 +89,24 @@ export function LearnPage() {
       </Container>
 
       <Container className="pb-16">
+        <aside className="glass mb-14 flex flex-col gap-3 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div>
+            <p className="text-2xs tracking-wide text-accent-strong">بخش تازه</p>
+            <h2 className="mt-1 text-xl font-bold text-ink">تاریخ اندیشه مهدویت در ایران</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-loose text-muted">
+              نه درس از نخستین انتظارها تا امروز: سربداران و حروفیه، صفویان، شیخیه، بابیه، آیین بهائی
+              و بحث‌های معاصر. این دوره فقط به اندیشه مهدویت و جریان‌های مهدوی می‌پردازد.
+            </p>
+          </div>
+          <Link
+            to="/learn/mahdism-iran"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-pill border border-accent/50 px-4 py-2 text-sm text-accent-strong transition-colors hover:bg-accent-wash"
+          >
+            دیدن دوره
+            <ArrowLeft className="size-4" aria-hidden />
+          </Link>
+        </aside>
+
         <div className="flex flex-col gap-14">
           {groups.map((group) => {
             const items = sortedArticles.filter((article) => article.category === group.category)
