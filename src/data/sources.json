@@ -757,5 +757,27 @@
     "verificationStatus": "verified",
     "scope": "زندگی، آموزش و آموزه‌های شیخ احمد احسایی: معاد، بدن میانی، علم خدا، جایگاه امامان و ماجرای تکفیر او.",
     "verificationNote": "صفحه در این نشست باز و خوانده شد."
+  },
+  {
+    "id": "iranica-gilan-v",
+    "title": "GĪLĀN v. History under the Safavids",
+    "author": "Manouchehr Kasheff",
+    "type": "encyclopedia",
+    "publication": "Encyclopaedia Iranica, Vol. X, Fasc. 6, pp. 635–642 (2001؛ آخرین ویرایش ۲۰۱۲)",
+    "url": "https://www.iranicaonline.org/articles/gilan-v",
+    "verificationStatus": "verified",
+    "scope": "تاریخ گیلان در دوره صفوی؛ گروش خان احمد گیلانی از مذهب زیدی به تشیع دوازده‌امامی در ۹۳۵ ق / ۱۵۲۹ م به تشویق شاه طهماسب و کوشش او برای تحمیل آن بر مردم گیلان.",
+    "verificationNote": "صفحه در این نشست باز و خوانده شد."
+  },
+  {
+    "id": "ei2-nurbakhshiyya",
+    "title": "NURBAKHSHIYYA",
+    "author": "Encyclopaedia of Islam, Second Edition",
+    "type": "encyclopedia",
+    "publication": "The Encyclopaedia of Islam, New Edition, Vol. VIII, p. 134 (Leiden, 1993)",
+    "url": "https://isamveri.org/pdfdkm/14/DKM140590.pdf",
+    "verificationStatus": "verified",
+    "scope": "نوربخشیه: زادگاه و تاریخ تولد نوربخش در ۷۹۵ ق / ۱۳۹۲ م، لقب نوربخش از سوی اسحاق ختلانی، دو روایت درباره آغاز ادعای مهدویت، حرکت ۸۲۶ ق / ۱۴۲۳ م، فرستادن او به حضور شاهرخ و زندان بهبهان، و درگذشت در ۸۶۹ ق / ۱۴۶۴ م.",
+    "verificationNote": "متن مدخل در بازتولید اسکن‌شده همین صفحه خوانده شد؛ نام نویسنده مدخل در آن بازتولید خوانا نبود و از این رو در فیلد نویسنده نیامده است."
   }
 ]

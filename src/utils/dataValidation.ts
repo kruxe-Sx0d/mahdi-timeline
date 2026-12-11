@@ -106,8 +106,16 @@ function validateDatedFact(
   }
 }
 
-/** Checks structure and integrity of every dataset. `needs_verification` is valid, not an error. */
-export function validateDatasets(data: Datasets, extraSourceIds: string[] = []): ValidationResult {
+/**
+ * Checks structure and integrity of every dataset. `needs_verification` is valid, not an error.
+ * The course list is optional so dataset-only callers keep working; when it is given,
+ * glossary `relatedLessons` links are checked against the real course and lesson ids.
+ */
+export function validateDatasets(
+  data: Datasets,
+  extraSourceIds: string[] = [],
+  courses: Course[] = [],
+): ValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
 
@@ -349,6 +357,53 @@ export function validateDatasets(data: Datasets, extraSourceIds: string[] = []):
     } else {
       for (const sourceId of term.sourceIds) {
         if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+      }
+    }
+    if (term.relatedLessons !== undefined) {
+      if (!Array.isArray(term.relatedLessons)) {
+        errors.push(`${path}: relatedLessons must be an array`)
+      } else {
+        const seenLessons = new Set<string>()
+        for (const ref of term.relatedLessons) {
+          const label = `${ref.course}/${ref.lessonId}`
+          if (seenLessons.has(label)) {
+            errors.push(`${path}: duplicate relatedLessons entry "${label}"`)
+          }
+          seenLessons.add(label)
+          if (courses.length === 0) continue
+          const course = courses.find((entry) => entry.id === ref.course)
+          if (!course) {
+            errors.push(`${path}: unknown relatedLessons course "${ref.course}"`)
+            continue
+          }
+          const lesson = course.lessons.find((entry) => entry.id === ref.lessonId)
+          if (!lesson) {
+            errors.push(`${path}: unknown relatedLessons lesson "${ref.lessonId}" in ${course.id}`)
+            continue
+          }
+          if (!lesson.terms.includes(term.id)) {
+            errors.push(`${path}: relatedLessons points to "${label}" but that lesson does not use the term`)
+          }
+        }
+      }
+    }
+  }
+
+  // The other direction: a term that publishes course links must list every
+  // lesson that uses it, so the two sides can never drift apart.
+  for (const course of courses) {
+    for (const lesson of course.lessons) {
+      for (const termId of lesson.terms) {
+        const term = (data.glossary as GlossaryTerm[]).find((entry) => entry.id === termId)
+        if (!term || !Array.isArray(term.relatedLessons) || term.relatedLessons.length === 0) continue
+        const documented = term.relatedLessons.some(
+          (ref) => ref.course === course.id && ref.lessonId === lesson.id,
+        )
+        if (!documented) {
+          errors.push(
+            `term "${termId}": has relatedLessons but ${course.id} lesson "${lesson.id}" is not listed`,
+          )
+        }
       }
     }
   }

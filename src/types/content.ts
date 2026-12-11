@@ -1,3 +1,5 @@
+import type { CourseId } from './course'
+
 /** Learning material: articles, glossary terms and short historical facts. */
 
 export type ContentLevel = 'beginner' | 'intermediate' | 'advanced'
@@ -29,6 +31,12 @@ export interface Article {
   imageId?: string
 }
 
+/** A back-link from a glossary entry to a course lesson that teaches it. */
+export interface GlossaryLessonRef {
+  course: CourseId
+  lessonId: string
+}
+
 export interface GlossaryTerm {
   id: string
   term: string
@@ -38,6 +46,8 @@ export interface GlossaryTerm {
   historicalContext: string
   relatedTerms: string[]
   relatedArticles: string[]
+  /** Optional links back to the course lessons that use this term. */
+  relatedLessons?: GlossaryLessonRef[]
   sourceIds: string[]
 }
 

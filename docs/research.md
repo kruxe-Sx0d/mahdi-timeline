@@ -73,5 +73,27 @@ is quoted from those pages.
 - Daftary, *A History of Shiʿi Islam* (2013), ch. 4 (al-Askari's illness 1 Rabīʿ I 260/25 Dec 873, death a
   week later; the son born 255/869 kept hidden).
 
+## Added in Session D (2026-12-11)
+- **GĪLĀN v. History under the Safavids**, Manouchehr Kasheff, Encyclopaedia Iranica, Vol. X, Fasc. 6,
+  pp. 635–642 (published 15 December 2001, updated 2012). https://www.iranicaonline.org/articles/gilan-v
+  Opened and read in full. For 935/1529 the entry states that Khan Aḥmad Khan went to Qazvīn, and that,
+  persuaded by Shah Ṭahmāsb, he «recanted his Zaydī faith and adopted Twelver Shiʿism, which he endeavored
+  to force on his subjects after his return to Gīlān». The entry treats Gīlān; it does not describe a
+  conversion in Māzandarān, so the C2 lesson no longer makes that claim.
+- **NURBAKHSHIYYA**, Encyclopaedia of Islam, New Edition, Vol. VIII, p. 134 (Leiden, 1993). The entry text was
+  read in an OCR reproduction at https://isamveri.org/pdfdkm/14/DKM140590.pdf. The author name was not legible
+  in that reproduction, so the source record names the encyclopaedia, not a person. Data checked: born at
+  Qāʾin in Kuhistān in 795/1392 to a family from Qaṭīf; recruited into a Kubrawī branch, became the leading
+  disciple of Isḥāq Khuttālānī, who gave him the title Nūrbakhsh; Shushtārī's account has Khuttālānī
+  declaring him Mahdi, while Karbalāʾī gives Nūrbakhsh the initiative; in 826/1423 the pair were attacked at
+  a castle near Khuttālān, Khuttālānī was executed and Nūrbakhsh was sent in chains to Shahrukh in Harāt,
+  then to Shīrāz and to imprisonment at Bihbahān under Ebrāhīm Sulṭān, later released; he kept making
+  intermittent mahdist claims and wrote *Risālat al-hudā*; he died in 869/1464. The entry gives no place of
+  death and no date for the release, so the lesson no longer states Ray or 1447.
+- **Fatima Maʿṣūma.** The Iranica QOM entry gives 201/816–17. No examined source was found for 202 AH, so the
+  C1 lesson now states only 201 AH and the 202 report stays an internal note in `docs/progress.md`.
+- **Sachedina and Amir-Moezzi.** Still bibliographic only: their books were not examined. C2 lesson 9 names
+  them as examples listed in an Iranica bibliography, which is the extent of what was checked.
+
 ## Date conversions
 Gregorian equivalents are taken from the sources quoted above; no conversions were invented.

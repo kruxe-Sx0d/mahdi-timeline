@@ -1,5 +1,8 @@
 /** Shared data model for the multi-lesson courses on the site (C1, C2). */
 
+/** Route ids of the courses that publish lessons under `/learn`. */
+export type CourseId = 'iran-shia' | 'mahdism-iran'
+
 export interface CourseSection {
   heading: string
   paragraphs: string[]
