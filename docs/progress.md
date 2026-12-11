@@ -449,23 +449,24 @@ Persian text is original; no passages are reproduced.
 ## Course
 - Route: `/learn/mahdism-iran` (landing) and `/learn/mahdism-iran/:lessonId` (lessons), lazy-loaded like C1.
 - Entrance points: a card at the end of the learning path on `/learn`, and a footer link.
-- 9 lessons, 9,655 words of prose. Lesson data lives in `src/data/mahdismIran/*.json`, one file per lesson, so
+- 9 lessons, 10,380 words of prose. Lesson data lives in `src/data/mahdismIran/*.json`, one file per lesson, so
   the course stays in its own lazy chunk.
 
 | # | Slug | Title | Words |
 | --- | --- | --- | --- |
-| 1 | mahdism-and-early-expectations | مفهوم مهدویت و جریان‌های نخستین انتظار در تاریخ ایران | 865 |
-| 2 | ilkhanid-timurid-movements | جریان‌های مهدوی در دوره ایلخانی و تیموری | 936 |
-| 3 | safavid-origins-and-mahdist-claims | خاستگاه‌های صوفیانه صفویان و ادعاهای مهدوی در آغاز حکومت | 872 |
-| 4 | late-safavid-to-early-qajar | اندیشه مهدوی از صفویان متأخر تا زندیه و آغاز قاجار | 819 |
+| 1 | mahdism-and-early-expectations | مفهوم مهدویت و جریان‌های نخستین انتظار در تاریخ ایران | 1,092 |
+| 2 | ilkhanid-timurid-movements | جریان‌های مهدوی در دوره ایلخانی و تیموری | 1,115 |
+| 3 | safavid-origins-and-mahdist-claims | خاستگاه‌های صوفیانه صفویان و ادعاهای مهدوی در آغاز حکومت | 993 |
+| 4 | late-safavid-to-early-qajar | اندیشه مهدوی از صفویان متأخر تا زندیه و آغاز قاجار | 967 |
 | 5 | qajar-shaykhism | محیط دینی دوره قاجار و شکل‌گیری شیخیه | 1,426 |
 | 6 | from-shaykhism-to-babism | از شیخیه تا ظهور باب: یک فرایند تاریخی | 1,243 |
 | 7 | bab-claims-and-babi-movement | ادعاهای باب و شکل‌گیری جنبش بابی | 1,236 |
 | 8 | babism-to-bahaism | از بابیت تا آیین بهائی: تداوم‌ها، جدایی‌ها و شکل‌گیری دو جامعه | 1,290 |
-| 9 | contemporary-mahdism | اندیشه مهدوی در دوران معاصر: از مشروطه تا امروز | 968 |
+| 9 | contemporary-mahdism | اندیشه مهدوی در دوران معاصر: از مشروطه تا امروز | 1,018 |
 
-Lessons 5–8 are the mandatory core and were written first. Lessons 1–4 and 9 are shorter than the 1,000–1,800
-word target because the evidence opened for them supported less detail; they were not padded.
+Lessons 5–8 are the mandatory core and were written first. In a later pass the owner asked for lessons 1, 3, 4
+and 9 to reach about 1,000 words; new material was added only where a source had actually been opened (see
+"Second pass" below).
 
 ## Sources actually opened and read in this session
 - Iranica, `SHAYKHISM` (Denis Hermann, 2017) — read in full.
@@ -477,12 +478,15 @@ word target because the evidence opened for them supported less detail; they wer
 - Iranica, `ISLAM IN IRAN v. MESSIANIC ISLAM IN IRAN` — read in full.
 - Iranica, `SARBEDĀRS` (Denise Aigle, 2015) — read in full.
 - Iranica, `HORUFISM` (Hamid Algar) — indexed text read; the page itself was not opened.
+- Iranica, `ḠAYBA` — read in full (second pass).
+- Iranica, `NĀDER SHAH` — read in full (second pass).
+- Britannica, `Muḥammad ibn Falāḥ` — read in full (second pass).
 - Shahzad Bashir, *Messianic Hopes and Mystical Visions* — only the publisher description and related abstract
   were read, so the record is marked `needs_verification`.
 
 Reused without re-opening (verified in C1): `iranica-iran-shiism-safavids`, `iranica-nader-shah`,
 `iranica-zand`, `iranica-constitutional-revolution`, `britannica-iranian-revolution`, `iranica-mahdi-concept`.
-Ten new source records were added; the project now holds 68.
+Eleven new source records were added; the project now holds 69.
 
 ## How the hard parts were handled
 - **Shaykhism to Babism.** Lesson 6 explains the death of Rashti without a clear successor, the Kufa retreat of
@@ -511,7 +515,6 @@ Ten new source records were added; the project now holds 68.
 | Page / slug | Lesson | Heading | Claim | Missing evidence |
 | --- | --- | --- | --- | --- |
 | mahdism-iran/ilkhanid-timurid-movements | 2 | نوربخشیه: صوفی‌ای که خود را مهدی خواند | نوربخش حدود ۱۳۹۲ در قائن زاده شد، خود را مهدی خواند، شاهرخ او را زندانی کرد و در ۱۴۶۴ در ری درگذشت. | متن کامل کتاب بشیر یا مدخل ایرانیکا درباره نوربخشیه؛ مدخل ایرانیکا ۴۰۳ داد و فقط توضیح ناشر و چکیده دیده شد. |
-| mahdism-iran/ilkhanid-timurid-movements | 2 | مشعشعیان: دولتی در خوزستان | مشعشعیان در سده ۹ ق دولتی محلی در خوزستان ساختند و در شمار جریان‌های آخرالزمانی این دوره بودند. | یک منبع بازشده درباره بنیان‌گذار، تاریخ‌ها و ادعاهای این جریان؛ درس آگاهانه در همین اندازه ایستاده است. |
 | mahdism-iran/safavid-origins-and-mahdist-claims | 3 | دوره شاه طهماسب و گسترش تشیع | در دوره شاه طهماسب بخش بزرگی از زیدیان گیلان و مازندران به تشیع دوازده‌امامی گرویدند و قدرت قزلباش کاهش یافت. | مدخل ایرانیکا `IRAN ix/2.3` در این نشست باز نشد؛ ادعا بر پایه همان مقاله است که در C1 خوانده شد. |
 | mahdism-iran/contemporary-mahdism | 9 | دو گونه نوشتن درباره مهدویت | کتاب «مسیانیسم اسلامی» ساشادینا (۱۹۸۱) و پژوهش‌های امیرمعزی درباره امامت و غیبت از نمونه‌های پژوهش دانشگاهی‌اند. | خود کتاب‌ها باز نشدند؛ تنها کتاب‌شناسی ایرانیکا دیده شد. |
 
@@ -549,8 +552,23 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 - The course lives in its own lazy chunk, like C1; the landing page and lessons are not in the initial bundle.
   No images were added, downloaded or changed.
 
+## Second pass (owner request)
+- Lesson 2, section «مشعشعیان: دولتی در خوزستان» told the reader that no source had been opened. That was an
+  internal note in public text. The section now reports the History from Britannica's biography of Muḥammad ibn
+  Falāḥ: born around 1400 in Wasit, educated in Hilla, claimed descent from the seventh Imam, proclaimed himself
+  mahdi in 1436–37, took Hoveyzeh in February 1441, wrote *Kalām al-mahdī*, died in 1461, and was succeeded by his
+  son ʿAli. No research status or gap language is left in the public text.
+- Lesson 1 gained a section on the two occultations, from the Iranica entry `ḠAYBA` (Kaysaniya origin, Waqifiya
+  and the two occultations, the four intermediaries, and the theological turn of Nawbakhti and Ibn Qiba).
+- Lesson 3 gained a section on the Safavid claim of descent from the seventh Imam, from the Iranica entry
+  `NĀDER SHAH`, which calls that descent "alleged".
+- Lesson 4 now gives Nader's Jaʿfari policy in detail from the same entry: the 1736 Moghan assembly, the
+  four-peaked hat, the 1743 Najaf meeting, the Ottoman fatwa, and the suspension of the Safavid waqf framework.
+- Lesson 9 gained a paragraph on the Baha'i community during the Constitutional period, from `BAHAISM i`.
+- Word counts after the pass: 1,092 / 1,115 / 993 / 967 / 1,426 / 1,243 / 1,236 / 1,290 / 1,018.
+- `needs_verification` removed for the Musha'sha' section; the Nurbakhsh and Taleb-era items stay open.
+
 ## Limitations and next steps
-- Lessons 1–4 and 9 are shorter than the target range. Adding material is possible, but only with new sources;
-  padding was avoided on purpose.
-- The Musha'sha' section and the Nurbakhsh biography need a source that can actually be opened.
+- Lesson 4 is 967 words and lesson 3 is 993; further growth needs new sources, not padding.
+- The Nurbakhsh biography still needs a source that can actually be opened.
 - A 202 AH source for Fatima Ma'suma's death is still missing.
