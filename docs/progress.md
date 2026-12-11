@@ -433,3 +433,122 @@ Persian text is original; no passages are reproduced.
 - Branch `content/expansion-session-c1` → `main`, non-squash. `origin/main` was `c5fffa1` and an ancestor of
   the branch, so a fast-forward is possible. If the fast-forward fails, the fallback is a `--no-ff` merge
   commit. No rebase, no squash, no force-push, no branch deletion, no wrangler command.
+
+---
+
+# Session C2 — تاریخ اندیشه مهدویت در ایران
+
+## Git
+- Starting commit: `3e7013e` on `main`, working tree clean, equal to `origin/main`.
+- Preflight: `d9c34c0`, `9b5c111`, `c5fffa1` and the C1 commit `3cdf72e` are all ancestors of `origin/main`.
+  C1 was integrated by a regular fast-forward, not by squash-merge. Nothing was recovered from a squash.
+- Working branch: `content/expansion-session-c2`. Nothing was pushed, merged, deployed or run through Wrangler.
+
+## Course
+- Route: `/learn/mahdism-iran` (landing) and `/learn/mahdism-iran/:lessonId` (lessons), lazy-loaded like C1.
+- Entrance points: a card at the end of the learning path on `/learn`, and a footer link.
+- 9 lessons, 9,655 words of prose. Lesson data lives in `src/data/mahdismIran/*.json`, one file per lesson, so
+  the course stays in its own lazy chunk.
+
+| # | Slug | Title | Words |
+| --- | --- | --- | --- |
+| 1 | mahdism-and-early-expectations | مفهوم مهدویت و جریان‌های نخستین انتظار در تاریخ ایران | 865 |
+| 2 | ilkhanid-timurid-movements | جریان‌های مهدوی در دوره ایلخانی و تیموری | 936 |
+| 3 | safavid-origins-and-mahdist-claims | خاستگاه‌های صوفیانه صفویان و ادعاهای مهدوی در آغاز حکومت | 872 |
+| 4 | late-safavid-to-early-qajar | اندیشه مهدوی از صفویان متأخر تا زندیه و آغاز قاجار | 819 |
+| 5 | qajar-shaykhism | محیط دینی دوره قاجار و شکل‌گیری شیخیه | 1,426 |
+| 6 | from-shaykhism-to-babism | از شیخیه تا ظهور باب: یک فرایند تاریخی | 1,243 |
+| 7 | bab-claims-and-babi-movement | ادعاهای باب و شکل‌گیری جنبش بابی | 1,236 |
+| 8 | babism-to-bahaism | از بابیت تا آیین بهائی: تداوم‌ها، جدایی‌ها و شکل‌گیری دو جامعه | 1,290 |
+| 9 | contemporary-mahdism | اندیشه مهدوی در دوران معاصر: از مشروطه تا امروز | 968 |
+
+Lessons 5–8 are the mandatory core and were written first. Lessons 1–4 and 9 are shorter than the 1,000–1,800
+word target because the evidence opened for them supported less detail; they were not padded.
+
+## Sources actually opened and read in this session
+- Iranica, `SHAYKHISM` (Denis Hermann, 2017) — read in full.
+- Iranica, `AḤSĀʾĪ, SHAIKH AḤMAD` (Denis M. MacEoin) — read in full.
+- Iranica, `BABISM i. The Babi movement` (MacEoin) — read in full.
+- Iranica, `BABISM ii. Babi executions and uprisings` (MacEoin) — read in full.
+- Iranica, `AZALI BABISM` (MacEoin) — read in full.
+- Iranica, `BAHAISM i. The Faith` (Juan R. I. Cole) — read in full.
+- Iranica, `ISLAM IN IRAN v. MESSIANIC ISLAM IN IRAN` — read in full.
+- Iranica, `SARBEDĀRS` (Denise Aigle, 2015) — read in full.
+- Iranica, `HORUFISM` (Hamid Algar) — indexed text read; the page itself was not opened.
+- Shahzad Bashir, *Messianic Hopes and Mystical Visions* — only the publisher description and related abstract
+  were read, so the record is marked `needs_verification`.
+
+Reused without re-opening (verified in C1): `iranica-iran-shiism-safavids`, `iranica-nader-shah`,
+`iranica-zand`, `iranica-constitutional-revolution`, `britannica-iranian-revolution`, `iranica-mahdi-concept`.
+Ten new source records were added; the project now holds 68.
+
+## How the hard parts were handled
+- **Shaykhism to Babism.** Lesson 6 explains the death of Rashti without a clear successor, the Kufa retreat of
+  February 1844, the 22 May 1844 declaration, the Letters of the Living, and why some Shaykhis accepted and others
+  rejected the claim. It states that the Bab's personal link to Shaykhism was brief and that scholars (Amanat,
+  Smith, as quoted in Iranica) put his debt to Ahsa'i and Rashti at most as limited. Lesson 7 separates the three
+  stages of the Bab's claims (1844 gate; 1848 Imam in person and abrogation; later independent theophany and the
+  Bayan).
+- **Shaykhi branches.** Lesson 5 keeps the Kermani, Tabrizi and Hamadani branches apart, states that the Tabrizis
+  rejected the fourth pillar as a Kermani innovation, and reports that Kermani Shaykhis wrote thirteen refutations
+  of the Bab while Tabrizi Shaykhis issued the death sentence against him. "Shaykhism prepared Babism" is presented
+  as a later polemical reading, not as an established fact.
+- **Rukn Rabi'.** Explained in three layers: the Kermani classification of the principles of religion, the hidden
+  hierarchy, and the later Babi and Baha'i readings, which are explicitly marked as later interpretations.
+- **Babi, Azali and Baha'i narratives.** Lesson 8 names the source type for each account (Baha'i community
+  histories such as Nabil's narrative and Shoghi Effendi; Azali writings; Qajar chronicles such as *Nasekh
+  al-tawarikh*; academic work by MacEoin, Cole and Smith) and does not merge them. The three communities stay
+  historically distinct, and the 1863 private declaration, the 1866 public claim and the gradual formation of the
+  Baha'i community in the late 1860s are kept apart.
+- **Modern period.** Lesson 9 does not link any present-day event to signs of the appearance. It separates four
+  levels (theological belief, popular expectation, organised movement, political use), reports the "Imam" title and
+  the Hojjatiya society as attributed positions, and gives no prediction.
+
+## `needs_verification` items added in C2
+
+| Page / slug | Lesson | Heading | Claim | Missing evidence |
+| --- | --- | --- | --- | --- |
+| mahdism-iran/ilkhanid-timurid-movements | 2 | نوربخشیه: صوفی‌ای که خود را مهدی خواند | نوربخش حدود ۱۳۹۲ در قائن زاده شد، خود را مهدی خواند، شاهرخ او را زندانی کرد و در ۱۴۶۴ در ری درگذشت. | متن کامل کتاب بشیر یا مدخل ایرانیکا درباره نوربخشیه؛ مدخل ایرانیکا ۴۰۳ داد و فقط توضیح ناشر و چکیده دیده شد. |
+| mahdism-iran/ilkhanid-timurid-movements | 2 | مشعشعیان: دولتی در خوزستان | مشعشعیان در سده ۹ ق دولتی محلی در خوزستان ساختند و در شمار جریان‌های آخرالزمانی این دوره بودند. | یک منبع بازشده درباره بنیان‌گذار، تاریخ‌ها و ادعاهای این جریان؛ درس آگاهانه در همین اندازه ایستاده است. |
+| mahdism-iran/safavid-origins-and-mahdist-claims | 3 | دوره شاه طهماسب و گسترش تشیع | در دوره شاه طهماسب بخش بزرگی از زیدیان گیلان و مازندران به تشیع دوازده‌امامی گرویدند و قدرت قزلباش کاهش یافت. | مدخل ایرانیکا `IRAN ix/2.3` در این نشست باز نشد؛ ادعا بر پایه همان مقاله است که در C1 خوانده شد. |
+| mahdism-iran/contemporary-mahdism | 9 | دو گونه نوشتن درباره مهدویت | کتاب «مسیانیسم اسلامی» ساشادینا (۱۹۸۱) و پژوهش‌های امیرمعزی درباره امامت و غیبت از نمونه‌های پژوهش دانشگاهی‌اند. | خود کتاب‌ها باز نشدند؛ تنها کتاب‌شناسی ایرانیکا دیده شد. |
+
+Still open from earlier sessions: the Qajar seminary economy, the political atmosphere of 1941–1953, Iranian
+newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma's death.
+
+## Glossary terms that are missing (not created in C2)
+شیخیه، شیخیه کرمانی، شیخیه تبریزی، رکن رابع، حروفیه، نوربخشیه، مشعشعیان، سربداران، نقطه‌ویه، بابیه، حروف حی،
+بیان، من یظهره‌الله، ازلیه، آیین بهائی، صفویه، قاجاریه، زندیه، افشاریه، مرجعیت، اجتهاد، اخباری، اصولی،
+ظهور، غیبت صغری (موجود است)، انجمن حجتیه. Every lesson uses only glossary ids that already exist.
+
+## Technical changes
+- `src/types/course.ts`: shared `Course` / `CourseLesson` model; `src/types/iranShia.ts` now aliases it, so C1 code
+  is unchanged in behaviour.
+- `src/components/CourseViews.tsx`: `CourseLandingView` and `CourseLessonView`, used by the C2 pages. C1 keeps its
+  own pages, so its rendering is untouched.
+- `src/utils/dataValidation.ts`: `validateIranShia` was generalised into `validateCourse(course, data, label)`,
+  with `validateIranShia` and `validateMahdism` as thin wrappers. Messages now name the course.
+- `scripts/validate-data.ts`: validates both courses and counts the sources of both.
+- `src/utils/mahdismIran.test.ts`: six tests for order, cross-references, glossary ids and lookup.
+- `src/pages/MahdismIranPage.tsx`, `src/pages/MahdismIranLessonPage.tsx`, routes in `src/App.tsx`,
+  `src/pages/LearnPage.tsx` card, `src/components/Footer.tsx` link.
+- `scripts/mahdism-iran-check.mjs`: headless check of the C2 pages at 1280 px and 390 px.
+
+## Tests and browser checks
+- `npm run check`: typecheck clean, ESLint clean, 10 test files / 67 tests pass, data validation passes with the
+  two inherited warnings only (`jafar-al-askari`, `hallaj`), production build succeeds.
+- `scripts/mahdism-iran-check.mjs`: 151/151 checks pass. It covers the landing page, all nine lessons, the table of
+  contents, source links, glossary chips, previous/next links, navigation between lessons, horizontal overflow at
+  1280 px and 390 px, and the absence of internal research statuses in the rendered text.
+- `scripts/iran-shia-check.mjs`: 125/125 checks still pass, so the shared type and validator changes did not
+  regress C1.
+
+## Performance
+- The course lives in its own lazy chunk, like C1; the landing page and lessons are not in the initial bundle.
+  No images were added, downloaded or changed.
+
+## Limitations and next steps
+- Lessons 1–4 and 9 are shorter than the target range. Adding material is possible, but only with new sources;
+  padding was avoided on purpose.
+- The Musha'sha' section and the Nurbakhsh biography need a source that can actually be opened.
+- A 202 AH source for Fatima Ma'suma's death is still missing.
