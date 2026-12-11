@@ -443,6 +443,8 @@ Persian text is original; no passages are reproduced.
 - Preflight: `d9c34c0`, `9b5c111`, `c5fffa1` and the C1 commit `3cdf72e` are all ancestors of `origin/main`.
   C1 was integrated by a regular fast-forward, not by squash-merge. Nothing was recovered from a squash.
 - Working branch: `content/expansion-session-c2`. Nothing was pushed, merged, deployed or run through Wrangler.
+- Commits: `b6cf4a8` (shell + lesson 5), `09f7796` (lesson 6), `ce31636` (lesson 7), `be4123f` (lesson 8),
+  `ae0b2f0` (lessons 1–2), `a2d7560` (lessons 3, 4, 9, browser check, this report).
 
 ## Course
 - Route: `/learn/mahdism-iran` (landing) and `/learn/mahdism-iran/:lessonId` (lessons), lazy-loaded like C1.
