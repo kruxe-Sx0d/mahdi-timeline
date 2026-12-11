@@ -1,6 +1,29 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-09
+Updated: 2026-12-11
+
+## Current status (2026-12-11)
+
+This block describes the repository as it stands now. The session logs below are historical records and
+keep their original wording, including statements such as «not pushed», «not merged» or «not deployed»:
+those sentences describe the moment the session ended, not the current state.
+
+- **C1** («تاریخ تشیع در ایران», 10 lessons) is complete, merged into `main` and live at
+  `/learn/iran-shia`. Lessons at `/learn/iran-shia/:lessonId`.
+- **C2** («تاریخ اندیشه مهدویت در ایران», 9 lessons) is complete, merged into `main` (merge commit
+  `1d7cc9f`) and live at `/learn/mahdism-iran`. Lessons at `/learn/mahdism-iran/:lessonId`.
+- The C2 content correction that followed the merge is commit `605d352` on `main`.
+- The latest known `main` commit before Session D is `605d352`, which was the head of `origin/main` when
+  this session started.
+- The owner pushed `main` and deployed the completed build on 2026-12-11 (Worker `mahdi`, version
+  `c6257a23-fb98-46b5-b1c3-a05829a69c9b`). The live site answered at `https://mahdi.kruxe.workers.dev`.
+- Content counts now: 58 events, 21 people, 8 places, 4 periods, 6 categories, 71 sources, 39 images,
+  19 articles, 30 facts, 70 glossary terms, 7 steps, 10 C1 lessons, 9 C2 lessons.
+- **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
+  conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
+  source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
+  Iranian newspapers published in Istanbul, Cairo and London. Session D closed two of them; see its report
+  at the end of this file.
 
 ## Session A — repository sync, images, timeline expansion (2026-12-09)
 - **Session:** A. **Branch:** `content/expansion-session-a`. **Start commit:** `041c2ba` (fast-forward from `88bcf22`, two commits from the owner).
@@ -572,3 +595,84 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 - Lesson 4 is 967 words and lesson 3 is 993; further growth needs new sources, not padding.
 - The Nurbakhsh biography still needs a source that can actually be opened.
 - A 202 AH source for Fatima Ma'suma's death is still missing.
+
+---
+
+# Session D — stabilization: documentation, C2 glossary, historical verification (2026-12-11)
+
+## Git
+- Starting commit: `605d352`, working tree clean, equal to `origin/main`.
+- Working branch: `maintenance/session-d-stabilization`. No push, no merge, no deploy, no Wrangler command.
+- Final commit: the commit that adds this report.
+
+## Documentation
+- `README.md` rewritten against the actual files: sections for the timeline, reference material, the learning
+  hub and both courses; a statistics table (58 events, 21 people, 8 places, 4 periods, 6 categories,
+  71 sources, 39 images, 19 articles, 30 facts, 70 glossary terms, 7 steps, 10 C1 lessons, 9 C2 lessons);
+  stack, commands, and the static Workers deployment. The old claim that Safavid and contemporary history
+  are out of scope was replaced. The deployment paragraph now says that the address is the Worker name plus
+  the account's `workers.dev` subdomain, and records the observed live address
+  `https://mahdi.kruxe.workers.dev` instead of guessing it.
+- `docs/progress.md`: a new «Current status» block after the title, marking earlier «not pushed / not merged / not
+  deployed» sentences as historical; this Session D report appended.
+- `docs/research.md`: a Session D section with the two sources opened in this session and the limits of what
+  they establish.
+
+## Glossary
+- 50 → **70** terms. New entries: شیخیه (`shaykhiyya`), شیخیه کرمانی (`shaykhiyya-kermani`), شیخیه تبریزی
+  (`shaykhiyya-tabrizi`), رکن رابع (`rukn-rabi`), حروفیه (`hurufiyya`), نوربخشیه (`nurbakhshiyya`),
+  مشعشعیان (`mushashaiyan`), سربداران (`sarbadaran`), بابیه (`babiyya`), حروف حی (`huruf-hayy`), بیان
+  (`bayan`), من یظهره‌الله (`man-yuzhiruhu-allah`), ازلیه (`azaliyya`), آیین بهائی (`bahai-faith`),
+  صفویه (`safavid-dynasty`), قاجاریه (`qajar-dynasty`), مرجعیت (`marjaiyyat`), اجتهاد (`ijtihad`),
+  اخباری (`akhbari`), اصولی (`usuli`).
+- Candidates left out on purpose: زندیه and افشاریه (period names already covered by their lessons),
+  ظهور (covered by `mahdi` and `qaim`), نقطه‌ویه (one passing mention in lesson 2), and انجمن حجتیه (no
+  opened source describes it beyond the single sentence already in lesson 9). غیبت صغری already existed.
+- Each new entry explains the term in plain Persian, gives its period and context, separates groups that are
+  often confused (the three Shaykhi branches, Babism / Azalism / the Baha'i Faith, the four medieval
+  movements), attributes disputed claims (the start of Nurbakhsh's mahdist claim, the later Babi and Baha'i
+  readings of the fourth pillar) and carries at least one source id and one article link.
+- **Bidirectional links:** `GlossaryTerm` gained an optional `relatedLessons: { course, lessonId }[]`
+  (`src/types/content.ts`, with `CourseId` in `src/types/course.ts`). The ids were added to the `terms` array
+  of C1 lessons 5, 6, 7 and 8 and C2 lessons 2–9. `TermCard` renders the back-links from
+  `src/components/RelatedLessonLinks.tsx`, imported lazily so the course chunks are not pulled into the
+  glossary chunk. Labels and hrefs come from the course data, not from duplicated titles.
+- **Validation:** `validateDatasets(data, extraSourceIds, courses)` now rejects duplicate `relatedLessons`
+  entries, unknown course ids, unknown lesson ids, links to a lesson that does not list the term, and — in the
+  other direction — a term that publishes links while leaving out a lesson that uses it. `scripts/validate-data.ts`
+  passes both courses. New file `src/utils/glossaryLinks.test.ts` covers both directions and each failure mode.
+
+## Historical claims investigated
+| Page / slug | Heading | Claim | Evidence checked | Remaining problem | Next evidence needed |
+| --- | --- | --- | --- | --- | --- |
+| mahdism-iran/ilkhanid-timurid-movements | نوربخشیه: صوفی‌ای که خود را مهدی خواند | زادگاه و سال تولد نوربخش، ادعای مهدویت، زندان شاهرخ، درگذشت در ۱۴۶۴ | EI2, NURBAKHSHIYYA (text read in an OCR reproduction) | **Resolved.** Birth at Qa'in 795/1392, the two accounts of the claim, the 826/1423 arrest and the journey to Shahrukh then Bihbahan, and death 869/1464 now follow the entry. The place of death (Ray) and the date of release (1447) were not in any opened source and were removed. | A full copy of Bashir's book for the movement after 1464; not required for the corrected text. |
+| mahdism-iran/safavid-origins-and-mahdist-claims | دوره شاه طهماسب و گسترش تشیع | زیدیان گیلان و مازندران در دوره طهماسب به تشیع گرویدند | Iranica, GĪLĀN v (Kasheff), read in full | **Resolved and narrowed.** The text now reports Khan Ahmad's conversion in 935/1529 and his attempt to force it on Gilan, and drops the Mazandaran claim and the mass-conversion wording. | The unopened IRAN ix/2.3 for a province-wide picture. |
+| iran-shia/early-shia-communities | قم: از مهاجرت اشعریان تا پایگاه امامیه | سال درگذشت فاطمه معصومه ۲۰۱ یا ۲۰۲ ق | Iranica, QOM (from C1) | **Narrowed.** Public text and chronology now give 201 AH only. | A reliable source for 202 AH; none was found. |
+| mahdism-iran/contemporary-mahdism | دو گونه نوشتن درباره مهدویت | ساشادینا و امیرمعزی نمونه پژوهش دانشگاهی‌اند | Iranica bibliography only | **Qualified.** The lesson already frames them as examples named in that bibliography; the books themselves were not examined. | Reading the two books. |
+| qajar-constitutional, pahlavi-revolution | قاجار و مشروطه؛ پهلوی و انقلاب | اقتصاد حوزه قاجار؛ فضای ۱۳۲۰–۱۳۳۲؛ مطبوعات ایرانی در استانبول، قاهره و لندن | No new source opened | **Open.** These remain research notes, not public claims needing urgent repair. | Dedicated sources for each topic. |
+
+## Sources opened in this session
+- Iranica, `GĪLĀN v. History under the Safavids` (Manouchehr Kasheff), read in full; new record `iranica-gilan-v`.
+- Encyclopaedia of Islam (2nd ed.), `NURBAKHSHIYYA`, read in an OCR reproduction; new record `ei2-nurbakhshiyya`.
+- Iranica returned 403 on the Nurbakhshiyya entry and on IRAN ix/2.3, so neither was used as new evidence.
+- Project total: 71 source records (55 verified, 16 needing verification).
+
+## Checks
+- `npm run check`: typecheck, ESLint, **76 tests in 11 files**, data validation, production build — all pass.
+  The only warnings remain the two inherited undated people (`jafar-al-askari`, `hallaj`).
+- `scripts/browser-check.mjs`: **49/49** checks at 1280×900 and 390×844, now reading the glossary total from
+  the data file and adding four checks: a new entry renders, its course link opens the right lesson, the
+  lesson's glossary chip resolves back to the term, and the full list survives the round trip.
+- `scripts/iran-shia-check.mjs`: **125/125**. `scripts/mahdism-iran-check.mjs`: **151/151**.
+- Visual spot-check: one 390 px dark-theme screenshot of `/glossary?q=شیخیه`; the new cards and the lesson
+  chips render in RTL order without overflow.
+- Bundle: entry `index` grew from 686.91 kB (175.72 gzip) to 716.51 kB (182.01 gzip) because the 20 new
+  glossary entries sit in the shared data chunk; `iranShia` (129.06 kB) and `mahdismIran` (130.37 kB) stay in
+  their own lazy chunks and the new `RelatedLessonLinks` chunk keeps the course data off the glossary paint.
+
+## Remaining work
+- Lesson 3 (993 words) and lesson 4 (967) stay slightly under 1,000; more growth needs new sources.
+- The four open research items in the status block (Qajar seminary economy, 1941–1953, Iranian newspapers
+  abroad, a 202 AH source) are unchanged.
+- Glossary-to-lesson links exist only for terms that are actually taught in a lesson; the 50 older terms keep
+  their article links and were not retrofitted.

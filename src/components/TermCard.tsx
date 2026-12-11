@@ -1,7 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router'
 
 import type { GlossaryTerm } from '../types/content'
 import { articleById, termById } from '../data/index'
+
+/** Lazy so the course lesson data stays out of the glossary chunk. */
+const RelatedLessonLinks = lazy(() => import('./RelatedLessonLinks'))
 
 export function TermCard({ term }: { term: GlossaryTerm }) {
   return (
@@ -34,6 +38,12 @@ export function TermCard({ term }: { term: GlossaryTerm }) {
             )
           })}
         </div>
+      )}
+
+      {term.relatedLessons && term.relatedLessons.length > 0 && (
+        <Suspense fallback={null}>
+          <RelatedLessonLinks links={term.relatedLessons} />
+        </Suspense>
       )}
 
       {term.relatedArticles.length > 0 && (

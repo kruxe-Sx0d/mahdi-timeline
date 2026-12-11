@@ -16,7 +16,10 @@ const courseSourceIds = [
   ...iranShiaCourse.lessons.flatMap((lesson) => lesson.sources),
   ...mahdismIranCourse.lessons.flatMap((lesson) => lesson.sources),
 ]
-const { errors, warnings } = validateDatasets(datasets, courseSourceIds)
+const { errors, warnings } = validateDatasets(datasets, courseSourceIds, [
+  iranShiaCourse,
+  mahdismIranCourse,
+])
 const stepResult = validateSteps(steps, datasets)
 errors.push(...stepResult.errors)
 warnings.push(...stepResult.warnings)

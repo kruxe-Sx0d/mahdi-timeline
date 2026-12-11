@@ -960,5 +960,571 @@
       "iranica-deputies",
       "iranica-gayba"
     ]
+  },
+  {
+    "id": "shaykhiyya",
+    "term": "شیخیه",
+    "englishTerm": "Shaykhism",
+    "definition": "مکتبی در تشیع دوازده‌امامی که در سده نوزدهم از آموزش‌های شیخ احمد احسایی و شاگردش سید کاظم رشتی پدید آمد.",
+    "historicalContext": "پیروان این مکتب خود را در چارچوب امامیه می‌دانستند. بحث اصلی بر سر تفسیر معاد، علم خدا و جایگاه امامان بود. این مکتب پس از مرگ رشتی در ۱۸۴۴ میلادی به شاخه‌های کرمانی، تبریزی و همدانی تقسیم شد. این شاخه‌ها را نباید یکی دانست؛ در آموزه رکن رابع و در نسبت با بابیه با هم اختلاف داشتند.",
+    "relatedTerms": [
+      "shaykhiyya-kermani",
+      "shaykhiyya-tabrizi",
+      "rukn-rabi"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism",
+      "iranica-ahsai"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "from-shaykhism-to-babism"
+      }
+    ]
+  },
+  {
+    "id": "shaykhiyya-kermani",
+    "term": "شیخیه کرمانی",
+    "englishTerm": "Kermani Shaykhism",
+    "definition": "شاخه‌ای از شیخیه که محمدکریم‌خان کرمانی، از خاندان قاجار، در کرمان بنیان گذاشت و مدرسه ابراهیمیه را مرکز آن کرد.",
+    "historicalContext": "این شاخه آموزه رکن رابع را در آموزش خود جای داد و آن را راه شناخت امام زمان دانست. عالمان این شاخه از سرسخت‌ترین مخالفان بابیه بودند و ردیه‌های متعددی بر باب و جنبش او نوشتند. شاخه تبریزی این آموزه‌ها را نوآوری کرمانی می‌دانست، نه آموزه شیخ احمد احسایی.",
+    "relatedTerms": [
+      "shaykhiyya",
+      "shaykhiyya-tabrizi",
+      "rukn-rabi"
+    ],
+    "relatedArticles": [
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "from-shaykhism-to-babism"
+      }
+    ]
+  },
+  {
+    "id": "shaykhiyya-tabrizi",
+    "term": "شیخیه تبریزی",
+    "englishTerm": "Tabrizi Shaykhism",
+    "definition": "شاخه‌ای از شیخیه در تبریز که به مکتب اصولی نزدیک‌تر بود و اجتهاد را به‌طور محدود می‌پذیرفت.",
+    "historicalContext": "این شاخه رکن رابع را نوآوری محمدکریم‌خان کرمانی دانست و آن را جزء آموزه‌های شیخ احمد احسایی نشمرد. عالمان شیخی تبریز در نیمه سده نوزدهم حکم قتل باب را صادر کردند. این اختلاف نشان می‌دهد که شیخیه یک سازمان یکدست نبود.",
+    "relatedTerms": [
+      "shaykhiyya",
+      "shaykhiyya-kermani",
+      "rukn-rabi"
+    ],
+    "relatedArticles": [
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      }
+    ]
+  },
+  {
+    "id": "rukn-rabi",
+    "term": "رکن رابع",
+    "englishTerm": "Fourth Pillar (rukn-i rabi)",
+    "definition": "«ستون چهارم»؛ اصطلاحی در آموزش شاخه کرمانی شیخیه برای جایگاه راهنمایی که مؤمن را به شناخت امام زمان و یاران پنهان او می‌رساند.",
+    "historicalContext": "در آموزش رایج امامیه اصول دین پنج است. شیخیه کرمانی معاد را از اصول به فروع برد و در برابر آن، رکن رابع را مطرح کرد. همه شیخیه این آموزه را نپذیرفتند؛ شاخه تبریزی آن را نوآوری کرمانی خواند. نویسندگان بابی و بهائی بعدها خوانش تازه‌ای از رکن رابع دادند. این خوانش‌ها را نباید به شیخ احمد احسایی یا سید کاظم رشتی نسبت داد.",
+    "relatedTerms": [
+      "shaykhiyya",
+      "shaykhiyya-kermani",
+      "shaykhiyya-tabrizi"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "from-shaykhism-to-babism"
+      }
+    ]
+  },
+  {
+    "id": "hurufiyya",
+    "term": "حروفیه",
+    "englishTerm": "Hurufiyya",
+    "definition": "جنبشی در سده هشتم قمری که فضل‌الله استرآبادی بنیان گذاشت و آموزه‌های خود را با تفسیر حروف و شماره‌ها بیان می‌کرد.",
+    "historicalContext": "حروفیه کتاب «جاودان‌نامه» را پدید آوردند و آن را در جایگاه متن مقدس نهادند. بنیان‌گذارشان در ۱۳۹۴ میلادی کشته شد و پیروانش پراکنده شدند. این جنبش نمونه‌ای از پیوند تفسیر باطنی، ادعای مهدوی و انتظار بازگشت عیسی در ایران دوره تیموری است.",
+    "relatedTerms": [
+      "nurbakhshiyya",
+      "mushashaiyan"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-horufism",
+      "iranica-messianic-islam"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "ilkhanid-timurid-movements"
+      }
+    ]
+  },
+  {
+    "id": "nurbakhshiyya",
+    "term": "نوربخشیه",
+    "englishTerm": "Nurbakhshiyya",
+    "definition": "طریقتی صوفیانه منشعب از کبرویه که میر سید محمد نوربخش در سده نهم قمری بنیان گذاشت و خود را مهدی خواند.",
+    "historicalContext": "نوربخش در ۷۹۵ قمری، برابر با ۱۳۹۲ میلادی، در قائن زاده شد و در هرات به شاخه‌ای از کبرویه پیوست. استادش اسحاق ختلانی لقب «نوربخش» را به او داد. بر پایه روایت نورالله شوشتری، ختلانی او را مهدی خواند؛ روایت دیگری می‌گوید خود نوربخش این ادعا را آغاز کرد. حرکت مسلحانه آنان در ۸۲۶ قمری سرکوب شد و نوربخش به حضور شاهرخ فرستاده و سپس زندانی شد. او در ۸۶۹ قمری، برابر با ۱۴۶۴ میلادی، درگذشت و جنبشش پس از او در ایران، آناتولی و کشمیر گسترش یافت.",
+    "relatedTerms": [
+      "hurufiyya",
+      "mushashaiyan",
+      "sarbadaran"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "ei2-nurbakhshiyya",
+      "bashir-nurbakhshi"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "ilkhanid-timurid-movements"
+      }
+    ]
+  },
+  {
+    "id": "mushashaiyan",
+    "term": "مشعشعیان",
+    "englishTerm": "Musha'sha'",
+    "definition": "خاندان و دولت محلی در خوزستان که محمد بن فلاح بنیان گذاشت و خود را مهدی خواند.",
+    "historicalContext": "محمد بن فلاح حدود ۱۴۰۰ میلادی در واسط زاده شد و در حله درس خواند. نسب خود را به امام هفتم می‌رساند. در ۱۴۳۶ تا ۱۴۳۷ خود را مهدی خواند، در فوریه ۱۴۴۱ هویزه را گرفت و کتاب «کلام المهدی» را نوشت. او در ۱۴۶۱ درگذشت و پسرش علی جانشین او شد. دولت مشعشعیان تا دوره صفوی در خوزستان دوام آورد.",
+    "relatedTerms": [
+      "nurbakhshiyya",
+      "hurufiyya"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "britannica-mushasha"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "ilkhanid-timurid-movements"
+      }
+    ]
+  },
+  {
+    "id": "sarbadaran",
+    "term": "سربداران",
+    "englishTerm": "Sarbadars",
+    "definition": "جنبشی در خراسان در سده هشتم قمری که از شورش علیه مالیات‌های سنگین ایلخانی آغاز شد و دولتی محلی ساخت.",
+    "historicalContext": "رهبری این جنبش بیشتر در دست پهلوانان و زمین‌داران بود. شیخ حسن جوری اندیشه‌های شیعی را در آن گسترد. رنگ مهدوی سربداران در دوره‌های مختلف تغییر کرد؛ به همین دلیل، سخن گفتن از آن به‌عنوان جنبشی یکدست مهدوی دقیق نیست. دولت آنان در ۱۳۸۱ میلادی با پیوستن آخرین رهبرش به تیمور پایان یافت.",
+    "relatedTerms": [
+      "nurbakhshiyya",
+      "hurufiyya",
+      "mushashaiyan"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-sarbedars"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "ilkhanid-timurid-movements"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "seljuq-mongol"
+      }
+    ]
+  },
+  {
+    "id": "babiyya",
+    "term": "بابیه",
+    "englishTerm": "Babism",
+    "definition": "جنبشی که از ۱۸۴۴ میلادی با ادعاهای سید علی محمد شیرازی، معروف به باب، در ایران شکل گرفت.",
+    "historicalContext": "باب در سه مرحله ادعا کرد: نخست در ۱۸۴۴ خود را باب، یعنی دروازه امام دوازدهم خواند؛ سپس در ۱۸۴۸ ادعای امامت در شخص خود کرد و شریعت پیشین را لغو کرد؛ در پایان، خود را مظهر امری مستقل خواند و کتاب بیان را نوشت. او در ۱۸۵۰ اعدام شد. پس از او میرزا یحیی صبح ازل و میرزا حسینعلی بهاءالله رهبری جنبش را ادامه دادند و در دهه ۱۸۶۰ دو جامعه ازلی و بهائی از هم جدا شدند.",
+    "relatedTerms": [
+      "huruf-hayy",
+      "bayan",
+      "azaliyya",
+      "bahai-faith"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought",
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-babism-i",
+      "iranica-babism-ii"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "bab-claims-and-babi-movement"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "babism-to-bahaism"
+      }
+    ]
+  },
+  {
+    "id": "huruf-hayy",
+    "term": "حروف حی",
+    "englishTerm": "Letters of the Living",
+    "definition": "«حروف زنده»؛ عنوان هجده تن از نخستین پیروان باب که در ۱۸۴۴ به او ایمان آوردند.",
+    "historicalContext": "این عنوان از واژه «حی» به معنای زنده گرفته شده است. یک تن از این هجده تن خود باب بود و هفده تن دیگر نخستین مؤمنان. در میان آنان طاهره قرةالعین نیز بود. این گروه هسته سازمان جنبش بابی شد و پس از کشته شدن یا پراکنده شدن اعضای آن، رهبری جنبش به دست گروهی دیگر افتاد.",
+    "relatedTerms": [
+      "babiyya",
+      "bayan"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-babism-i"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "from-shaykhism-to-babism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "bab-claims-and-babi-movement"
+      }
+    ]
+  },
+  {
+    "id": "bayan",
+    "term": "بیان",
+    "englishTerm": "Bayan",
+    "definition": "نام کتابی که باب نوشت و در جنبش بابی در جایگاه شریعت تازه شناخته شد.",
+    "historicalContext": "بیان در دو نسخه فارسی و عربی نوشته شد و احکام و مقررات تازه‌ای داشت. باب آن را نشانه آغاز شریعتی نو دانست. پس از او، ازلیان و بهائیان هر دو به بیان ارجاع دادند، اما فهم یکسانی از آن نداشتند. برای همین، سخن درباره معنای بیان باید همراه با نام گروه یا نویسنده‌ای باشد که آن را می‌گوید.",
+    "relatedTerms": [
+      "babiyya",
+      "huruf-hayy",
+      "man-yuzhiruhu-allah"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-babism-i",
+      "iranica-azali-babism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "from-shaykhism-to-babism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "bab-claims-and-babi-movement"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "babism-to-bahaism"
+      }
+    ]
+  },
+  {
+    "id": "man-yuzhiruhu-allah",
+    "term": "من یظهره‌الله",
+    "englishTerm": "Man yuzhiruhu Allah",
+    "definition": "«کسی که خدا او را آشکار می‌کند»؛ عنوانی که در آثار باب به موعود آینده اشاره دارد.",
+    "historicalContext": "باب در نوشته‌های خود از آمدن کسی پس از خود سخن گفت. بهائیان بهاءالله را مصداق این عنوان دانستند. ازلیان این ادعا را نپذیرفتند و در انتظار ماندند. زیرا این عنوان در دو جامعه یکسان تفسیر نمی‌شود، هر جمله درباره آن باید به گروه یا نویسنده‌ای نسبت داده شود که آن را می‌گوید.",
+    "relatedTerms": [
+      "babiyya",
+      "bayan",
+      "bahai-faith",
+      "azaliyya"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-bahaism-i",
+      "iranica-azali-babism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "babism-to-bahaism"
+      }
+    ]
+  },
+  {
+    "id": "azaliyya",
+    "term": "ازلیه",
+    "englishTerm": "Azalis",
+    "definition": "بخشی از جامعه بابی که میرزا یحیی صبح ازل را جانشین باب دانستند.",
+    "historicalContext": "پس از ادعای علنی بهاءالله در دهه ۱۸۶۰، پیروان او جدا شدند و ازلیان در اقلیت ماندند. بیشتر آنان در ایران و در قبرس، تبعیدگاه صبح ازل، زندگی کردند. جامعه ازلی امروز کوچک است و تاریخ آن بیشتر از راه نوشته‌های بابی و پژوهش‌های دانشگاهی شناخته می‌شود.",
+    "relatedTerms": [
+      "babiyya",
+      "bahai-faith",
+      "man-yuzhiruhu-allah"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-azali-babism",
+      "iranica-babism-ii"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "babism-to-bahaism"
+      }
+    ]
+  },
+  {
+    "id": "bahai-faith",
+    "term": "آیین بهائی",
+    "englishTerm": "Baha'i Faith",
+    "definition": "دینی که میرزا حسینعلی بهاءالله در سده نوزدهم بنیان گذاشت و از جامعه بابی جدا شد.",
+    "historicalContext": "بهائیان بهاءالله را مظهر امر الهی برای این دوره می‌دانند. این آیین از دهه ۱۸۶۰ در ایران و سرزمین‌های عثمانی شکل گرفت و بعدها در کشورهای دیگر گسترش یافت. آیین بهائی دینی مستقل است، نه نام تازه‌ای برای بابیه. جامعه بهائی و جامعه ازلی از یک ریشه تاریخی برخاسته‌اند، اما دو جامعه جدا با سازمان و آموزه‌های متفاوت‌اند.",
+    "relatedTerms": [
+      "babiyya",
+      "azaliyya",
+      "man-yuzhiruhu-allah"
+    ],
+    "relatedArticles": [
+      "mahdi-in-islamic-thought"
+    ],
+    "sourceIds": [
+      "iranica-bahaism-i"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "babism-to-bahaism"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "contemporary-mahdism"
+      }
+    ]
+  },
+  {
+    "id": "safavid-dynasty",
+    "term": "صفویه",
+    "englishTerm": "Safavids",
+    "definition": "دودمانی که از ۱۵۰۱ تا ۱۷۲۲ میلادی بر ایران حکومت کرد و تشیع دوازده‌امامی را دین رسمی کشور ساخت.",
+    "historicalContext": "صفویان از طریقت صوفی اردبیل برخاستند. در آغاز جنبش، ادعاهای مهدوی و غالیانه در آن نیرومند بود. سپس دولت بر فقه امامیه و نهاد عالمان تکیه کرد و ادعاهای آغازین را کنار گذاشت. همین دگرگونی، زمینه بحث‌های بعدی درباره اختیار عالمان در دوره غیبت شد.",
+    "relatedTerms": [
+      "qajar-dynasty",
+      "imamiyya",
+      "twelver"
+    ],
+    "relatedArticles": [
+      "islam-to-twelver-shia"
+    ],
+    "sourceIds": [
+      "britannica-safavid",
+      "iranica-iran-shiism-safavids"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "safavid-origins-and-mahdist-claims"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "safavid-establishment"
+      }
+    ]
+  },
+  {
+    "id": "qajar-dynasty",
+    "term": "قاجاریه",
+    "englishTerm": "Qajars",
+    "definition": "دودمانی که از ۱۷۹۶ تا ۱۹۲۵ میلادی بر ایران حکومت کرد.",
+    "historicalContext": "دولت قاجار ادعای دینی ویژه‌ای نداشت و در اداره امور دینی به عالمان شهرها تکیه می‌کرد. در این دوره مرجعیت تقلید شکل گرفت و مکتب اصولی بر اخباری چیره شد. جنبش‌های شیخیه، بابیه و مشروطه در همین دوره پدید آمدند.",
+    "relatedTerms": [
+      "safavid-dynasty",
+      "marjaiyyat",
+      "usuli"
+    ],
+    "relatedArticles": [
+      "intizar"
+    ],
+    "sourceIds": [
+      "iranica-constitutional-revolution",
+      "iranica-shaykhism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "qajar-constitutional"
+      }
+    ]
+  },
+  {
+    "id": "marjaiyyat",
+    "term": "مرجعیت",
+    "englishTerm": "Marjaʿiyya",
+    "definition": "جایگاه مرجع تقلید؛ عالی‌ترین مرجع فتوا برای شیعیان در دوره غیبت کبری.",
+    "historicalContext": "این نهاد در دوره قاجار شکل گرفت. با چیرگی اصولیان، مقلدان در شهرها به مجتهد مشخصی رجوع کردند و شبکه‌ای از شاگردان و مقلدان در اصفهان، کربلا و نجف ساخته شد. مرجعیت، پرسش اختیار عالمان در دوره غیبت را از بحث کلامی به نهادی اجتماعی تبدیل کرد.",
+    "relatedTerms": [
+      "usuli",
+      "akhbari",
+      "ijtihad",
+      "niyabat"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-constitutional-revolution",
+      "iranica-gayba"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "late-safavid-to-early-qajar"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "afsharid-zand"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "qajar-constitutional"
+      }
+    ]
+  },
+  {
+    "id": "ijtihad",
+    "term": "اجتهاد",
+    "englishTerm": "Ijtihad",
+    "definition": "کوشش عالم دین برای بیرون‌کشیدن حکم شرعی از قرآن و روایات با روش‌های شناخته‌شده فقهی.",
+    "historicalContext": "اختلاف اصولیان و اخباریان بر سر اعتبار اجتهاد بود. اخباریان تنها روایات امامان را مرجع می‌دانستند و اصولیان اجتهاد را می‌پذیرفتند. با چیرگی اصولیان در سده دوازدهم قمری، جایگاه مجتهد بالا رفت. ایرانیکا می‌گوید چون بسیاری از مسائل زندگی مسلمانان تازه بود، اختیار مجتهد می‌توانست به حوزه سیاست هم برسد.",
+    "relatedTerms": [
+      "usuli",
+      "akhbari",
+      "marjaiyyat"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism",
+      "iranica-constitutional-revolution"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "qajar-constitutional"
+      }
+    ]
+  },
+  {
+    "id": "akhbari",
+    "term": "اخباری",
+    "englishTerm": "Akhbari",
+    "definition": "مکتبی در فقه شیعه که تنها روایات امامان را مرجع حکم می‌داند و اجتهاد عقلی را نمی‌پذیرد.",
+    "historicalContext": "اخباریان در سده یازدهم و دوازدهم قمری نیرومند بودند. ایرانیکا می‌گوید مکتب شیخیه درست در دوره افول این مکتب پیدا شد. با پیروزی اصولیان، راه برای شکل‌گیری مرجعیت تقلید باز شد. نام «اخباری» از واژه «خبر» به معنای روایت گرفته شده است.",
+    "relatedTerms": [
+      "usuli",
+      "ijtihad",
+      "marjaiyyat"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "late-safavid-to-early-qajar"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "qajar-constitutional"
+      }
+    ]
+  },
+  {
+    "id": "usuli",
+    "term": "اصولی",
+    "englishTerm": "Usuli",
+    "definition": "مکتبی در فقه شیعه که اجتهاد را معتبر می‌داند و مجتهد را مرجع استنباط حکم در مسائل تازه می‌شناسد.",
+    "historicalContext": "این مکتب در سده دوازدهم قمری بر اخباریان چیره شد. پیروزی آن، جایگاه مجتهد و سپس نهاد مرجعیت تقلید را ساخت. از آن پس، پرسش «اختیار عالم دین در دوره غیبت تا کجاست؟» به یکی از پرسش‌های اصلی تاریخ سیاسی ایران تبدیل شد.",
+    "relatedTerms": [
+      "akhbari",
+      "ijtihad",
+      "marjaiyyat"
+    ],
+    "relatedArticles": [
+      "why-ghayba-doctrine"
+    ],
+    "sourceIds": [
+      "iranica-shaykhism",
+      "iranica-constitutional-revolution"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "late-safavid-to-early-qajar"
+      },
+      {
+        "course": "mahdism-iran",
+        "lessonId": "qajar-shaykhism"
+      },
+      {
+        "course": "iran-shia",
+        "lessonId": "qajar-constitutional"
+      }
+    ]
   }
 ]

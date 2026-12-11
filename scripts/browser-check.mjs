@@ -3,8 +3,16 @@
  * protocol: real navigation, real DOM events, two viewport widths, two themes.
  * Run with the production preview on 127.0.0.1:5351 and Chrome on port 9222.
  */
+import { readFileSync } from 'node:fs'
+
 const BASE = 'http://127.0.0.1:5351'
 const CDP = 'http://127.0.0.1:9222'
+
+const GLOSSARY_TOTAL = JSON.parse(
+  readFileSync(new URL('../src/data/glossary.json', import.meta.url), 'utf8'),
+).length
+const faDigits = (value) =>
+  String(value).replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)])
 
 const results = []
 const record = (name, ok, detail = '') => {
@@ -91,7 +99,11 @@ await goto('/glossary')
 const totalTerms = await evaluate(
   `document.querySelector('[aria-live="polite"] .numeric')?.textContent || ''`,
 )
-record('glossary page loads with all terms', /۵۰/.test(totalTerms), `page shows ${totalTerms.trim()}`)
+record(
+  'glossary page loads with all terms',
+  totalTerms.includes(faDigits(GLOSSARY_TOTAL)),
+  `page shows ${totalTerms.trim()} (expected ${GLOSSARY_TOTAL})`,
+)
 
 const typeQuery = async (value) => {
   await evaluate(`(() => {
@@ -115,7 +127,11 @@ const filteredCount = Number(
     digits.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))),
   )[0] ?? 'NaN',
 )
-record('glossary full-term search filters', filteredCount > 0 && filteredCount < 50, afterFull)
+record(
+  'glossary full-term search filters',
+  filteredCount > 0 && filteredCount < GLOSSARY_TOTAL,
+  afterFull,
+)
 
 await typeQuery('غیب')
 const afterPartial = await visibleCount()
@@ -127,7 +143,11 @@ record('glossary results render term cards', cardsAfterSearch > 0, `${cardsAfter
 await evaluate(`document.querySelector('[aria-label="پاک کردن جست‌وجو"]')?.click()`)
 await sleep(200)
 const clearedTerms = await evaluate(`document.querySelectorAll('article[id^="term-"]').length`)
-record('glossary clear button restores full list', clearedTerms === 50, `${clearedTerms} cards`)
+record(
+  'glossary clear button restores full list',
+  clearedTerms === GLOSSARY_TOTAL,
+  `${clearedTerms} cards`,
+)
 
 const relatedClicked = await evaluate(`(() => {
   const link = document.querySelector('article[id^="term-"] a[href^="/glossary#term-"]')
@@ -141,6 +161,60 @@ record('glossary related-concept link resolves', Boolean(relatedClicked) && hash
 await evaluate('history.back()')
 await sleep(400)
 record('glossary back navigation works', await evaluate(`location.pathname === '/glossary'`))
+
+// --- Glossary → course lesson cross-links ---------------------------------
+await typeQuery('شیخیه')
+const shaykhiCard = await evaluate(`(() => {
+  const card = document.querySelector('article[id="term-shaykhiyya"]')
+  if (!card) return null
+  const link = card.querySelector('a[href^="/learn/"]')
+  return link ? link.getAttribute('href') : ''
+})()`)
+record(
+  'new glossary entry renders with a course link',
+  typeof shaykhiCard === 'string' && shaykhiCard.startsWith('/learn/mahdism-iran/'),
+  String(shaykhiCard),
+)
+
+const lessonHref = await evaluate(`(() => {
+  const card = document.querySelector('article[id="term-shaykhiyya"]')
+  const link = card?.querySelector('a[href^="/learn/mahdism-iran/"]')
+  if (!link) return null
+  link.click()
+  return link.getAttribute('href')
+})()`)
+await sleep(600)
+const lessonLanding = await evaluate(
+  `({ path: location.pathname, title: document.querySelector('h1')?.textContent.trim() ?? '' })`,
+)
+record(
+  'glossary → lesson link opens the lesson',
+  Boolean(lessonHref) && lessonLanding.path === lessonHref && lessonLanding.title.length > 0,
+  `${lessonLanding.path} — ${lessonLanding.title.slice(0, 40)}`,
+)
+
+const chipTarget = await evaluate(`(() => {
+  const chip = [...document.querySelectorAll('a[href^="/glossary#term-"]')].find(
+    (link) => link.getAttribute('href') === '/glossary#term-shaykhiyya',
+  )
+  if (!chip) return null
+  chip.click()
+  return chip.getAttribute('href')
+})()`)
+await sleep(700)
+const chipResolved = await evaluate(`(() => {
+  const target = document.getElementById('term-shaykhiyya')
+  return Boolean(target) && location.pathname === '/glossary'
+})()`)
+record('lesson → new glossary term link resolves', Boolean(chipTarget) && chipResolved, String(chipTarget))
+
+await evaluate(`document.querySelector('[aria-label="پاک کردن جست‌وجو"]')?.click()`)
+await sleep(200)
+await goto('/glossary')
+record(
+  'glossary total stays complete after cross-link checks',
+  (await evaluate(`document.querySelectorAll('article[id^="term-"]').length`)) === GLOSSARY_TOTAL,
+)
 
 // --- Seven steps -----------------------------------------------------------
 const stepChecks = []
