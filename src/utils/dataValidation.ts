@@ -287,6 +287,40 @@ export function validateDatasets(
     if (event.verificationStatus === 'needs_verification') {
       warnings.push(`${path}: marked needs_verification`)
     }
+    // Event → lesson links live only here. Lesson pages derive the reverse
+    // direction from these entries (see `src/utils/courseLinks.ts`).
+    if (event.relatedLessons !== undefined) {
+      if (!Array.isArray(event.relatedLessons)) {
+        errors.push(`${path}: relatedLessons must be an array`)
+      } else {
+        const seenLessons = new Set<string>()
+        for (const ref of event.relatedLessons) {
+          if (
+            !ref ||
+            typeof ref !== 'object' ||
+            !isNonEmptyString(ref.course) ||
+            !isNonEmptyString(ref.lessonId)
+          ) {
+            errors.push(`${path}: relatedLessons entry needs a course and a lessonId`)
+            continue
+          }
+          const label = `${ref.course}/${ref.lessonId}`
+          if (seenLessons.has(label)) {
+            errors.push(`${path}: duplicate relatedLessons entry "${label}"`)
+          }
+          seenLessons.add(label)
+          if (courses.length === 0) continue
+          const course = courses.find((entry) => entry.id === ref.course)
+          if (!course) {
+            errors.push(`${path}: unknown relatedLessons course "${ref.course}"`)
+            continue
+          }
+          if (!course.lessons.some((entry) => entry.id === ref.lessonId)) {
+            errors.push(`${path}: unknown relatedLessons lesson "${ref.lessonId}" in ${course.id}`)
+          }
+        }
+      }
+    }
   }
 
   for (const article of data.articles as Article[]) {
@@ -612,7 +646,6 @@ export function validateCourse(course: Course, data: Datasets, label: string): V
   }
 
   const termIds = new Set(data.glossary.map((term) => term.id))
-  const eventIds = new Set(data.events.map((event) => event.id))
   const articleIds = new Set(data.articles.map((article) => article.id))
   const sourceIds = new Set(data.sources.map((source) => source.id))
   const lessonIds = new Set<string>()
@@ -703,9 +736,6 @@ export function validateCourse(course: Course, data: Datasets, label: string): V
 
     for (const termId of lesson.terms) {
       if (!termIds.has(termId)) errors.push(`${path}: unknown term "${termId}"`)
-    }
-    for (const eventId of lesson.events) {
-      if (!eventIds.has(eventId)) errors.push(`${path}: unknown event "${eventId}"`)
     }
     for (const articleId of lesson.articles) {
       if (!articleIds.has(articleId)) errors.push(`${path}: unknown article "${articleId}"`)

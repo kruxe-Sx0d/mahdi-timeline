@@ -2,7 +2,8 @@ import { Link } from 'react-router'
 
 import { iranShiaCourse } from '../data/iranShia'
 import { mahdismIranCourse } from '../data/mahdismIran'
-import type { Course } from '../types/course'
+import { courseMeta } from '../lib/courseMeta'
+import type { Course, CourseId } from '../types/course'
 import type { GlossaryLessonRef } from '../types/content'
 
 /**
@@ -10,11 +11,6 @@ import type { GlossaryLessonRef } from '../types/content'
  * chunk, so the glossary page never pulls the lesson text on first paint.
  */
 const courses: Course[] = [iranShiaCourse, mahdismIranCourse]
-
-const basePaths: Record<string, string> = {
-  'iran-shia': '/learn/iran-shia',
-  'mahdism-iran': '/learn/mahdism-iran',
-}
 
 function resolve(ref: GlossaryLessonRef) {
   const course = courses.find((entry) => entry.id === ref.course)
@@ -24,7 +20,7 @@ function resolve(ref: GlossaryLessonRef) {
     courseTitle: course.title,
     lessonTitle: lesson.title,
     order: lesson.order,
-    to: `${basePaths[course.id]}/${lesson.id}`,
+    to: `${courseMeta[course.id as CourseId].basePath}/${lesson.id}`,
   }
 }
 

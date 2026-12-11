@@ -1,4 +1,5 @@
 import type { Confidence, DateReliability } from '../types/common'
+import type { CourseId } from '../types/course'
 import type { HistoricalEvent } from '../types/event'
 
 const ARABIC_DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g
@@ -89,6 +90,10 @@ export interface EventFilters {
   query: string
   period: string
   category: string
+  /** Events that link to a lesson of this course, or to any lesson (`linked`). */
+  course: CourseId | 'linked' | 'all'
+  person: string
+  place: string
   reliability: DateReliability | 'all'
   confidence: Confidence | 'all'
 }
@@ -97,6 +102,9 @@ export const emptyFilters: EventFilters = {
   query: '',
   period: 'all',
   category: 'all',
+  course: 'all',
+  person: 'all',
+  place: 'all',
   reliability: 'all',
   confidence: 'all',
 }
@@ -109,6 +117,16 @@ export function filterEvents(
   return events.filter((event) => {
     if (filters.period !== 'all' && event.period !== filters.period) return false
     if (filters.category !== 'all' && event.category !== filters.category) return false
+    if (filters.course === 'linked' && (event.relatedLessons ?? []).length === 0) return false
+    if (
+      filters.course !== 'all' &&
+      filters.course !== 'linked' &&
+      !(event.relatedLessons ?? []).some((ref) => ref.course === filters.course)
+    ) {
+      return false
+    }
+    if (filters.person !== 'all' && !event.relatedPeople.includes(filters.person)) return false
+    if (filters.place !== 'all' && !event.relatedLocations.includes(filters.place)) return false
     if (filters.reliability !== 'all' && event.dateReliability !== filters.reliability) return false
     if (filters.confidence !== 'all' && event.confidence !== filters.confidence) return false
     if (filters.query.trim() !== '' && !matchesQuery(searchIndex[event.id] ?? '', filters.query)) {
@@ -123,6 +141,9 @@ export function activeFilterCount(filters: EventFilters): number {
   if (filters.query.trim() !== '') count += 1
   if (filters.period !== 'all') count += 1
   if (filters.category !== 'all') count += 1
+  if (filters.course !== 'all') count += 1
+  if (filters.person !== 'all') count += 1
+  if (filters.place !== 'all') count += 1
   if (filters.reliability !== 'all') count += 1
   if (filters.confidence !== 'all') count += 1
   return count

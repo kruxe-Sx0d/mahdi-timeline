@@ -8,6 +8,7 @@ import {
   places,
 } from '../data/index'
 import {
+  activeFilterCount,
   buildSearchIndex,
   emptyFilters,
   filterEvents,
@@ -85,5 +86,38 @@ describe('filterEvents', () => {
       searchIndex,
     )
     expect(results).toEqual([])
+  })
+
+  it('filters by the course that explains the event', () => {
+    const mahdism = filterEvents(chronologicallySortedEvents, filters({ course: 'mahdism-iran' }), searchIndex)
+    const iranShia = filterEvents(chronologicallySortedEvents, filters({ course: 'iran-shia' }), searchIndex)
+    expect(mahdism.map((event) => event.id)).toContain('mukhtar-revolt')
+    expect(mahdism.some((event) => event.id === 'buyid-baghdad')).toBe(false)
+    expect(iranShia.map((event) => event.id)).toContain('buyid-baghdad')
+    expect(mahdism.length + iranShia.length).toBeLessThan(chronologicallySortedEvents.length)
+  })
+
+  it('filters only events that link to any lesson', () => {
+    const linked = filterEvents(chronologicallySortedEvents, filters({ course: 'linked' }), searchIndex)
+    expect(linked).toHaveLength(19)
+    expect(linked.every((event) => (event.relatedLessons ?? []).length > 0)).toBe(true)
+  })
+
+  it('filters by person and by place', () => {
+    const byPerson = filterEvents(
+      chronologicallySortedEvents,
+      filters({ person: 'husayn-ibn-ruh' }),
+      searchIndex,
+    )
+    expect(byPerson.length).toBeGreaterThan(0)
+    expect(byPerson.every((event) => event.relatedPeople.includes('husayn-ibn-ruh'))).toBe(true)
+
+    const byPlace = filterEvents(chronologicallySortedEvents, filters({ place: 'samarra' }), searchIndex)
+    expect(byPlace.length).toBeGreaterThan(0)
+    expect(byPlace.every((event) => event.relatedLocations.includes('samarra'))).toBe(true)
+  })
+
+  it('counts the new filters as active', () => {
+    expect(activeFilterCount(filters({ course: 'iran-shia', person: 'mufid', place: 'baghdad' }))).toBe(3)
   })
 })

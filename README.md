@@ -9,10 +9,12 @@ bibliography, a learning hub of articles, and two complete multi-lesson courses.
 Three parts share one design system and one data folder:
 
 - **Interactive timeline** (`/timeline`): 58 events from early Islamic messianic movements to the modern
-  period, sorted by `dates.sortYear`, grouped by period, with search and filters (period, category, date
-  reliability, historical confidence) synced to the URL. Each event has its own page (`/timeline/:id`) with
-  dual-calendar dates, source alternatives, context, significance, recorded disagreements, and related
-  people, places, articles and sources.
+  period, sorted by `dates.sortYear`, grouped by period, with search and filters (period, category, linked
+  course, person, place, date reliability, historical confidence) synced to the URL. Each event has its own
+  page (`/timeline/:id`) with dual-calendar dates, source alternatives, context, significance, recorded
+  disagreements, and related lessons, people, places, articles, glossary terms and sources. Nineteen events
+  name the course lesson that explains them; every lesson page lists its own related events, derived from the
+  event records.
 - **Reference material**: 21 biographies shown on the timeline and event pages, 30 short sourced facts
   (`/facts`), 70 glossary terms (`/glossary`) and a bibliography grouped into primary, classical, academic and
   encyclopedia works (`/sources`), with links to the events that cite each source.
@@ -48,7 +50,7 @@ Counted from the JSON files in `src/data` on 2026-12-11 (the interface reads the
 | Seven-step reading path | 7 |
 | Course C1 lessons («تاریخ تشیع در ایران») | 10 |
 | Course C2 lessons («تاریخ اندیشه مهدویت در ایران») | 9 |
-| Images | 39 |
+| Images | 42 |
 
 ## Stack
 

@@ -34,6 +34,12 @@
       "iranica-kaysaniya",
       "iranica-gayba",
       "arjomand-crisis"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -70,6 +76,12 @@
       "iranica-gayba",
       "iranica-kaysaniya",
       "sachedina-messianism"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -177,7 +189,13 @@
       "credit": "سید محمود جوادی",
       "license": "CC BY 3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadhimiya,_Baghdad,_Iraq_-_panoramio_(7).jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
+    ]
   },
   {
     "id": "mutawakkil-samarra",
@@ -473,7 +491,21 @@
       "klemm-four-sufara",
       "hussain-occultation"
     ],
-    "featured": true
+    "featured": true,
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
+    ],
+    "image": {
+      "src": "/images/samarra-ghaibat-al-mahdi-1912.webp",
+      "alt": "نمای سردابی در حرم عسکریین سامرا که به «غیبت مهدی» شناخته می‌شود",
+      "caption": "عکس ارنست هرتسفلد از سرداب معروف به غیبت مهدی در سامرا؛ روایت امامیه آغاز غیبت صغری را به این شهر پیوند می‌دهد.",
+      "credit": "Ernst Herzfeld · Smithsonian",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_View_of_Ghaibat_al-Mahdi.jpg"
+    }
   },
   {
     "id": "wikala-network",
@@ -512,6 +544,12 @@
       "iranica-deputies",
       "iranica-gayba",
       "kulayni-kafi"
+    ],
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "early-shia-communities"
+      }
     ]
   },
   {
@@ -617,6 +655,12 @@
       "iranica-deputies",
       "iranica-abu-sahl",
       "iranica-gayba"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -802,7 +846,15 @@
       "iranica-deputies",
       "iranica-gayba",
       "tusi-ghayba"
-    ]
+    ],
+    "image": {
+      "src": "/images/baghdad-traditional-houses-1932.webp",
+      "alt": "خانه‌های سنتی یک محله بغداد، عکس ۱۹۳۲",
+      "caption": "بافت شهری قدیم بغداد در ۱۹۳۲؛ این عکس سند دوره معاصر است و تصویری از رویداد سده چهارم نیست.",
+      "credit": "American Colony Photo Department · Library of Congress",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typical_neighborhood_of_traditional_houses,_Baghdad,_1932.jpg"
+    }
   },
   {
     "id": "samarri-final-letter",
@@ -873,6 +925,12 @@
       "iranica-gayba",
       "iranica-deputies",
       "arjomand-absconditus"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -918,7 +976,13 @@
       "credit": "نامشخص",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abbasid_Koran_folio_from_Egypt.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "early-shia-communities"
+      }
+    ]
   },
   {
     "id": "ibn-qiba-polemics",
@@ -954,6 +1018,12 @@
       "iranica-ebn-qeba",
       "iranica-gayba",
       "iranica-mahdi-concept"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -1061,6 +1131,12 @@
       "iranica-bibliographies",
       "mufid-irshad",
       "mufid-fusul"
+    ],
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "buyid-period"
+      }
     ]
   },
   {
@@ -1093,6 +1169,12 @@
     "sourceIds": [
       "iranica-gayba",
       "iranica-deputies"
+    ],
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "buyid-period"
+      }
     ]
   },
   {
@@ -1136,7 +1218,13 @@
       "credit": "Mohammad Reza Jofar",
       "license": "CC BY 4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wadi-us-Salaam_20150218_18.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "buyid-period"
+      }
+    ]
   },
   {
     "id": "majlesi-bihar",
@@ -1445,6 +1533,12 @@
     "sourceIds": [
       "iranica-gayba",
       "iranica-askari"
+    ],
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
     ]
   },
   {
@@ -1697,7 +1791,13 @@
       "credit": "Classical Numismatic Group; [1]",
       "license": "CC BY-SA 3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gold_dinar_of_Majd_al-Dawla,_the_last_ruler_of_the_Buyid_amirate_of_Ray.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "buyid-period"
+      }
+    ]
   },
   {
     "id": "majlesi-birth",
@@ -1920,7 +2020,13 @@
       "credit": "BroXadal",
       "license": "CC BY-SA 4.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Qarmatians_913_AD.png"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
+    ]
   },
   {
     "id": "fatimid-caliphate",
@@ -1958,7 +2064,13 @@
       "credit": "DrFO.Jr.Tn",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fatimid_dinar_-_Mahdia_-_Tunisia.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "mahdism-iran",
+        "lessonId": "mahdism-and-early-expectations"
+      }
+    ]
   },
   {
     "id": "hallaj-execution",
@@ -2028,7 +2140,15 @@
     "relatedLocations": [],
     "sourceIds": [
       "britannica-qarmatian"
-    ]
+    ],
+    "image": {
+      "src": "/images/mecca-kaaba-pilgrims-1910s.webp",
+      "alt": "زائران در کنار کعبه در مسجد الحرام، عکس اوایل سده بیستم",
+      "caption": "زائران گرد کعبه؛ قرمطیان در ۳۱۷ ق به مکه حمله کردند و حجرالاسود را با خود بردند.",
+      "credit": "National Photo Company Collection · Library of Congress",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palestine,_Moslem_(Muslim)_Pilgrims_at_the_Kaaba,_sacred_shrine_in_holy_city_of_Mecca_LCCN2016821034.jpg"
+    }
   },
   {
     "id": "ashura-baghdad",
@@ -2067,7 +2187,13 @@
       "credit": "Carsten Niebuhr",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husayn_Mosque,_Karbala,_Iraq_1765.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "buyid-period"
+      }
+    ]
   },
   {
     "id": "qadir-manifesto",
@@ -2148,7 +2274,13 @@
       "credit": "Classical Numismatic Group; [1]",
       "license": "CC BY-SA 3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:MuhammadITaparSeljuqCoin.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "seljuq-mongol"
+      }
+    ]
   },
   {
     "id": "mongol-baghdad",
@@ -2187,6 +2319,12 @@
       "credit": "Unknown authorUnknown author",
       "license": "Public domain",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baghdad_1258.jpg"
-    }
+    },
+    "relatedLessons": [
+      {
+        "course": "iran-shia",
+        "lessonId": "seljuq-mongol"
+      }
+    ]
   }
 ]
