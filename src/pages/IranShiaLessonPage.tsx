@@ -3,9 +3,10 @@ import { Link, useParams } from 'react-router'
 
 import { Container } from '../components/Container'
 import { SourceList } from '../components/SourceList'
-import { articleById, eventById, termById } from '../data/index'
+import { articleById, events, termById } from '../data/index'
 import { iranShiaCourse, iranShiaLessonById, sortedIranShiaLessons } from '../data/iranShia'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { eventsForLesson } from '../utils/courseLinks'
 import { formatCount } from '../utils/dateUtils'
 import { NotFound } from './NotFound'
 
@@ -29,9 +30,8 @@ export function IranShiaLessonPage() {
   const articles = lesson.articles
     .map((id) => articleById.get(id))
     .filter((article): article is NonNullable<typeof article> => Boolean(article))
-  const events = lesson.events
-    .map((id) => eventById.get(id))
-    .filter((event): event is NonNullable<typeof event> => Boolean(event))
+  // Derived from the event records: the events carry the only copy of the link.
+  const relatedEvents = eventsForLesson(events, 'iran-shia', lesson.id)
 
   return (
     <Container className="py-8 sm:py-12">
@@ -156,11 +156,15 @@ export function IranShiaLessonPage() {
             </section>
           )}
 
-          {events.length > 0 && (
+          {relatedEvents.length > 0 && (
             <section className="mt-8 border-t border-line pt-6">
               <h2 className="text-lg font-bold text-ink">رویدادهای مرتبط در گاه‌شمار</h2>
+              <p className="mt-1 text-xs text-muted">
+                این رویدادها در همین درس توضیح داده می‌شوند. برای دیدن متن کامل هر رویداد، روی آن
+                بزنید.
+              </p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {events.map((event) => (
+                {relatedEvents.map((event) => (
                   <li key={event.id}>
                     <Link
                       to={`/timeline/${event.id}`}

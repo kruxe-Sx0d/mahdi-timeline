@@ -544,5 +544,47 @@
     "date": null,
     "licenseVerified": false,
     "bytes": 249870
+  },
+  {
+    "id": "mecca-kaaba-pilgrims-1910s",
+    "file": "/images/mecca-kaaba-pilgrims-1910s.webp",
+    "title": "Palestine, Moslem (Muslim) Pilgrims at the Kaaba, sacred shrine in holy city of Mecca",
+    "creator": "National Photo Company Collection (Library of Congress)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palestine,_Moslem_(Muslim)_Pilgrims_at_the_Kaaba,_sacred_shrine_in_holy_city_of_Mecca_LCCN2016821034.jpg",
+    "date": "1909-1919",
+    "alt": "زائران در کنار کعبه در مسجد الحرام، عکس اوایل سده بیستم",
+    "caption": "زائران گرد کعبه؛ قرمطیان در ۳۱۷ ق به مکه حمله کردند و حجرالاسود را با خود بردند.",
+    "licenseVerified": true,
+    "bytes": 197776
+  },
+  {
+    "id": "baghdad-traditional-houses-1932",
+    "file": "/images/baghdad-traditional-houses-1932.webp",
+    "title": "Typical neighborhood of traditional houses, Baghdad, 1932",
+    "creator": "American Colony (Jerusalem). Photo Department",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Typical_neighborhood_of_traditional_houses,_Baghdad,_1932.jpg",
+    "date": "1932",
+    "alt": "خانه‌های سنتی یک محله بغداد، عکس ۱۹۳۲",
+    "caption": "بافت شهری قدیم بغداد در ۱۹۳۲؛ این عکس سند دوره معاصر است و تصویری از رویداد سده چهارم نیست.",
+    "licenseVerified": true,
+    "bytes": 167498
+  },
+  {
+    "id": "samarra-ghaibat-al-mahdi-1912",
+    "file": "/images/samarra-ghaibat-al-mahdi-1912.webp",
+    "title": "Excavation of Samarra (Iraq): Shiite Shrine Complex: View of Ghaibat al-Mahdi",
+    "creator": "Ernst Herzfeld",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_View_of_Ghaibat_al-Mahdi.jpg",
+    "date": "1911-1913",
+    "alt": "نمای سردابی در حرم عسکریین سامرا که به «غیبت مهدی» شناخته می‌شود",
+    "caption": "عکس ارنست هرتسفلد از سرداب معروف به غیبت مهدی در سامرا؛ روایت امامیه آغاز غیبت صغری را به این شهر پیوند می‌دهد.",
+    "licenseVerified": true,
+    "bytes": 127526
   }
 ]

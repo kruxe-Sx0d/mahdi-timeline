@@ -30,7 +30,6 @@ export interface CourseLesson {
   chronology: CourseChronologyEntry[]
   takeaways: string[]
   terms: string[]
-  events: string[]
   articles: string[]
   sources: string[]
 }

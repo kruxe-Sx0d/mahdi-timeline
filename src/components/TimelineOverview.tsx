@@ -2,11 +2,19 @@ import { useMemo } from 'react'
 import { Link } from 'react-router'
 
 import { chronologicallySortedEvents, sortedPeriods } from '../data/index'
+import { courseIds, courseMeta } from '../lib/courseMeta'
+import { eventsWithLessonLinks, lessonRefCount } from '../utils/courseLinks'
 import { formatCount, toPersianDigits } from '../utils/dateUtils'
 
 /** One tint per era, reused by the ribbon above the cards. */
 const eraColors = ['var(--chart-2)', 'var(--chart-1)', 'var(--chart-3)', 'var(--chart-5)']
 const eraNumerals = ['۱', '۲', '۳', '۴']
+
+const steps = [
+  'یک دوره را برگزینید، یا در کادر جست‌وجو نام یک رویداد، شخص یا شهر را بنویسید.',
+  'کارت هر رویداد تاریخ، خلاصه و نشان‌های اعتبار تاریخ را نشان می‌دهد.',
+  'در صفحه هر رویداد، درس‌هایی را می‌بینید که آن را توضیح می‌دهند.',
+]
 
 export function TimelineOverview() {
   const eras = useMemo(
@@ -23,6 +31,7 @@ export function TimelineOverview() {
   const total = eras.reduce((sum, era) => sum + era.count, 0)
   const firstYear = Math.min(...eras.map((era) => era.period.startYear))
   const lastYear = Math.max(...eras.map((era) => era.period.endYear))
+  const linkedEvents = eventsWithLessonLinks(chronologicallySortedEvents).length
 
   return (
     <section aria-labelledby="overview-heading" className="glass rounded-lg p-4 sm:p-5">
@@ -71,20 +80,20 @@ export function TimelineOverview() {
                 {eraNumerals[index] ?? toPersianDigits(index + 1)}
               </span>
 
-              <p className="numeric text-2xs font-medium text-gold-strong">{period.hijriRange}</p>
+              <p className="numeric text-xs font-medium text-gold-strong">{period.hijriRange}</p>
               <h3 className="mt-2 line-clamp-2 min-h-10 text-sm leading-snug font-bold text-ink">
                 {period.title}
               </h3>
-              <p className="mt-1.5 text-2xs text-subtle">{period.gregorianRange}</p>
+              <p className="mt-1.5 text-xs text-subtle">{period.gregorianRange}</p>
 
               {milestone ? (
-                <p className="mt-3 line-clamp-2 text-2xs leading-relaxed text-muted">
+                <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-muted">
                   <span className="text-gold">نقطه عطف: </span>
                   {milestone.title}
                 </p>
               ) : null}
 
-              <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-2xs">
+              <div className="mt-auto flex items-center justify-between gap-2 pt-4 text-xs">
                 <span className="numeric text-ink-2">{formatCount(count)} رویداد</span>
                 <span className="text-accent-strong transition group-hover:text-gold">
                   دیدن رویدادها ←
@@ -94,6 +103,51 @@ export function TimelineOverview() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-5 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+        <div>
+          <h3 className="text-2xs font-medium tracking-[0.12em] text-gold uppercase">
+            چگونه این گاه‌شمار را بخوانیم
+          </h3>
+          <ol className="mt-2 flex flex-col gap-1.5">
+            {steps.map((step, index) => (
+              <li key={step} className="flex gap-2 text-xs leading-relaxed text-muted">
+                <span className="numeric mt-0.5 text-gold-strong">{toPersianDigits(index + 1)}.</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div>
+          <h3 className="text-2xs font-medium tracking-[0.12em] text-gold uppercase">
+            پیوند با درس‌ها
+          </h3>
+          <p className="mt-2 text-xs leading-relaxed text-muted">
+            <span className="numeric text-ink-2">{formatCount(linkedEvents)}</span> رویداد به درس‌های
+            آموزشی پیوند دارد؛ در مجموع{' '}
+            <span className="numeric text-ink-2">{formatCount(lessonRefCount(chronologicallySortedEvents))}</span>{' '}
+            پیوند میان رویداد و درس.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {courseIds.map((id) => (
+              <Link
+                key={id}
+                to={`/timeline?course=${id}`}
+                className="rounded-pill border border-line bg-surface px-2.5 py-1 text-2xs text-muted transition-colors hover:border-accent hover:text-accent-strong"
+              >
+                رویدادهای {courseMeta[id].shortTitle}
+              </Link>
+            ))}
+            <Link
+              to="/learn"
+              className="rounded-pill border border-accent/40 bg-accent-wash px-2.5 py-1 text-2xs text-accent-strong"
+            >
+              رفتن به درس‌ها ←
+            </Link>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

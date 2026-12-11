@@ -17,8 +17,11 @@ those sentences describe the moment the session ended, not the current state.
   this session started.
 - The owner pushed `main` and deployed the completed build on 2026-12-11 (Worker `mahdi`, version
   `c6257a23-fb98-46b5-b1c3-a05829a69c9b`). The live site answered at `https://mahdi.kruxe.workers.dev`.
-- Content counts now: 58 events, 21 people, 8 places, 4 periods, 6 categories, 71 sources, 39 images,
+- Content counts now: 58 events, 21 people, 8 places, 4 periods, 6 categories, 71 sources, 42 images,
   19 articles, 30 facts, 70 glossary terms, 7 steps, 10 C1 lessons, 9 C2 lessons.
+- Session 3A (branch `feature/unified-historical-timeline`) linked 19 timeline events to the course lesson
+  that explains them, added the timeline overview, the course/person/place filters and three public-domain
+  images. Its report, including the full relationship audit, is at the end of this file.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -676,3 +679,115 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
   abroad, a 202 AH source) are unchanged.
 - Glossary-to-lesson links exist only for terms that are actually taught in a lesson; the 50 older terms keep
   their article links and were not retrofitted.
+
+## Session 3A — unified historical timeline (2026-12-11)
+- **Session:** 3A. **Branch:** `feature/unified-historical-timeline`, cut from `origin/main` at `461f352`.
+- **Git:** no push, no merge, no deploy, no Wrangler command. `main` was not touched.
+
+### Timeline architecture
+- `/timeline` stays the only timeline route; all 58 event ids, dates, alternatives, sources, confidence and
+  reliability fields, period and category ids and every `/timeline/:id` URL are unchanged.
+- `TimelineOverview` now carries three things in one compact block: the four-era ribbon and cards, a
+  three-step «چگونه این گاهشمار را بخوانیم» guide, and the lesson counts with links to
+  `/timeline?course=…`. Era cards keep their period links, counts and featured milestone.
+- `Filters` has a primary row (search, period, category) and a collapsed «جستوجوی بیشتر» block (linked
+  course, person, place, date reliability, historical confidence). Every filter still syncs to the URL
+  (`q`, `period`, `category`, `course`, `person`, `place`, `reliability`, `confidence`); unknown values in
+  the URL fall back to «all», as before.
+- `EventCard` adds a «نقطه عطف» marker for existing `featured` events, a «درس مرتبط» badge when the event
+  has lessons, and a lazy 16:9 thumbnail only when the event already had an image (24 of 58 events).
+
+### Event-to-lesson model
+- The relationship lives only on the event, as `relatedLessons?: { course, lessonId }[]` in `events.json`
+  (`EventLessonRef` in `src/types/event.ts`). Nothing is stored on the lesson records.
+- The old `events: string[]` field was removed from `CourseLesson` and from all 19 lesson JSON files; the
+  lesson pages now derive their event list with `eventsForLesson(events, courseId, lessonId)`
+  (`src/utils/courseLinks.ts`). Adding, changing or removing a link on the event updates both directions.
+- `resolveLessonRefs` reads titles and order from the course data, so no lesson title is duplicated. Course
+  paths and short titles come from `src/lib/courseMeta.ts`.
+- `EventLessonCards` is lazy-loaded on the event page, so the course chunks stay out of the timeline bundle.
+- Validation (`validateDatasets`) rejects an unknown course id, an unknown lesson id, a duplicate
+  `course/lessonId` pair and an entry without both fields.
+- Tests: `src/utils/courseLinks.test.ts`, 13 tests (valid resolution, derived reverse list, link removed,
+  link moved, unknown course, unknown lesson, duplicate, empty entry, non-array value, no lesson-side copy,
+  totals, routes). `src/utils/filterEvents.test.ts` gained 4 tests for the course, person and place filters.
+
+### Event detail page
+- New section «این رویداد را بیشتر بشناسید» after «اختلاف منابع و تفسیرها»: lesson cards grouped by course,
+  then glossary chips. It renders only when the event has a lesson link or related terms; people, places,
+  articles and sources keep their own sections below, all conditional.
+
+### Relationships audit (19 links, single source: `events.json`)
+| Event | Connected lesson | Reason |
+|---|---|---|
+| mukhtar-revolt | mahdism-iran / mahdism-and-early-expectations | The lesson names Mukhtar's revolt (685–687) as the first movement whose leadership carried a Mahdist colour. |
+| ibn-hanafiyya-death | mahdism-iran / mahdism-and-early-expectations | The lesson explains that the Kaysaniyya called Ibn al-Hanafiyya the Mahdi and said he was hidden at Mount Radwa. |
+| musa-kazim-death | mahdism-iran / mahdism-and-early-expectations | The lesson says the Waqifiyya stopped the imamate at Musa al-Kazim and awaited his return. |
+| waqifi-revival | mahdism-iran / mahdism-and-early-expectations | The lesson says two groups took up the Waqifi idea when the Imamiyya split after the eleventh imam. |
+| minor-occultation-begins | mahdism-iran / mahdism-and-early-expectations | The lesson gives the minor occultation as 874–941 and explains what changed in 874. |
+| major-occultation-begins | mahdism-iran / mahdism-and-early-expectations | The lesson separates the two occultations and dates the end of organised contact to 941. |
+| qarmatian-insurrection | mahdism-iran / mahdism-and-early-expectations | The lesson describes the Isma'ili and Qarmati phase as one of the three early expectation currents. |
+| fatimid-caliphate | mahdism-iran / mahdism-and-early-expectations | The lesson says the Isma'ili دعوت ended in the Fatimid caliphate in North Africa and Egypt. |
+| abu-sahl-tanbih | mahdism-iran / mahdism-and-early-expectations | The lesson names Abu Sahl al-Nawbakhti as one of the scholars who separated the occultation from apocalyptic expectation. |
+| ibn-qiba-polemics | mahdism-iran / mahdism-and-early-expectations | The same sentence names Ibn Qiba al-Razi beside al-Nawbakhti. |
+| wikala-network | iran-shia / early-shia-communities | The lesson gives Qom's link with the imams and «شبکه وکالت» as the reason the city stayed Imami. |
+| kulayni-kafi | iran-shia / early-shia-communities | The lesson states that about 80 percent of the traditions in al-Kafi were transmitted from Qom scholars. |
+| buyid-baghdad | iran-shia / buyid-period | The lesson narrates Mu'izz al-Dawla's entry into Baghdad in 334 AH and the Buyid takeover. |
+| ashura-baghdad | iran-shia / buyid-period | The lesson dates the first public Ashura procession in Baghdad to 352 AH. |
+| mufid-death | iran-shia / buyid-period | The lesson lists Shaykh al-Mufid among the Baghdad scholars who wrote on imamate and occultation. |
+| murtada-death | iran-shia / buyid-period | The same passage names Sharif al-Murtada. |
+| tusi-ghayba | iran-shia / buyid-period | The same passage names Shaykh al-Tusi and his work on occultation. |
+| seljuq-baghdad | iran-shia / seljuq-mongol | The lesson describes Tughril Beg's entry into Baghdad in 447 AH and the end of Buyid rule. |
+| mongol-baghdad | iran-shia / seljuq-mongol | The lesson narrates the fall of Baghdad in 1258 and the end of the Abbasid caliphate. |
+
+- **Totals:** 19 relationships, 19 events with at least one lesson (9 events link to C1, 10 to C2),
+  spread over 4 distinct lessons: C1 lessons 2, 4 and 5, and C2 lesson 1. 39 events are intentionally left
+  without a lesson link.
+- **Removed in this session** (they were on lesson records and were not supported by the lesson text):
+  `iran-shia/early-shia-communities → askari-surveillance` (the lesson never mentions Samarra, al-Askari or
+  surveillance); `iran-shia/buyid-period → karajaki-kalam` and `→ qadir-manifesto` (neither al-Karajaki nor
+  the Qadir manifesto is named in the lesson).
+- **Considered and not added:** `hallaj-claim` and `hallaj-execution` (no lesson discusses al-Hallaj);
+  `majlesi-bihar` (C1 lesson 6 names Majlesi as a Safavid scholar but does not discuss Bihar al-Anwar);
+  `saduq-kamal`, `nuamani-ghayba`, `ibn-ruh-*`, `samarri-*`, `tawqiat-collections`, `four-deputies-scheme`
+  (the deputy period is only summarised as background in C2 lessons 1 and 6, not taught lesson by lesson);
+  `zanj-revolt`, `qarmatian-mecca`, `qadir-manifesto`, `seat-of-imam` (no lesson text covers them);
+  `fatimid-caliphate → buyid-period` (the Buyid lesson discusses Fatimid rivalry, not the 909 proclamation).
+  C2 lessons 5–8 have no event link because the timeline's 58 events end in 1258 and contain no Shaykhi,
+  Babi or Baha'i event.
+
+### Images
+- Three new files, all **Public domain**, downloaded from the Wikimedia Commons file page, converted with
+  ffmpeg to WebP and stored locally:
+  | File | Subject | Size | Manifest id |
+  |---|---|---|---|
+  | `mecca-kaaba-pilgrims-1910s.webp` | Pilgrims at the Kaaba, Mecca (National Photo Company, Library of Congress, 1909–1919) | 198 KB, 1200 px wide | `mecca-kaaba-pilgrims-1910s` |
+  | `baghdad-traditional-houses-1932.webp` | Traditional houses in a Baghdad quarter (American Colony Photo Department, Library of Congress, 1932) | 167 KB, 1200 px wide | `baghdad-traditional-houses-1932` |
+  | `samarra-ghaibat-al-mahdi-1912.webp` | The cellar known as «غیبت مهدی» in the Askari shrine, Samarra (Ernst Herzfeld, Smithsonian, 1911–1913) | 128 KB, 1400 px wide | `samarra-ghaibat-al-mahdi-1912` |
+- Attached to `qarmatian-mecca`, `ibn-ruh-death` and `minor-occultation-begins`. Each manifest entry records
+  creator, license, source URL, date, Persian alt text and caption, `licenseVerified: true` and byte size.
+  The 1932 Baghdad photograph is captioned as a modern-era document, not as a picture of the event.
+- No existing image, credit, license record or file was changed. Manifest total: 42 files.
+- Images are `loading="lazy"` with fixed 16:9 boxes on cards, so no layout shift and no eager loading.
+
+### Checks
+- `npm run check`: typecheck, ESLint, **92 tests in 12 files**, data validation and build all pass. The only
+  warnings are the two inherited undated people (`jafar-al-askari`, `hallaj`).
+- `scripts/timeline-check.mjs` (new): **30/30** at 1280×900 and 390×844 — overview, period card filtering,
+  URL-synced course filter, all 58 event routes, event → lesson and lesson → event links, people/places/
+  sources sections, lazy images with no broken file, both themes, keyboard focus, labelled icon buttons, no
+  internal status wording, no horizontal overflow, and screenshots.
+- `scripts/browser-check.mjs`: **49/49**. `scripts/iran-shia-check.mjs`: **125/125**.
+  `scripts/mahdism-iran-check.mjs`: **151/151**.
+- Visual spot-check: 1280 px and 390 px screenshots of `/timeline`, plus the «این رویداد را بیشتر بشناسید»
+  section on `/timeline/buyid-baghdad`. The lesson card, the glossary chips and the four era cards render in
+  RTL order without overflow. Era-card metadata was raised from `text-2xs` to `text-xs` after that review.
+- Bundle: entry `index` 723.61 kB (183.90 gzip), `TimelinePage` 18.33 kB, `EventLessonCards` 1.17 kB in its
+  own chunk, `iranShia` 128.84 kB and `mahdismIran` 130.28 kB unchanged in their lazy chunks.
+
+### Remaining work
+- 39 events still have no lesson link; the reasons above are content gaps in the courses, not missing links.
+- A C2 lesson on the deputy (wakala) period would let `tawqiat-collections`, `ibn-ruh-*` and `samarri-*` be
+  linked honestly.
+- The timeline's latest event is 1258, so nothing about Shaykhism, Babism or the contemporary period can be
+  reached from `/timeline` yet; that needs new events, not new links.

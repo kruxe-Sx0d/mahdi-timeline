@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, MapPin, Users } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, MapPin, Users } from 'lucide-react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { Badge, ConfidenceBadge, ReliabilityBadge } from '../components/Badge'
@@ -26,6 +26,9 @@ import {
   reliabilityLabels,
 } from '../utils/dateUtils'
 import { NotFound } from './NotFound'
+
+/** The course chunks load only on event pages that link to a lesson. */
+const EventLessonCards = lazy(() => import('../components/EventLessonCards'))
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -147,6 +150,44 @@ export function EventDetail() {
             </Section>
           )}
 
+          {(event.relatedLessons?.length || relatedTerms.length > 0) && (
+            <section className="mt-10 border-t border-line pt-6">
+              <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
+                <GraduationCap className="size-5 text-accent" aria-hidden />
+                این رویداد را بیشتر بشناسید
+              </h2>
+              {event.relatedLessons && event.relatedLessons.length > 0 ? (
+                <>
+                  <p className="mt-2 max-w-2xl text-sm leading-loose text-muted">
+                    این رویداد در درس‌های زیر توضیح داده می‌شود. برای خواندن زمینه تاریخی و پیامدهای
+                    آن، درس را باز کنید.
+                  </p>
+                  <Suspense
+                    fallback={<p className="mt-3 text-xs text-subtle">درس‌های مرتبط بارگذاری می‌شود…</p>}
+                  >
+                    <EventLessonCards links={event.relatedLessons} />
+                  </Suspense>
+                </>
+              ) : null}
+              {relatedTerms.length > 0 && (
+                <div className="mt-5">
+                  <h3 className="text-xs font-medium text-accent-strong">واژه‌های مرتبط</h3>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {relatedTerms.map((term) => (
+                      <Link
+                        key={term.id}
+                        to={`/glossary#term-${term.id}`}
+                        className="rounded-pill border border-line px-2.5 py-1 text-2xs text-muted transition-colors hover:border-accent/50 hover:text-accent-strong"
+                      >
+                        {term.term}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+
           {relatedPeople.length > 0 && (
             <Section title="افراد مرتبط">
               <div className="mt-1 grid gap-4">
@@ -194,19 +235,6 @@ export function EventDetail() {
                   </li>
                 ))}
               </ul>
-              {relatedTerms.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {relatedTerms.map((term) => (
-                    <Link
-                      key={term.id}
-                      to={`/glossary#term-${term.id}`}
-                      className="rounded-pill border border-line px-2.5 py-1 text-2xs text-muted transition-colors hover:border-accent/50 hover:text-accent-strong"
-                    >
-                      {term.term}
-                    </Link>
-                  ))}
-                </div>
-              )}
             </Section>
           )}
 

@@ -2,9 +2,10 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Compass, Link2 } 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { articleById, eventById, termById } from '../data/index'
+import { articleById, events, termById } from '../data/index'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
-import type { Course, CourseLesson } from '../types/course'
+import type { Course, CourseId, CourseLesson } from '../types/course'
+import { eventsForLesson } from '../utils/courseLinks'
 import { formatCount } from '../utils/dateUtils'
 import { Container } from './Container'
 import { PageHeader } from './PageHeader'
@@ -150,9 +151,8 @@ export function CourseLessonView({ course, lesson, lessons, basePath }: CourseLe
   const articles = lesson.articles
     .map((id) => articleById.get(id))
     .filter((article): article is NonNullable<typeof article> => Boolean(article))
-  const events = lesson.events
-    .map((id) => eventById.get(id))
-    .filter((event): event is NonNullable<typeof event> => Boolean(event))
+  // Derived from the event records: the events carry the only copy of the link.
+  const relatedEvents = eventsForLesson(events, course.id as CourseId, lesson.id)
 
   return (
     <Container className="py-8 sm:py-12">
@@ -277,11 +277,15 @@ export function CourseLessonView({ course, lesson, lessons, basePath }: CourseLe
             </section>
           )}
 
-          {events.length > 0 && (
+          {relatedEvents.length > 0 && (
             <section className="mt-8 border-t border-line pt-6">
               <h2 className="text-lg font-bold text-ink">رویدادهای مرتبط در گاه‌شمار</h2>
+              <p className="mt-1 text-xs text-muted">
+                این رویدادها در همین درس توضیح داده می‌شوند. برای دیدن متن کامل هر رویداد، روی آن
+                بزنید.
+              </p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                {events.map((event) => (
+                {relatedEvents.map((event) => (
                   <li key={event.id}>
                     <Link
                       to={`/timeline/${event.id}`}

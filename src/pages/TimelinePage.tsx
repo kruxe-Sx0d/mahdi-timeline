@@ -12,11 +12,16 @@ import {
   counts,
   people,
   periodById,
+  personById,
+  placeById,
   places,
   sortedPeriods,
 } from '../data/index'
+import { courseIds } from '../lib/courseMeta'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import type { Confidence, DateReliability } from '../types/common'
+import type { CourseId } from '../types/course'
+import { eventsWithLessonLinks } from '../utils/courseLinks'
 import { confidenceLabels, groupEventsByPeriod, isUndated, reliabilityLabels, sortEvents } from '../utils/dateUtils'
 import { buildSearchIndex, filterEvents, type EventFilters } from '../utils/searchUtils'
 
@@ -28,11 +33,20 @@ function sanitizeFilters(searchParams: URLSearchParams): EventFilters {
   const category = searchParams.get('category') ?? 'all'
   const reliability = searchParams.get('reliability') ?? 'all'
   const confidence = searchParams.get('confidence') ?? 'all'
+  const course = searchParams.get('course') ?? 'all'
+  const person = searchParams.get('person') ?? 'all'
+  const place = searchParams.get('place') ?? 'all'
 
   return {
     query: searchParams.get('q') ?? '',
     period: period !== 'all' && periodById.has(period) ? period : 'all',
     category: category !== 'all' && categoryById.has(category) ? category : 'all',
+    course:
+      course === 'linked' || (courseIds as readonly string[]).includes(course)
+        ? (course as CourseId | 'linked')
+        : 'all',
+    person: person !== 'all' && personById.has(person) ? person : 'all',
+    place: place !== 'all' && placeById.has(place) ? place : 'all',
     reliability:
       reliability !== 'all' && reliabilityValues.includes(reliability as DateReliability)
         ? (reliability as DateReliability)
@@ -76,6 +90,9 @@ export function TimelinePage() {
     if (next.query.trim() !== '') params.set('q', next.query)
     if (next.period !== 'all') params.set('period', next.period)
     if (next.category !== 'all') params.set('category', next.category)
+    if (next.course !== 'all') params.set('course', next.course)
+    if (next.person !== 'all') params.set('person', next.person)
+    if (next.place !== 'all') params.set('place', next.place)
     if (next.reliability !== 'all') params.set('reliability', next.reliability)
     if (next.confidence !== 'all') params.set('confidence', next.confidence)
     setSearchParams(params, { replace: true })
@@ -93,10 +110,16 @@ export function TimelinePage() {
           رویدادها به ترتیب زمان
         </h1>
         <p className="mt-4 text-base leading-loose text-muted">
-          <span className="numeric text-ink-2">{counts.events.toLocaleString('fa-IR')}</span> رویداد در{' '}
-          <span className="numeric text-ink-2">{counts.periods.toLocaleString('fa-IR')}</span> دوره تاریخی.
-          ترتیب نمایش بر پایه سال میلادیِ مبنای مرتب‌سازی است و هر رویداد تاریخ هجری و میلادی خود را
-          جداگانه نشان می‌دهد.
+          از سده نخست هجری تا پایان دوره عباسی: <span className="numeric text-ink-2">{counts.events.toLocaleString('fa-IR')}</span>{' '}
+          رویداد در <span className="numeric text-ink-2">{counts.periods.toLocaleString('fa-IR')}</span> دوره
+          تاریخی. این گاه‌شمار داستان شکل‌گیری اندیشه انتظار و تشیع در ایران را در توالی زمانی خود
+          نشان می‌دهد. هر رویداد تاریخ هجری و میلادی خود را جداگانه دارد.
+        </p>
+        <p className="mt-3 text-sm leading-loose text-muted">
+          برای شروع، یک دوره را برگزینید یا از کادر جست‌وجو استفاده کنید.{' '}
+          <span className="numeric text-ink-2">{eventsWithLessonLinks(chronologicallySortedEvents).length.toLocaleString('fa-IR')}</span>{' '}
+          رویداد به درس‌های آموزشی پیوند دارد؛ در هر رویداد می‌بینید کدام درس آن را توضیح می‌دهد، و در هر
+          درس می‌بینید کدام رویدادها به آن مربوط‌اند.
         </p>
       </header>
 
