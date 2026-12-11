@@ -22,6 +22,13 @@ those sentences describe the moment the session ended, not the current state.
 - Session 3A (branch `feature/unified-historical-timeline`) linked 19 timeline events to the course lesson
   that explains them, added the timeline overview, the course/person/place filters and three public-domain
   images. Its report, including the full relationship audit, is at the end of this file.
+- **Session 3A is merged into `main`.** Merge commit `ac5ab69`
+  (`ac5ab691e99fb411b6b77101adb0d5a11928aa24`), made with `--no-ff` from `461f352`; the branch commit is
+  `1c1720f`. Verified with `git merge-base --is-ancestor 1c1720f origin/main` and by comparing trees: the
+  merged tree `659911f134dc7b75253055ac95ee3dc27ef92727` equals the Session 3A branch tree, which is the
+  tree the live Worker build was produced from.
+- Session 3B (historical geography map) starts from `main` after that merge, on branch
+  `feature/historical-geography-map`.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -682,7 +689,13 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 
 ## Session 3A — unified historical timeline (2026-12-11)
 - **Session:** 3A. **Branch:** `feature/unified-historical-timeline`, cut from `origin/main` at `461f352`.
-- **Git:** no push, no merge, no deploy, no Wrangler command. `main` was not touched.
+- **Git (as the session ended):** no push, no merge, no deploy, no Wrangler command. `main` was not touched
+  during the session.
+- **Merge record (added later, same day):** the owner approved the merge, so the branch was merged into
+  `main` with `--no-ff` from `461f352`: merge commit `ac5ab69`, branch commit `1c1720f`. `git merge-base
+  --is-ancestor 1c1720f origin/main` now returns true, and the merged tree
+  `659911f134dc7b75253055ac95ee3dc27ef92727` is identical to the branch tree that the deployed build came
+  from. `npm run check` passed on the merged `main` before it was pushed.
 
 ### Timeline architecture
 - `/timeline` stays the only timeline route; all 58 event ids, dates, alternatives, sources, confidence and
