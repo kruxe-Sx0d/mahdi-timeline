@@ -53,6 +53,9 @@
   --chart-4: #cf8a6d;
   --chart-5: #ab9dd8;
   --chart-6: #a8bd6d;
+  --map-ocean: #06100e;
+  --map-land: #33462f;
+  --map-coast: rgb(206 232 210 / 0.45);
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
     0 1px 0 rgb(255 255 255 / 0.08) inset,
@@ -104,6 +107,9 @@
   --chart-4: #a15234;
   --chart-5: #65519b;
   --chart-6: #5c7231;
+  --map-ocean: #cfe3d7;
+  --map-land: #f8f3e3;
+  --map-coast: rgb(44 92 60 / 0.5);
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
     0 1px 0 rgb(255 255 255 / 0.95) inset,

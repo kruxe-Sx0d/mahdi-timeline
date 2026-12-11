@@ -34,6 +34,8 @@ const SourcesPage = lazy(() =>
   import('./pages/SourcesPage').then((m) => ({ default: m.SourcesPage })),
 )
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
+const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
+
 const TimelinePage = lazy(() =>
   import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })),
 )
@@ -83,6 +85,7 @@ export function App() {
               <Route index element={<Home />} />
               <Route path="timeline" element={<TimelinePage />} />
               <Route path="timeline/:eventId" element={<EventDetail />} />
+              <Route path="map" element={<MapPage />} />
               <Route path="learn" element={<LearnPage />} />
               <Route path="learn/steps/:stepId" element={<StepPage />} />
               <Route path="learn/iran-shia" element={<IranShiaPage />} />

@@ -11,6 +11,7 @@ import type { HistoricalEvent } from '../types/event'
 import type { Course } from '../types/course'
 import type { Step } from '../types/step'
 import type { Person } from '../types/person'
+import type { CoordinatePrecision } from '../types/place'
 import type { Source } from '../types/source'
 import type { Datasets } from '../data/index'
 
@@ -20,6 +21,7 @@ const CONFIDENCES: Confidence[] = ['well-documented', 'traditionally-reported', 
 const VERIFICATIONS: VerificationStatus[] = ['verified', 'needs_verification']
 const SOURCE_TYPES: SourceType[] = ['primary', 'classical', 'academic', 'encyclopedia']
 const ARTICLE_CATEGORIES: ArticleCategory[] = ['foundations', 'background', 'scholarship']
+const COORDINATE_PRECISIONS: CoordinatePrecision[] = ['exact', 'approximate', 'city-center', 'region']
 const CONTENT_LEVELS: ContentLevel[] = ['beginner', 'intermediate', 'advanced']
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -91,6 +93,64 @@ function validateDate(date: HistoricalDate, path: string, ctx: DateContext): voi
     }
     if (date.hijri !== null || date.gregorian !== null) {
       ctx.errors.push(`${where}: unknown precision must not carry a displayed date`)
+    }
+  }
+}
+
+/**
+ * Checks one place coordinate record. `needs_verification` is allowed and is
+ * never an error: such a record simply never becomes a public map marker.
+ */
+function validatePlaceGeography(
+  geography: unknown,
+  path: string,
+  sourceIds: Set<string>,
+  errors: string[],
+): void {
+  if (typeof geography !== 'object' || geography === null) {
+    errors.push(`${path}: must be an object`)
+    return
+  }
+  const record = geography as Record<string, unknown>
+  const latitude = record.latitude
+  const longitude = record.longitude
+  if (typeof latitude !== 'number' || !Number.isFinite(latitude)) {
+    errors.push(`${path}.latitude: must be a finite number`)
+  } else if (latitude < -90 || latitude > 90) {
+    errors.push(`${path}.latitude: ${latitude} is outside -90..90`)
+  }
+  if (typeof longitude !== 'number' || !Number.isFinite(longitude)) {
+    errors.push(`${path}.longitude: must be a finite number`)
+  } else if (longitude < -180 || longitude > 180) {
+    errors.push(`${path}.longitude: ${longitude} is outside -180..180`)
+  }
+  if (!COORDINATE_PRECISIONS.includes(record.precision as CoordinatePrecision)) {
+    errors.push(`${path}.precision: invalid value "${String(record.precision)}"`)
+  }
+  if (!VERIFICATIONS.includes(record.verificationStatus as VerificationStatus)) {
+    errors.push(`${path}.verificationStatus: invalid value "${String(record.verificationStatus)}"`)
+  }
+  if (record.note !== undefined && !isNonEmptyString(record.note)) {
+    errors.push(`${path}.note: must be a non-empty string when present`)
+  }
+  const refs = record.sourceRefs
+  if (!Array.isArray(refs) || refs.length === 0) {
+    errors.push(`${path}: at least one source reference is required`)
+  } else {
+    for (const sourceId of refs) {
+      if (!isNonEmptyString(sourceId)) errors.push(`${path}.sourceRefs: entries must be strings`)
+      else if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
+    }
+  }
+  const coordinateSource = record.coordinateSource
+  if (typeof coordinateSource !== 'object' || coordinateSource === null) {
+    errors.push(`${path}.coordinateSource: required`)
+  } else {
+    const source = coordinateSource as Record<string, unknown>
+    if (!isNonEmptyString(source.name)) errors.push(`${path}.coordinateSource.name: required`)
+    if (!isNonEmptyString(source.url)) errors.push(`${path}.coordinateSource.url: required`)
+    else if (!validateUrl(source.url)) {
+      errors.push(`${path}.coordinateSource.url: malformed url "${source.url}"`)
     }
   }
 }
@@ -207,6 +267,15 @@ export function validateDatasets(
     if (!VERIFICATIONS.includes(place.verificationStatus)) {
       errors.push(`${path}: invalid verificationStatus`)
     }
+    for (const field of ['historicalName', 'modernName'] as const) {
+      const value = place[field]
+      if (value !== undefined && !isNonEmptyString(value)) {
+        errors.push(`${path}: ${field} must be a non-empty string when present`)
+      }
+    }
+    if (place.geography !== undefined) {
+      validatePlaceGeography(place.geography, `${path}.geography`, sourceIds, errors)
+    }
   }
 
   for (const person of data.people as Person[]) {
@@ -273,8 +342,11 @@ export function validateDatasets(
     if (!Array.isArray(event.relatedLocations)) {
       errors.push(`${path}: relatedLocations must be an array`)
     } else {
+      const seenPlaces = new Set<string>()
       for (const placeId of event.relatedLocations) {
         if (!placeIds.has(placeId)) errors.push(`${path}: unknown location "${placeId}"`)
+        if (seenPlaces.has(placeId)) errors.push(`${path}: duplicate location "${placeId}"`)
+        seenPlaces.add(placeId)
       }
     }
     if (!Array.isArray(event.sourceIds) || event.sourceIds.length === 0) {

@@ -5,8 +5,28 @@
     "englishName": "Samarra",
     "description": "شهر نظامی‌ای در شمال بغداد که عباسیان آن را به پایتختی موقت برگزیدند. امام هادی علیه‌السلام و امام عسکری علیه‌السلام سال‌ها در آن زیر نظارت دستگاه خلافت زندگی کردند.",
     "historicalRelevance": "محل امامت دو امام پایانی، محل گزارش تولد امام دوازدهم (عجّل‌الله تعالی فرجه) در سنت امامیه و نقطه آغاز غیبت صغری در روایت شیعی.",
-    "sourceIds": ["iranica-askari", "iranica-deputies"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-deputies"
+    ],
+    "verificationStatus": "verified",
+    "historicalName": "سُرّ من رأی",
+    "modernName": "سامرا، استان صلاحالدین، عراق",
+    "geography": {
+      "latitude": 34.2,
+      "longitude": 43.9,
+      "precision": "city-center",
+      "verificationStatus": "verified",
+      "note": "مرکز شهر امروزی سامرا. حرم عسکریین و محوطه باستانی سامرا در همین محدوده‌اند؛ این نقطه محل دقیق هیچ رویداد واحدی نیست.",
+      "sourceRefs": [
+        "iranica-askari",
+        "iranica-deputies"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Samarra,+Iraq"
+      }
+    }
   },
   {
     "id": "baghdad",
@@ -14,8 +34,30 @@
     "englishName": "Baghdad",
     "description": "پایتخت عباسیان و در سده چهارم و پنجم مرکز کلام و فقه امامیه. کلینی رحمه‌الله سال‌های پایانی عمر را در آن گذراند و نایبان امام غایب در آن می‌زیستند.",
     "historicalRelevance": "مرکز نهاد نیابت، محل فعالیت متکلمانی مانند ابوسهل نوبختی رحمه‌الله، شیخ مفید رحمه‌الله و شریف مرتضی رحمه‌الله و محل درگذشت حسین بن روح رحمه‌الله.",
-    "sourceIds": ["iranica-kolayni", "iranica-deputies", "iranica-gayba"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-kolayni",
+      "iranica-deputies",
+      "iranica-gayba"
+    ],
+    "verificationStatus": "verified",
+    "historicalName": "مدینةالسلام",
+    "modernName": "بغداد، عراق",
+    "geography": {
+      "latitude": 33.3061701,
+      "longitude": 44.3872213,
+      "precision": "city-center",
+      "verificationStatus": "verified",
+      "note": "مرکز بغداد امروزی. بغداد دوره عباسی و محله‌های سده چهارم در همین گستره شهری جای داشتند، اما این نقطه جای دقیق آنها نیست.",
+      "sourceRefs": [
+        "iranica-kolayni",
+        "iranica-deputies",
+        "iranica-gayba"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Baghdad,+Iraq"
+      }
+    }
   },
   {
     "id": "kufa",
@@ -23,8 +65,27 @@
     "englishName": "Kufa",
     "description": "شهر عراقی که در سده نخست اسلامی کانون جنبش‌های علوی و شیعی بود. قیام مختار در آن رخ داد و گروه‌های غالی نیز در آن فعال بودند.",
     "historicalRelevance": "خاستگاه جنبشی که لقب مهدی را در معنای آخرالزمانی به کار برد و یکی از مراکز جامعه امامیه در دوره غیبت.",
-    "sourceIds": ["iranica-kaysaniya", "iranica-askari"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-kaysaniya",
+      "iranica-askari"
+    ],
+    "verificationStatus": "verified",
+    "modernName": "کوفه، استان نجف، عراق",
+    "geography": {
+      "latitude": 32.03444,
+      "longitude": 44.4031125,
+      "precision": "approximate",
+      "verificationStatus": "verified",
+      "note": "کوفه کهن در گستره شهر امروزی کوفه جای دارد و مرکز دقیق آن به‌طور جداگانه تعیین نشد؛ این نقطه نشانگر تقریبی است.",
+      "sourceRefs": [
+        "iranica-kaysaniya",
+        "iranica-askari"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Kufa,+Iraq"
+      }
+    }
   },
   {
     "id": "qom",
@@ -32,8 +93,27 @@
     "englishName": "Qom",
     "description": "شهر ایرانی که از سده دوم و سوم به کانون حدیث و فقه امامیه تبدیل شد. شیخ صدوق رحمه‌الله از خانواده‌ای قمی بود و در همین شهر پرورش یافت.",
     "historicalRelevance": "مرکز جریان حدیثی امامیه و طرف مکاتبه حسین بن روح رحمه‌الله در دوره غیبت صغری.",
-    "sourceIds": ["iranica-ebn-babawayh", "iranica-deputies"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-ebn-babawayh",
+      "iranica-deputies"
+    ],
+    "verificationStatus": "verified",
+    "modernName": "قم، ایران",
+    "geography": {
+      "latitude": 34.6422939,
+      "longitude": 50.8801184,
+      "precision": "city-center",
+      "verificationStatus": "verified",
+      "note": "مرکز شهر امروزی قم؛ محله‌های کهن شهر در همین محدوده بوده‌اند.",
+      "sourceRefs": [
+        "iranica-ebn-babawayh",
+        "iranica-deputies"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Qom,+Iran"
+      }
+    }
   },
   {
     "id": "medina",
@@ -41,8 +121,28 @@
     "englishName": "Medina",
     "description": "شهر پیامبر و خاندان او در حجاز. امام هادی علیه‌السلام و امام عسکری علیه‌السلام در آن زاده شدند و محمد بن حنفیه نیز در آن می‌زیست.",
     "historicalRelevance": "خاستگاه خاندان امامت پیش از انتقال اجباری به سامرا و محل زندگی محمد بن حنفیه در دوره کیسانیه.",
-    "sourceIds": ["iranica-askari", "iranica-kaysaniya"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-askari",
+      "iranica-kaysaniya"
+    ],
+    "verificationStatus": "verified",
+    "historicalName": "یثرب",
+    "modernName": "مدینه، عربستان سعودی",
+    "geography": {
+      "latitude": 24.471153,
+      "longitude": 39.6111216,
+      "precision": "city-center",
+      "verificationStatus": "verified",
+      "note": "مرکز مدینه امروزی؛ خانه‌های خاندان امامت در همین شهر بود، اما این نقطه جای دقیق آنها نیست.",
+      "sourceRefs": [
+        "iranica-askari",
+        "iranica-kaysaniya"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Medina,+Saudi+Arabia"
+      }
+    }
   },
   {
     "id": "ray",
@@ -50,8 +150,29 @@
     "englishName": "Ray",
     "description": "شهر کهن ایرانی در نزدیکی تهران امروزی. کلینی رحمه‌الله از روستای کُلین در نزدیکی آن برخاست و شیخ صدوق رحمه‌الله سال‌های پایانی عمر را در آن گذراند.",
     "historicalRelevance": "مرکز فعالیت متکلمان و محدثان امامیه، از جمله ابن قبه رازی رحمه‌الله و شیخ صدوق رحمه‌الله.",
-    "sourceIds": ["iranica-kolayni", "iranica-ebn-babawayh", "iranica-ebn-qeba"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-kolayni",
+      "iranica-ebn-babawayh",
+      "iranica-ebn-qeba"
+    ],
+    "verificationStatus": "verified",
+    "modernName": "شهر ری، استان تهران، ایران",
+    "geography": {
+      "latitude": 35.5903506,
+      "longitude": 51.436662,
+      "precision": "approximate",
+      "verificationStatus": "verified",
+      "note": "ری کهن در گستره شهر ری امروزی جای داشت؛ مرکز دقیق شهر تاریخی در این پروژه تعیین نشده و این نقطه تقریبی است.",
+      "sourceRefs": [
+        "iranica-kolayni",
+        "iranica-ebn-babawayh",
+        "iranica-ebn-qeba"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Rey,+Iran"
+      }
+    }
   },
   {
     "id": "mount-radwa",
@@ -59,7 +180,9 @@
     "englishName": "Mount Radwa",
     "description": "کوهی در غرب مدینه که در روایات کیسانی محل غیبت محمد بن حنفیه دانسته شده است.",
     "historicalRelevance": "نماد نخستین صورت‌بندی آموزه غیبت در تاریخ اسلام، پیش از شکل‌گیری آموزه امامیه.",
-    "sourceIds": ["iranica-gayba"],
+    "sourceIds": [
+      "iranica-gayba"
+    ],
     "verificationStatus": "verified"
   },
   {
@@ -68,7 +191,24 @@
     "englishName": "Nishapur",
     "description": "شهر خراسان و از مراکز مهم علمی سده چهارم. شیخ صدوق رحمه‌الله در سفر خود به آنجا با شیعیانی روبه‌رو شد که در مسئله غیبت سردرگم بودند.",
     "historicalRelevance": "زمینه نگارش کمال‌الدین به گفته ایرانیکا؛ نشان‌دهنده گستره جغرافیایی بحث غیبت در خراسان.",
-    "sourceIds": ["iranica-ebn-babawayh"],
-    "verificationStatus": "verified"
+    "sourceIds": [
+      "iranica-ebn-babawayh"
+    ],
+    "verificationStatus": "verified",
+    "modernName": "نیشابور، استان خراسان رضوی، ایران",
+    "geography": {
+      "latitude": 36.2105604,
+      "longitude": 58.7922291,
+      "precision": "city-center",
+      "verificationStatus": "verified",
+      "note": "مرکز شهر امروزی نیشابور؛ شهر کهن در گستره دشت نیشابور بود.",
+      "sourceRefs": [
+        "iranica-ebn-babawayh"
+      ],
+      "coordinateSource": {
+        "name": "OpenStreetMap Nominatim (ODbL)",
+        "url": "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Nishapur,+Iran"
+      }
+    }
   }
 ]

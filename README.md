@@ -6,7 +6,7 @@ bibliography, a learning hub of articles, and two complete multi-lesson courses.
 
 ## What the site contains
 
-Three parts share one design system and one data folder:
+Four parts share one design system and one data folder:
 
 - **Interactive timeline** (`/timeline`): 58 events from early Islamic messianic movements to the modern
   period, sorted by `dates.sortYear`, grouped by period, with search and filters (period, category, linked
@@ -15,6 +15,12 @@ Three parts share one design system and one data folder:
   disagreements, and related lessons, people, places, articles, glossary terms and sources. Nineteen events
   name the course lesson that explains them; every lesson page lists its own related events, derived from the
   event records.
+- **Historical map** (`/map`): the 7 places with verified coordinates drawn on a local Natural Earth
+  basemap (land masses and coastlines only, no tiles, no API key, no borders), one marker per place with
+  its event count, and panels that link every place to its events, people and C1/C2 lessons. Search and
+  period, category and place filters live in the URL. One place (کوه رضوی) has no usable location and is
+  listed without a marker. An accessible list of every place and its events works without the map, which is
+  a lazily loaded chunk.
 - **Reference material**: 21 biographies shown on the timeline and event pages, 30 short sourced facts
   (`/facts`), 70 glossary terms (`/glossary`) and a bibliography grouped into primary, classical, academic and
   encyclopedia works (`/sources`), with links to the events that cite each source.
@@ -80,6 +86,8 @@ npm run build && npx vite preview --host 127.0.0.1 --port 5351
 node scripts/browser-check.mjs        # hub, steps, glossary and layout
 node scripts/iran-shia-check.mjs      # C1 landing and lessons
 node scripts/mahdism-iran-check.mjs   # C2 landing and lessons
+node scripts/timeline-check.mjs       # timeline, event pages, lesson links
+node scripts/map-check.mjs            # map, place/event panels, lazy loading, mobile layout
 ```
 
 ## Deployment (Cloudflare Workers Static Assets)

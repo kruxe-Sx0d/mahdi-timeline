@@ -27,8 +27,10 @@ those sentences describe the moment the session ended, not the current state.
   `1c1720f`. Verified with `git merge-base --is-ancestor 1c1720f origin/main` and by comparing trees: the
   merged tree `659911f134dc7b75253055ac95ee3dc27ef92727` equals the Session 3A branch tree, which is the
   tree the live Worker build was produced from.
-- Session 3B (historical geography map) starts from `main` after that merge, on branch
-  `feature/historical-geography-map`.
+- **Session 3B (historical geography map) is built on branch `feature/historical-geography-map`**, from
+  `c0face0`. It adds the `/map` route, a local Natural Earth basemap and geography on 7 of the 8 places
+  (کوه رضوی stays list-only). **The branch is not pushed, not merged and not deployed**, so the live site
+  still has no `/map`; its report is at the end of this file.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -804,3 +806,107 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
   linked honestly.
 - The timeline's latest event is 1258, so nothing about Shaykhism, Babism or the contemporary period can be
   reached from `/timeline` yet; that needs new events, not new links.
+
+## Session 3B — interactive historical geography map (2026-12-11)
+
+- **Session:** 3B. **Branch:** `feature/historical-geography-map`. **Start commit:** `c0face0` (head of
+  `main` after the Session 3A merge). **End commit:** the commit that carries this report.
+- **Scope:** one new route, `/map`, that places the existing events and places on a local map and links
+  each place to its events, people and C1/C2 lessons. No event record was given a coordinate: geography
+  lives only on the place records.
+- **Not pushed, not merged, not deployed.** The branch is local to this repository.
+- **Basemap:** Natural Earth 1:110m land polygons (public domain), clipped to lon 10–75 / lat 8–48,
+  simplified with Douglas–Peucker at 0.08° and rounded to two decimals — 5 rings, 16,837 bytes, shipped as
+  `src/data/geography/region-land.json` with its provenance. The page draws land masses and coastlines only:
+  no tiles, no API key, no backend, no country labels and no borders at all, drawn or claimed. A faint
+  graticule (5° steps) gives scale without implying a political line. The page states this in one sentence.
+- **Coordinates:** OpenStreetMap Nominatim (ODbL), one query per city, recorded in `coordinateSource` with
+  its URL; the historical identification of each site keeps pointing at the existing entries in
+  `sources.json` through `sourceRefs`. Every place carries `precision` and `verificationStatus`, and
+  validation rejects coordinates outside the valid ranges, unknown precisions, missing source references and
+  a non-URL coordinate source.
+
+### Geographical verification
+
+| Place | Coordinates | Precision | Verified | Events | Drawn |
+| --- | --- | --- | --- | --- | --- |
+| بغداد `baghdad` | 33.3061701, 44.3872213 | city-center | yes | 32 | yes |
+| سامرا `samarra` | 34.2, 43.9 | city-center | yes | 18 | yes |
+| کوفه `kufa` | 32.03444, 44.4031125 | approximate | yes | 8 | yes, dashed ring + «موقعیت تقریبی» |
+| قم `qom` | 34.6422939, 50.8801184 | city-center | yes | 5 | yes |
+| ری `ray` | 35.5903506, 51.436662 | approximate | yes | 4 | yes, dashed ring + «موقعیت تقریبی» |
+| مدینه `medina` | 24.471153, 39.6111216 | city-center | yes | 2 | yes |
+| نیشابور `nishapur` | 36.2105604, 58.7922291 | city-center | yes | 1 | yes |
+| کوه رضوی `mount-radwa` | — | — | no | 2 | no, list only |
+
+- **Why کوفه and ری are `approximate`:** Nominatim returns the modern city centre, and the historical site
+  lies inside or beside the modern built area; a city-centre value would overstate the accuracy. Both are
+  drawn with a dashed ring and labelled «موقعیت تقریبی» wherever they appear.
+- **Why کوه رضوی is not drawn:** no usable geography exists. Nominatim answered only with streets in Riyadh
+  and Tehran that are named after the mountain, and no source in the repository fixes a location. The place
+  keeps its two events, appears in the accessible list with them, and is not shown on the map. The public
+  interface never prints a verification status: an undrawn place is simply not on the map, and the reason is
+  kept here and in the data file, not in the UI.
+- **Cap respected:** 8 place records, below the limit of 25. No new place was created; every place already
+  existed and already had events.
+
+### Event-to-place audit
+
+- 58 events, 72 place links, 70 of them to a drawn place: 48 events appear on the map, 8 events name no
+  place at all, and 2 events (`radwa-army`, `radwa-battle`) name only کوه رضوی.
+- Per place: بغداد 32, سامرا 18, کوفه 8, قم 5, ری 4, مدینه 2, کوه رضوی 2, نیشابور 1.
+- The map is built from `event.relatedLocations`, the authoritative direction, and derives the reverse index
+  in `src/data/index.ts`; no event file was edited in this session.
+
+### Interface
+
+- `/map` in `src/App.tsx` is a lazy route. `HistoricalMap` (SVG + projection + basemap JSON) is a second lazy
+  module behind `Suspense`, and a small error boundary (`MapBoundary`) replaces a failed map with a readable
+  message instead of a blank card.
+- Markers are HTML buttons over the SVG, so they are focusable and announced; each one names its place, its
+  event count and the approximate note. One marker per place carries the count, which avoids 70 overlapping
+  dots. Pan, zoom and reset buttons are labelled; the map is keyboard-focusable.
+- Choosing a place opens a panel with its historical and modern names, its coordinates, its events (each
+  linking to `/timeline/:id`) and the lessons that explain them, through the same `EventLessonCards`
+  component the timeline uses. Choosing an event opens an event panel with its date, reliability and a link
+  to its page. Event pages now link back to `/map?place=…`.
+- Filters: search (`q`), period, category and place. All of them live in the URL (`q`, `period`,
+  `category`, `placeFilter`, `place`, `event`), so a filtered map can be shared or reloaded. On phones the
+  three selects fold behind a «فیلترها» button so the map is not pushed below a screenful of controls.
+- The accessible list alternative (`PlacesList`) needs no map: every place, with its events, lessons and a
+  «نمایش روی نقشه» button for the drawn ones. The complete list works even if the map chunk fails to load.
+- Persian RTL, light and dark themes (`--map-ocean`, `--map-land`, `--map-coast` in both), no horizontal
+  overflow at 390 px, and no internal research wording anywhere in the interface.
+
+### Checks
+
+- `npm run check`: typecheck, ESLint, **116 tests in 13 files** (24 of them new, in
+  `src/utils/placeGeo.test.ts`), data validation and build all pass. The only warnings remain the two
+  inherited undated people (`jafar-al-askari`, `hallaj`).
+- `scripts/map-check.mjs` (new): **30/30** at 1280×900 and 390×844 — the map chunk is absent from
+  `/timeline` and requested only on `/map`, the basemap draws, all 7 drawn places become markers, place and
+  event panels work, the event link opens the real event page, the event page links its place back, the
+  approximate note appears, the list shows all 8 places with کوه رضوی kept off the map, period/category/
+  place filters and search work through the URL, the panel never covers the map, both themes define the map
+  colours, markers take focus, no status wording leaks, and neither viewport overflows.
+- `scripts/browser-check.mjs` **49/49**, `scripts/timeline-check.mjs` **30/30**,
+  `scripts/iran-shia-check.mjs` **125/125**, `scripts/mahdism-iran-check.mjs` **151/151**.
+- Bundle: entry `index` 765.31 kB (197.91 gzip); `MapPage` 20.26 kB and `HistoricalMap` 23.50 kB in their
+  own chunks (about 19.7 kB gzip together), plus the 17 kB basemap, all on `/map` only. The entry chunk grew
+  from 723.61 kB because the bundler now folds the previously separate shared `jsx-runtime` chunk
+  (45.56 kB) into it; the map strings (`Natural Earth`, `projectUnit`, `map-ocean`) do not appear in the
+  entry at all, and the browser check confirms the map requests happen only on `/map`.
+- Visual review at 1280×900 and 390×844 found three real problems, all fixed: markers were offset from the
+  coastlines (the SVG was cropping itself with `slice` while markers used container pixels — now the SVG
+  fits the same box and markers use percentages), the land and sea were too close in tone, and the mobile
+  map was buried under four filter controls. Mobile now shows dots only and keeps the name of the chosen
+  place; the list names the rest.
+
+### Remaining work
+
+- The «عصر غیبت» events are still mapped to modern city centres; a historical-spot coordinate for کوفه and
+  ری would allow `precision: "site"` and remove the approximate note.
+- کوه رضوی needs a sourced location before it can be drawn.
+- `askari-surveillance` lists قم among its locations, which the place filter surfaces; the event text is
+  about Samarra. This is inherited data, not a map bug, and needs a content decision.
+- No place page exists; a place is reachable only inside event pages and `/map`.
