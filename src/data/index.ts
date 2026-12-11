@@ -7,6 +7,7 @@ import type { Person } from '../types/person'
 import type { Place } from '../types/place'
 import type { Source } from '../types/source'
 import { sortEvents } from '../utils/dateUtils'
+import { isMappedPlace } from '../utils/geo'
 
 import articlesJson from './articles.json'
 import categoriesJson from './categories.json'
@@ -71,6 +72,9 @@ export const termById = indexById(glossary)
 export const imageById = indexById(images)
 
 export const sortedPeriods = [...periods].sort((a, b) => a.order - b.order)
+/** Places with a verified coordinate; the map draws only these. */
+export const mappedPlacesData = places.filter(isMappedPlace)
+export const unmappedPlacesData = places.filter((place) => !isMappedPlace(place))
 export const chronologicallySortedEvents = sortEvents(events)
 export const sortedArticles = [...articles].sort((a, b) => a.title.localeCompare(b.title, 'fa'))
 export const sortedGlossary = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'fa'))
@@ -111,6 +115,15 @@ export function categoryForEvent(event: HistoricalEvent): Category | undefined {
 
 export function articlesForEvent(eventId: string): Article[] {
   return sortedArticles.filter((article) => article.relatedEvents.includes(eventId))
+}
+
+export function termsForEvent(eventId: string): GlossaryTerm[] {
+  return sortedArticles
+    .filter((article) => article.relatedEvents.includes(eventId))
+    .flatMap((article) => article.relatedTerms)
+    .filter((termId, index, all) => all.indexOf(termId) === index)
+    .map((termId) => termById.get(termId))
+    .filter((term): term is GlossaryTerm => Boolean(term))
 }
 
 export function articlesForPerson(personId: string): Article[] {

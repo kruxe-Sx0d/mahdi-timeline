@@ -211,6 +211,13 @@ export function EventDetail() {
                       </span>
                     </h3>
                     <p className="mt-2 text-xs leading-loose text-muted">{place.historicalRelevance}</p>
+                    <Link
+                      to={`/map?place=${place.id}`}
+                      className="mt-2 inline-flex items-center gap-1.5 text-2xs text-accent-strong underline-offset-4 hover:underline"
+                    >
+                      <MapPin className="size-3.5" aria-hidden />
+                      نمایش این مکان روی نقشه
+                    </Link>
                   </li>
                 ))}
               </ul>

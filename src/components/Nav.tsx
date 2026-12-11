@@ -10,6 +10,7 @@ const links = [
   { to: '/', label: 'خانه', end: true },
   { to: '/learn', label: 'آشنایی', end: false },
   { to: '/timeline', label: 'گاه‌شمار', end: false },
+  { to: '/map', label: 'نقشه', end: false },
   { to: '/facts', label: 'دانستنی‌ها', end: false },
   { to: '/glossary', label: 'واژه‌نامه', end: false },
   { to: '/sources', label: 'منابع', end: false },
