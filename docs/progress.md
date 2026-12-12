@@ -1,8 +1,8 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
-## Current status (2026-12-11)
+## Current status (2026-12-12)
 
 This block describes the repository as it stands now. The session logs below are historical records and
 keep their original wording, including statements such as «not pushed», «not merged» or «not deployed»:
@@ -27,10 +27,14 @@ those sentences describe the moment the session ended, not the current state.
   `1c1720f`. Verified with `git merge-base --is-ancestor 1c1720f origin/main` and by comparing trees: the
   merged tree `659911f134dc7b75253055ac95ee3dc27ef92727` equals the Session 3A branch tree, which is the
   tree the live Worker build was produced from.
-- **Session 3B (historical geography map) is built on branch `feature/historical-geography-map`**, from
-  `c0face0`. It adds the `/map` route, a local Natural Earth basemap and geography on 7 of the 8 places
-  (کوه رضوی stays list-only). **The branch is not pushed, not merged and not deployed**, so the live site
-  still has no `/map`; its report is at the end of this file.
+- **Session 3B (historical geography map) is merged into `main`** (merge commit `b72ccd5`, branch commit
+  `8ddfbb5`) and deployed. It added the `/map` route, a local Natural Earth basemap and geography on 7 of the
+  8 places (کوه رضوی stays list-only).
+- **Session 3C (map usability) is built on branch `fix/historical-map-usability`**, from `b72ccd5`. It fixes
+  the zoom controls, adds screen-space marker clustering with a cluster list, collision-aware labels, and
+  modern country borders with Persian country names from Natural Earth. **The branch is not pushed, not
+  merged and not deployed.** Its report is at the end of this file. Coordinates and place records are
+  unchanged.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -910,3 +914,156 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 - `askari-surveillance` lists قم among its locations, which the place filter surfaces; the event text is
   about Samarra. This is inherited data, not a map bug, and needs a content decision.
 - No place page exists; a place is reachable only inside event pages and `/map`.
+
+## Session 3C — map usability and interaction (2026-12-12)
+
+### Start and branch
+
+- Starting commit: `b72ccd5` (merge of Session 3B into `main`), verified with `git log` and a clean tree.
+- Branch: `fix/historical-map-usability`, created from `b72ccd5`.
+- Final branch commit: `PENDING_HASH` (recorded after the commit; no push, no merge, no deploy).
+- Session 3B files were inspected as they are, not from the earlier report.
+
+### Root causes of the reported faults
+
+1. **The zoom buttons did nothing.** On every `pointerdown` that was not on a marker, the map container called
+   `setPointerCapture`. The capture sent the matching `pointerup` to the container, so the browser never fired
+   a `click` on the button and no `onClick` ran. Reproduced in headless Chrome: a CDP press and release on
+   «بزرگ‌نمایی نقشه» left the camera at `8971.78`, while `element.click()` changed it to `13009.08`.
+   Fix: the map starts a drag only after 4 CSS pixels of movement, and markers and the control group stop
+   their own `pointerdown`. The same test now moves the camera with a real press and release.
+2. **Wheel zoom could not stop the page from scrolling.** React attaches `wheel` listeners as passive, so the
+   handler's `preventDefault()` was ignored and the page scrolled under the cursor. Fix: a native,
+   non-passive listener on the container.
+3. **Zoom had no anchor and no limits.** It only multiplied the fitted scale and always zoomed around the
+   centre of the surface. Fix: one `zoomAt` function keeps the coordinate under the pointer fixed, with a
+   floor of 0.9× and a ceiling of 16× the fitted scale.
+4. **Overlapping markers.** At the fitted view Baghdad and Kufa sat 37 CSS pixels apart and Samarra and
+   Baghdad 29, so the marker drawn last took every click. Fix: see clustering below.
+5. **Marker labels collided, and a dot did not sit on its coordinate.** The dot was the first child of a
+   flex column that also held the name, so the dot centre was 21.0 px away from the true position (measured
+   for all 7 markers). Wrong marker and label positions in a click can select the neighbouring city.
+   Fix: the dot is centred in its button with absolute positioning, and the name is absolutely placed above
+   or below. After the fix the browser check measures 0.0 px error for all 7 places, after zooming and after
+   panning.
+
+### Marker clustering and collision handling
+
+- Clustering is pure screen-space work in `src/utils/mapLayout.ts`: union-find over marker centres, radius
+  42 CSS pixels, recomputed on every camera change and on every resize (the radius is converted through the
+  real container width, so a phone groups more than a desktop). The data and the coordinates are untouched;
+  a cluster is only a drawing decision.
+- A group of two or more places becomes one round marker with its count («۳ مکان»), placed at the mean of
+  its members. Choosing it zooms toward the places' bounds (`cameraForCoordinates`), at most 2.4× per click
+  and at least 1.45×, and opens a list under the map that names every place in the group with its event
+  count. Each entry selects that place.
+- So every place in a crowd is reachable without moving any coordinate: Baghdad, Samarra and Kufa share one
+  marker at the fitted view, and the list exposes all three. When the markers separate, the individual
+  markers take over. If a group still cannot separate at the maximum zoom, the same list stays the way to
+  reach each place; no marker is displaced and no leader line is needed.
+- Place names are placed with a collision test (`visibleMarkerLabels`): the chosen place keeps its name
+  always; other names appear only when they fit next to the names already placed. Country names use the same
+  rule against markers, marker labels and each other.
+- The chosen place always keeps its own name inside a cluster, and the approximate style (dashed ring) is
+  kept for a cluster whose members are all approximate.
+
+### Country borders and names
+
+- Data: Natural Earth 1:110m Admin 0 boundary lines (`ne_110m_admin_0_boundary_lines_land`) and the label
+  points and Persian names of `ne_110m_admin_0_countries` (`LABEL_X`, `LABEL_Y`, `NAME_FA`). Public domain.
+- `scripts/build-geography.mjs` regenerates the file: Liang–Barsky clip to lon 10–75 / lat 8–48,
+  Douglas–Peucker at 0.05°, coordinates rounded to 2 decimals. Result: 124 border lines with 807 points and
+  64 label records; 17,146 bytes on disk. Source files (340,010 and 838,726 bytes) are not shipped.
+- Borders are drawn as a separate SVG group: 1.1 units wide, `--map-border` (warm tan) in both themes,
+  distinct from the coastline stroke and from the graticule, which is now a fine dashed grid. Land keeps its
+  fill and the sea keeps its own colour, so the sea reads as sea.
+- Country names are the dataset's Persian names at the dataset's label points. Size tiers keep small
+  countries off the fitted view: area ≥ 35 square degrees always, ≥ 12 from 1.9×, the rest from 3.6×. A name
+  is dropped if it would fall outside the map edge, cover a marker or a marker label, or cover another name.
+  6–8 names appear at the fitted view; on a phone map narrower than 480 px only the country names and the
+  chosen place name are drawn, which keeps «ایران» readable at 390 px.
+- No city or province borders were invented, no historical border is drawn, and the header text states that
+  borders and country names are modern and only help orientation. No sea names are drawn: there is no
+  matching label point in the data used, and none were invented.
+
+### Zoom, pan and touch
+
+- Basemap, country borders, country names and markers share one camera (`src/utils/mapCamera.ts`); nothing
+  is drawn in container pixels while the geometry uses another projection. `screenPosition` and
+  `unprojectPoint` are inverses, and the tests confirm a marker lands back on its stored coordinate.
+- Buttons zoom around the surface centre, the wheel zooms around the pointer, double-finger pinch zooms
+  around the midpoint of the fingers and follows it, one finger or a mouse drag pans with a 4 px threshold,
+  and the map never stays in a dragging state (`pointercancel`, pointer leave and pointer up all end it).
+- Wheel zoom runs when the map has keyboard focus or when Ctrl/Cmd is held, so an ordinary wheel still
+  scrolls the page. The legend says «بزرگ‌نمایی: دکمه‌ها، چرخ ماوس با Ctrl، یا دو انگشت».
+- Keyboard: arrows pan, `+`/`-` zoom, `0`/`Home` reset, `Esc` closes the cluster list. Markers are buttons
+  and take focus. Buttons and marker dots use 32–40 px targets, and the three buttons sit in a row on phones
+  so they no longer cover a third of the small map.
+- Button zoom and reset animate with a 220 ms `requestAnimationFrame` tween; `prefers-reduced-motion: reduce`
+  makes them jump. Drag and pinch never animate.
+
+### Coordinates and historical data
+
+- `src/data/places.json` is unchanged: same 8 places, same coordinates, precisions, verification statuses,
+  notes and sources. کوفه and ری are still `approximate` and still show «موقعیت تقریبی»; کوه رضوی is still
+  list-only. No place was added. A test compares the geography block before and after clustering.
+- The event-to-place data is unchanged, so event pages, lesson cards and the `?place=` round trip still work.
+
+### Checks
+
+- `npm run check`: typecheck, ESLint, **136 tests in 14 files**, data validation and build pass. The 20 new
+  tests in `src/utils/mapInteraction.test.ts` cover clustering at several zoom levels and two viewport sizes,
+  every place appearing exactly once, the Iraqi and Rey/Qom pairs separating at 4×, cluster centres and
+  counts, unchanged coordinates, anchored zoom, zoom limits, marker-to-coordinate alignment after repeated
+  zooming, the fitted view, cluster framing, camera interpolation, border bounds and provenance, Persian
+  country names, label tiers, label-versus-marker and label-versus-label collisions, and marker label
+  collision.
+- `scripts/map-check.mjs` (rewritten): **68/68** at 1280×900 and 390×844. It uses real CDP mouse, wheel,
+  keyboard and multi-touch input, and checks: no map chunk on `/timeline`; map chunks only on `/map`; no
+  request leaves the site; land, borders and their own stroke colour; country names and no overlap with
+  markers; clustering at the fitted view; every place represented once; zoom-in, zoom-out and reset changing
+  the camera and the land geometry; the 16× and 0.9× limits; 0.0 px marker alignment; the Iraqi and Rey/Qom
+  groups separating; Samarra, Baghdad, Kufa, Qom and Rey each opening their own panel; cluster zoom and the
+  cluster list; drag panning without selection, the 2 px threshold and no stuck drag; Ctrl + wheel; `+`,
+  arrow and `0` keys; two-finger zoom and one-finger pan; the event page round trip; the approximate note;
+  the list alternative; filters and search; no panel over the map; no horizontal overflow; both themes;
+  focus; no research wording; the navigation link.
+- `scripts/browser-check.mjs` **49/49**, `scripts/timeline-check.mjs` **30/30**,
+  `scripts/iran-shia-check.mjs` **125/125**, `scripts/mahdism-iran-check.mjs` **151/151**.
+- Bundle: entry `index` 765.31 kB (197.91 gzip), unchanged. `MapPage` 20.31 kB (5.29 gzip),
+  `HistoricalMap` 51.48 kB (19.82 gzip, was 23.50 kB) because the border lines and label points are inlined,
+  and the basemap 16,837 bytes; all of it is requested on `/map` only, which the check confirms.
+
+### Visual review
+
+Screenshots inspected: the fitted view, the Iraqi group at 2.4×, the Rey/Qom group, the phone view at
+390×844, and a one-off build with the border group coloured red to confirm that every border follows the
+coastline and none was drawn over the sea at random. Problems found this way and fixed:
+
+- country names were clipped by the map edge («ترکیه» lost its first letter) and are now dropped near edges;
+- a cluster label sat on top of «ایران» on the phone map, so country labels now avoid marker labels too;
+- the approximate marker was a solid gold dot with a dashed border in the same colour, so it looked exact;
+  it is now a hollow dashed ring;
+- the three zoom buttons covered a third of the phone map and are now a row of 32 px buttons.
+
+### Not physically verified
+
+- Two-finger pinch and one-finger pan were verified through CDP touch events in headless Chrome only. No
+  real phone or tablet was used, and Safari/iOS behaviour was not tested.
+- Hover states, screen-reader announcements of the camera changes and the cluster list were not tested with
+  assistive technology.
+
+### Remaining limitations
+
+- Place names are hidden when they do not fit; they are never moved away from their dot.
+- The cluster list stays open until the visitor closes it; it does not follow the camera.
+- Borders are 1:110m, so small islands and small border details are absent. No sea or gulf names are drawn.
+- The «عصر غیبت» places still sit on modern city centres (کوفه and ری approximate), and کوه رضوی still
+  needs a sourced location before it can be drawn.
+- The inherited `askari-surveillance` / قم content question and the missing event-to-lesson link for قم are
+  untouched, as this session required.
+
+### Proof of no deployment
+
+No push, merge, Wrangler command or Cloudflare change was made in this session. `main` and `origin/main`
+remain at `b72ccd5`; the work sits only on `fix/historical-map-usability`.
