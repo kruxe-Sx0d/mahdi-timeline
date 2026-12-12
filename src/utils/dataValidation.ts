@@ -168,8 +168,9 @@ function validateDatedFact(
 
 /**
  * Checks structure and integrity of every dataset. `needs_verification` is valid, not an error.
- * The course list is optional so dataset-only callers keep working; when it is given,
- * glossary `relatedLessons` links are checked against the real course and lesson ids.
+ * The course list stays optional for datasets that carry no lesson links. When event or
+ * glossary records do carry `relatedLessons`, passing no course list is itself an error:
+ * a reference nobody can resolve must not pass validation quietly.
  */
 export function validateDatasets(
   data: Datasets,
@@ -311,6 +312,16 @@ export function validateDatasets(
     }
   }
 
+  // Lesson links can only be checked against the courses themselves. A caller
+  // that validates event data without the course list must not let a broken
+  // reference through silently.
+  const eventHasLessonRefs = (data.events as HistoricalEvent[]).some(
+    (event) => (event.relatedLessons ?? []).length > 0,
+  )
+  if (eventHasLessonRefs && courses.length === 0) {
+    errors.push('events: relatedLessons are present but no course data was supplied to validation')
+  }
+
   for (const event of data.events as HistoricalEvent[]) {
     const path = `event "${event.id}"`
     if (!ID_PATTERN.test(event.id)) errors.push(`${path}: id must be kebab-case`)
@@ -441,6 +452,13 @@ export function validateDatasets(
         if (!sourceIds.has(sourceId)) errors.push(`${path}: unknown source "${sourceId}"`)
       }
     }
+  }
+
+  const termHasLessonRefs = (data.glossary as GlossaryTerm[]).some(
+    (term) => (term.relatedLessons ?? []).length > 0,
+  )
+  if (termHasLessonRefs && courses.length === 0) {
+    errors.push('glossary: relatedLessons are present but no course data was supplied to validation')
   }
 
   for (const term of data.glossary as GlossaryTerm[]) {

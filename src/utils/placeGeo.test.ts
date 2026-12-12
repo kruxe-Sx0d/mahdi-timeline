@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
 import { datasets, events, mappedPlacesData, places, unmappedPlacesData } from '../data/index'
+import { iranShiaCourse } from '../data/iranShia'
+import { mahdismIranCourse } from '../data/mahdismIran'
+import type { Course } from '../types/course'
 import type { HistoricalEvent } from '../types/event'
 import type { Place } from '../types/place'
 import { validateDatasets } from './dataValidation'
@@ -29,9 +32,11 @@ function withEvent(updated: HistoricalEvent): HistoricalEvent[] {
 
 const baseGeography = placeWith('qom').geography!
 
+const courses: Course[] = [iranShiaCourse, mahdismIranCourse]
+
 describe('place coordinates', () => {
   it('passes validation with the shipped data', () => {
-    expect(validateDatasets(datasets, []).errors).toEqual([])
+    expect(validateDatasets(datasets, [], courses).errors).toEqual([])
   })
 
   it('keeps coordinates on place records only', () => {
@@ -124,7 +129,7 @@ describe('place coordinates', () => {
     const list = withPlace(broken)
     expect(isMappedPlace(broken)).toBe(false)
     expect(mappedPlaces(list).map((place) => place.id)).not.toContain('qom')
-    expect(validateDatasets({ ...datasets, places: list }).errors).toEqual([])
+    expect(validateDatasets({ ...datasets, places: list }, [], courses).errors).toEqual([])
   })
 
   it('maps the seven verified places and keeps Mount Radwa for the list only', () => {

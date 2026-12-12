@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { HistoricalEvent } from '../types/event'
 import type { Period } from '../types/period'
 import {
+  eventYearRange,
   formatDate,
   groupEventsByPeriod,
   sortEvents,
@@ -99,6 +100,26 @@ describe('groupEventsByPeriod', () => {
     const groups = groupEventsByPeriod(events, [periodB, periodA])
     expect(groups.map((group) => group.period.id)).toEqual(['p1', 'p2'])
     expect(groups[0].events.map((event) => event.id)).toEqual(['early'])
+  })
+})
+
+describe('eventYearRange', () => {
+  it('uses the years of the events, not the period boundaries', () => {
+    const list = [
+      makeEvent({ id: 'a', dates: { ...makeEvent({}).dates, sortYear: 963 } }),
+      makeEvent({ id: 'b', dates: { ...makeEvent({}).dates, sortYear: 686 } }),
+      makeEvent({ id: 'c', dates: { ...makeEvent({}).dates, sortYear: 1699 } }),
+    ]
+    // periodA spans 600–900 and periodB 900–1200; neither is used here.
+    expect(eventYearRange(list)).toEqual({ first: 686, last: 1699 })
+  })
+
+  it('ignores events without a sorting year', () => {
+    const undated = makeEvent({
+      id: 'u',
+      dates: { hijri: null, gregorian: null, sortYear: null, precision: 'unknown', alternatives: [] },
+    })
+    expect(eventYearRange([undated])).toBeNull()
   })
 })
 

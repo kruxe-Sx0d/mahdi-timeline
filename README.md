@@ -16,8 +16,9 @@ Four parts share one design system and one data folder:
   name the course lesson that explains them; every lesson page lists its own related events, derived from the
   event records.
 - **Historical map** (`/map`): the 7 places with verified coordinates drawn on a local Natural Earth
-  basemap (land masses and coastlines only, no tiles, no API key, no borders), one marker per place with
-  its event count, and panels that link every place to its events, people and C1/C2 lessons. Search and
+  basemap (land, coastlines and modern country borders with Persian country names; no tiles, no API key,
+  no external service). Nearby places share one numbered marker that zooms in and lists its places, so every
+  city stays selectable, and each place opens a panel with its events, people and C1/C2 lessons. Search and
   period, category and place filters live in the URL. One place (کوه رضوی) has no usable location and is
   listed without a marker. An accessible list of every place and its events works without the map, which is
   a lazily loaded chunk.
@@ -87,7 +88,8 @@ node scripts/browser-check.mjs        # hub, steps, glossary and layout
 node scripts/iran-shia-check.mjs      # C1 landing and lessons
 node scripts/mahdism-iran-check.mjs   # C2 landing and lessons
 node scripts/timeline-check.mjs       # timeline, event pages, lesson links
-node scripts/map-check.mjs            # map, place/event panels, lazy loading, mobile layout
+node scripts/map-check.mjs            # map, clustering, zoom/pan/touch, panels, lazy loading, mobile layout
+node scripts/build-geography.mjs      # regenerate country borders and labels from Natural Earth (network)
 ```
 
 ## Deployment (Cloudflare Workers Static Assets)

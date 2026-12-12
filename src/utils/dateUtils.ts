@@ -78,6 +78,19 @@ export function isUndated(event: HistoricalEvent): boolean {
   return event.dates.sortYear === null
 }
 
+/**
+ * The earliest and latest `sortYear` actually carried by events. Period
+ * boundaries are deliberately not used: they describe eras, not events.
+ * Returns `null` when no event has a sorting year.
+ */
+export function eventYearRange(list: HistoricalEvent[]): { first: number; last: number } | null {
+  const years = list
+    .map((event) => event.dates.sortYear)
+    .filter((year): year is number => year !== null)
+  if (years.length === 0) return null
+  return { first: Math.min(...years), last: Math.max(...years) }
+}
+
 export interface TimelineGroup {
   period: Period
   events: HistoricalEvent[]

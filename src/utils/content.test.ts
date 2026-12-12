@@ -9,6 +9,8 @@ import {
   sortedGlossary,
   termById,
 } from '../data/index'
+import { iranShiaCourse } from '../data/iranShia'
+import { mahdismIranCourse } from '../data/mahdismIran'
 import { articleReadingTime, readingTimeMinutes } from './readingTime'
 import { matchesQuery } from './searchUtils'
 import { validateDatasets } from './dataValidation'
@@ -21,7 +23,7 @@ describe('content datasets', () => {
   })
 
   it('passes the shared data validation, including the new datasets', () => {
-    const { errors } = validateDatasets(datasets)
+    const { errors } = validateDatasets(datasets, [], [iranShiaCourse, mahdismIranCourse])
     expect(errors).toEqual([])
   })
 

@@ -66,6 +66,13 @@ export function projectUnit(longitude: number, latitude: number): { x: number; y
   return { x, y }
 }
 
+/** Inverse of `projectUnit`: a unit-square point back to longitude/latitude. */
+export function unprojectUnit(x: number, y: number): { longitude: number; latitude: number } {
+  const longitude = x * 360 - 180
+  const latitude = (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI
+  return { longitude, latitude }
+}
+
 /** Persian coordinate string such as «۳۴٫۲۰ شمالی، ۴۳٫۹۰ شرقی». */
 export function formatCoordinates(latitude: number, longitude: number): string {
   const number = (value: number) =>

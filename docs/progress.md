@@ -1,8 +1,8 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
-## Current status (2026-12-11)
+## Current status (2026-12-12)
 
 This block describes the repository as it stands now. The session logs below are historical records and
 keep their original wording, including statements such as «not pushed», «not merged» or «not deployed»:
@@ -27,10 +27,21 @@ those sentences describe the moment the session ended, not the current state.
   `1c1720f`. Verified with `git merge-base --is-ancestor 1c1720f origin/main` and by comparing trees: the
   merged tree `659911f134dc7b75253055ac95ee3dc27ef92727` equals the Session 3A branch tree, which is the
   tree the live Worker build was produced from.
-- **Session 3B (historical geography map) is built on branch `feature/historical-geography-map`**, from
-  `c0face0`. It adds the `/map` route, a local Natural Earth basemap and geography on 7 of the 8 places
-  (کوه رضوی stays list-only). **The branch is not pushed, not merged and not deployed**, so the live site
-  still has no `/map`; its report is at the end of this file.
+- **Session 3B (historical geography map) is merged into `main`** (merge commit `b72ccd5`, branch commit
+  `8ddfbb5`) and deployed. It added the `/map` route, a local Natural Earth basemap and geography on 7 of the
+  8 places (کوه رضوی stays list-only).
+- **Session 3A.1** (branch `fix/session-3a-review-findings`, from `b72ccd5`) fixes the eight findings of the
+  Session 3A code review. It is merged into `main` in the final integration; its report is at the end of this
+  file.
+- **Session 3C (map usability) is built on branch `fix/historical-map-usability`**, from `b72ccd5`. It fixes
+  the zoom controls, adds screen-space marker clustering with a cluster list, collision-aware labels, and
+  modern country borders with Persian country names from Natural Earth. **The branch is not pushed, not
+  merged and not deployed.** Its report is at the end of this file. Coordinates and place records are
+  unchanged.
+- **Session 3D (complete international borders) is built on branch `feature/complete-international-borders`**,
+  from `d9dd2b7`. It replaces the 1:110m border lines with the full Natural Earth 1:10m international
+  land-boundary layer. **The branch is not pushed, not merged and not deployed.** Its report is at the end of
+  this file. Coordinates, labels, clustering and the land layer are unchanged.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -910,3 +921,318 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 - `askari-surveillance` lists قم among its locations, which the place filter surfaces; the event text is
   about Samarra. This is inherited data, not a map bug, and needs a content decision.
 - No place page exists; a place is reachable only inside event pages and `/map`.
+
+---
+
+# Session 3A.1 — remediation of the Session 3A review findings (2026-12-12)
+
+## Git
+- Starting commit: `b72ccd5` (`origin/main`, the Session 3B merge; contains the Session 3A merge `ac5ab69`).
+- Branch: `fix/session-3a-review-findings`, created from the verified `origin/main`.
+- Final commit: the commit that adds this report.
+- No push, no merge, no deploy, no Wrangler command. Branch `fix/historical-map-usability` (Session 3C) and
+  `main` are untouched.
+- `npm ci` is not possible in this repository: there is no `package-lock.json`, the project installs with
+  `bun.lock`. The isolated worktree was prepared with `bun install --frozen-lockfile`.
+
+This session fixes only the eight confirmed findings of the Session 3A code review (`F1`–`F8`). Event IDs,
+dates, sources, event-to-lesson links and lesson text were not changed; 19 lesson links are still spread over
+the same 19 events and four lessons.
+
+## Corrections
+
+| ID | Status | Change |
+|---|---|---|
+| F1 | Fixed | `eventsForLesson` now sorts with `sortEvents`, so every lesson page lists its events oldest first. The lesson page for «دوره آل بویه» now shows ۳۳۴، ۳۵۲، ۴۱۳، ۴۳۶ and ۴۶۰ AH instead of the file order. |
+| F2 | Fixed | `EventLessonCards` imports a course only for the courses an event actually references. A C1 event no longer downloads the C2 chunk, and an event without links downloads neither. The heading moved into the cards block, so the same component owns the loading, empty and filled states. |
+| F3 | Fixed | Lesson order renders through `formatCount`, so the card reads «درس ۴» like the rest of the site. |
+| F4 | Fixed | The overview range comes from the events: `eventYearRange` reads `dates.sortYear` and prints «۵۸ رویداد از ۶۸۶ تا ۱۶۹۹ م». Period boundaries are no longer used for this sentence. |
+| F5 | Fixed | An advanced filter from the URL opens the panel and the summary names the active filters («فیلتر فعال: اندیشه مهدویت»). The visitor can still close the panel; it opens again when the filter combination changes. |
+| F6 | Fixed | The section heading and its explanatory sentence live inside the cards block and appear only when at least one reference resolves. A stale reference renders no heading, no paragraph and no empty list. |
+| F7 | Fixed | `validateDatasets` now fails when any event or glossary record carries `relatedLessons` but no course list was supplied. A dataset with no lesson links still validates without the course argument. |
+| F8 | Fixed | The Mecca caption now says the photograph is from the early 20th century and not a picture of the 317 AH attack. File, creator, source URL, licence and alt text are unchanged. |
+
+## Files changed
+- `src/components/EventLessonCards.tsx` — per-course dynamic imports, Persian numerals, own heading, empty state.
+- `src/pages/EventDetail.tsx` — the lesson block decides on resolved data; the duplicated heading was removed.
+- `src/components/CourseViews.tsx`, `src/pages/IranShiaLessonPage.tsx` — unchanged code, chronological order now
+  comes from `eventsForLesson` (verified in the browser on both courses).
+- `src/utils/courseLinks.ts`, `src/utils/dateUtils.ts` — sorting in the reverse direction, new `eventYearRange`.
+- `src/components/TimelineOverview.tsx` — event-based year range.
+- `src/components/Filters.tsx` — discoverable advanced filters.
+- `src/utils/dataValidation.ts` — no silent skip of course checks.
+- `src/data/events.json`, `src/data/images.json` — the Mecca caption only (one field in each file).
+- Tests: `courseLinks.test.ts`, `dataValidation.test.ts`, `dateUtils.test.ts` extended; `content.test.ts` and
+  `placeGeo.test.ts` now pass the course list to validation.
+
+## Checks
+- `npm run check`: typecheck, ESLint, **123 tests in 13 files**, data validation and build all pass. Warnings
+  are still only the two inherited undated people.
+- `scripts/timeline-check.mjs` **30/30**, `scripts/browser-check.mjs` **49/49**,
+  `scripts/iran-shia-check.mjs` **125/125**, `scripts/mahdism-iran-check.mjs` **151/151**.
+- Browser checks done by hand at 1280×900 and 390×844: both lesson pages in date order, «درس ۴», overview
+  «۵۸ رویداد از ۶۸۶ تا ۱۶۹۹ م», the advanced panel opening with one, two and three active filters, collapsing,
+  reopening after a new filter, clearing one filter without clearing the others, reload keeping both filters
+  and the open panel, and no horizontal overflow.
+
+## Bundle and network (production build)
+| Chunk | Before (`b72ccd5`) | After |
+|---|---|---|
+| entry `index` | 765.31 kB (197.91 gzip) | 765.40 kB (197.89 gzip) |
+| `TimelinePage` | 17.84 kB | 18.54 kB |
+| `EventDetail` | 16.13 kB | 15.54 kB |
+| `EventLessonCards` | 1.17 kB | 2.47 kB |
+| `iranShia` | 128.84 kB | 128.91 kB |
+| `mahdismIran` | 130.28 kB | 130.36 kB |
+
+Measured with the resource timing API on the built site:
+
+| Page | Before | After |
+|---|---|---|
+| C1 event `/timeline/buyid-baghdad` | `EventLessonCards` + `iranShia` + `mahdismIran` (260.29 kB) | `EventLessonCards` + `iranShia` (131.38 kB) |
+| C2 event `/timeline/mukhtar-revolt` | both courses | `EventLessonCards` + `mahdismIran` (132.83 kB) |
+| event without links `/timeline/baghdad-founded` | both courses | no course chunk |
+| lesson page `/learn/iran-shia/buyid-period` | `iranShia` | `iranShia` (unchanged) |
+
+## Remaining limitations
+- An event whose only stored references are stale still gives `<section>` its top border, because the page
+  cannot know the resolution result before the course chunk loads. No heading, paragraph or list appears.
+  Validation (F7) now blocks such data.
+- No event currently links two lessons of the same course, so that case is covered by unit tests
+  (`resolves several lessons of one course in order`) and not by a browser route.
+- The F6 empty-result branch cannot occur in the shipped data; it is covered by the resolver tests and by the
+  component returning nothing when the resolved list is empty.
+- The sitewide back/forward filter history behaviour is unchanged (filters still replace the history entry),
+  as it was before Session 3A.
+
+## Session 3C — map usability and interaction (2026-12-12)
+
+### Start and branch
+
+- Starting commit: `b72ccd5` (merge of Session 3B into `main`), verified with `git log` and a clean tree.
+- Branch: `fix/historical-map-usability`, created from `b72ccd5`.
+- Code commit: `1ba16bd` `fix(map): improve marker selection and map interactions`. This report follows it as
+  a small documentation commit on the same branch; `git log --oneline fix/historical-map-usability` shows the
+  branch tip. No push, no merge, no deploy.
+- Session 3B files were inspected as they are, not from the earlier report.
+
+### Root causes of the reported faults
+
+1. **The zoom buttons did nothing.** On every `pointerdown` that was not on a marker, the map container called
+   `setPointerCapture`. The capture sent the matching `pointerup` to the container, so the browser never fired
+   a `click` on the button and no `onClick` ran. Reproduced in headless Chrome: a CDP press and release on
+   «بزرگ‌نمایی نقشه» left the camera at `8971.78`, while `element.click()` changed it to `13009.08`.
+   Fix: the map starts a drag only after 4 CSS pixels of movement, and markers and the control group stop
+   their own `pointerdown`. The same test now moves the camera with a real press and release.
+2. **Wheel zoom could not stop the page from scrolling.** React attaches `wheel` listeners as passive, so the
+   handler's `preventDefault()` was ignored and the page scrolled under the cursor. Fix: a native,
+   non-passive listener on the container.
+3. **Zoom had no anchor and no limits.** It only multiplied the fitted scale and always zoomed around the
+   centre of the surface. Fix: one `zoomAt` function keeps the coordinate under the pointer fixed, with a
+   floor of 0.9× and a ceiling of 16× the fitted scale.
+4. **Overlapping markers.** At the fitted view Baghdad and Kufa sat 37 CSS pixels apart and Samarra and
+   Baghdad 29, so the marker drawn last took every click. Fix: see clustering below.
+5. **Marker labels collided, and a dot did not sit on its coordinate.** The dot was the first child of a
+   flex column that also held the name, so the dot centre was 21.0 px away from the true position (measured
+   for all 7 markers). Wrong marker and label positions in a click can select the neighbouring city.
+   Fix: the dot is centred in its button with absolute positioning, and the name is absolutely placed above
+   or below. After the fix the browser check measures 0.0 px error for all 7 places, after zooming and after
+   panning.
+
+### Marker clustering and collision handling
+
+- Clustering is pure screen-space work in `src/utils/mapLayout.ts`: union-find over marker centres, radius
+  42 CSS pixels, recomputed on every camera change and on every resize (the radius is converted through the
+  real container width, so a phone groups more than a desktop). The data and the coordinates are untouched;
+  a cluster is only a drawing decision.
+- A group of two or more places becomes one round marker with its count («۳ مکان»), placed at the mean of
+  its members. Choosing it zooms toward the places' bounds (`cameraForCoordinates`), at most 2.4× per click
+  and at least 1.45×, and opens a list under the map that names every place in the group with its event
+  count. Each entry selects that place.
+- So every place in a crowd is reachable without moving any coordinate: Baghdad, Samarra and Kufa share one
+  marker at the fitted view, and the list exposes all three. When the markers separate, the individual
+  markers take over. If a group still cannot separate at the maximum zoom, the same list stays the way to
+  reach each place; no marker is displaced and no leader line is needed.
+- Place names are placed with a collision test (`visibleMarkerLabels`): the chosen place keeps its name
+  always; other names appear only when they fit next to the names already placed. Country names use the same
+  rule against markers, marker labels and each other.
+- The chosen place always keeps its own name inside a cluster, and the approximate style (dashed ring) is
+  kept for a cluster whose members are all approximate.
+
+### Country borders and names
+
+- Data: Natural Earth 1:110m Admin 0 boundary lines (`ne_110m_admin_0_boundary_lines_land`) and the label
+  points and Persian names of `ne_110m_admin_0_countries` (`LABEL_X`, `LABEL_Y`, `NAME_FA`). Public domain.
+- `scripts/build-geography.mjs` regenerates the file: Liang–Barsky clip to lon 10–75 / lat 8–48,
+  Douglas–Peucker at 0.05°, coordinates rounded to 2 decimals. Result: 124 border lines with 807 points and
+  64 label records; 17,146 bytes on disk. Source files (340,010 and 838,726 bytes) are not shipped.
+- Borders are drawn as a separate SVG group: 1.1 units wide, `--map-border` (warm tan) in both themes,
+  distinct from the coastline stroke and from the graticule, which is now a fine dashed grid. Land keeps its
+  fill and the sea keeps its own colour, so the sea reads as sea.
+- Country names are the dataset's Persian names at the dataset's label points. Size tiers keep small
+  countries off the fitted view: area ≥ 35 square degrees always, ≥ 12 from 1.9×, the rest from 3.6×. A name
+  is dropped if it would fall outside the map edge, cover a marker or a marker label, or cover another name.
+  6–8 names appear at the fitted view; on a phone map narrower than 480 px only the country names and the
+  chosen place name are drawn, which keeps «ایران» readable at 390 px.
+- No city or province borders were invented, no historical border is drawn, and the header text states that
+  borders and country names are modern and only help orientation. No sea names are drawn: there is no
+  matching label point in the data used, and none were invented.
+
+### Zoom, pan and touch
+
+- Basemap, country borders, country names and markers share one camera (`src/utils/mapCamera.ts`); nothing
+  is drawn in container pixels while the geometry uses another projection. `screenPosition` and
+  `unprojectPoint` are inverses, and the tests confirm a marker lands back on its stored coordinate.
+- Buttons zoom around the surface centre, the wheel zooms around the pointer, double-finger pinch zooms
+  around the midpoint of the fingers and follows it, one finger or a mouse drag pans with a 4 px threshold,
+  and the map never stays in a dragging state (`pointercancel`, pointer leave and pointer up all end it).
+- Wheel zoom runs when the map has keyboard focus or when Ctrl/Cmd is held, so an ordinary wheel still
+  scrolls the page. The legend says «بزرگ‌نمایی: دکمه‌ها، چرخ ماوس با Ctrl، یا دو انگشت».
+- Keyboard: arrows pan, `+`/`-` zoom, `0`/`Home` reset, `Esc` closes the cluster list. Markers are buttons
+  and take focus. Buttons and marker dots use 32–40 px targets, and the three buttons sit in a row on phones
+  so they no longer cover a third of the small map.
+- Button zoom and reset animate with a 220 ms `requestAnimationFrame` tween; `prefers-reduced-motion: reduce`
+  makes them jump. Drag and pinch never animate.
+
+### Coordinates and historical data
+
+- `src/data/places.json` is unchanged: same 8 places, same coordinates, precisions, verification statuses,
+  notes and sources. کوفه and ری are still `approximate` and still show «موقعیت تقریبی»; کوه رضوی is still
+  list-only. No place was added. A test compares the geography block before and after clustering.
+- The event-to-place data is unchanged, so event pages, lesson cards and the `?place=` round trip still work.
+
+### Checks
+
+- `npm run check`: typecheck, ESLint, **136 tests in 14 files**, data validation and build pass. The 20 new
+  tests in `src/utils/mapInteraction.test.ts` cover clustering at several zoom levels and two viewport sizes,
+  every place appearing exactly once, the Iraqi and Rey/Qom pairs separating at 4×, cluster centres and
+  counts, unchanged coordinates, anchored zoom, zoom limits, marker-to-coordinate alignment after repeated
+  zooming, the fitted view, cluster framing, camera interpolation, border bounds and provenance, Persian
+  country names, label tiers, label-versus-marker and label-versus-label collisions, and marker label
+  collision.
+- `scripts/map-check.mjs` (rewritten): **68/68** at 1280×900 and 390×844. It uses real CDP mouse, wheel,
+  keyboard and multi-touch input, and checks: no map chunk on `/timeline`; map chunks only on `/map`; no
+  request leaves the site; land, borders and their own stroke colour; country names and no overlap with
+  markers; clustering at the fitted view; every place represented once; zoom-in, zoom-out and reset changing
+  the camera and the land geometry; the 16× and 0.9× limits; 0.0 px marker alignment; the Iraqi and Rey/Qom
+  groups separating; Samarra, Baghdad, Kufa, Qom and Rey each opening their own panel; cluster zoom and the
+  cluster list; drag panning without selection, the 2 px threshold and no stuck drag; Ctrl + wheel; `+`,
+  arrow and `0` keys; two-finger zoom and one-finger pan; the event page round trip; the approximate note;
+  the list alternative; filters and search; no panel over the map; no horizontal overflow; both themes;
+  focus; no research wording; the navigation link.
+- `scripts/browser-check.mjs` **49/49**, `scripts/timeline-check.mjs` **30/30**,
+  `scripts/iran-shia-check.mjs` **125/125**, `scripts/mahdism-iran-check.mjs` **151/151**.
+- Bundle: entry `index` 765.31 kB (197.91 gzip), unchanged. `MapPage` 20.31 kB (5.29 gzip),
+  `HistoricalMap` 51.48 kB (19.82 gzip, was 23.50 kB) because the border lines and label points are inlined,
+  and the basemap 16,837 bytes; all of it is requested on `/map` only, which the check confirms.
+
+### Visual review
+
+Screenshots inspected: the fitted view, the Iraqi group at 2.4×, the Rey/Qom group, the phone view at
+390×844, and a one-off build with the border group coloured red to confirm that every border follows the
+coastline and none was drawn over the sea at random. Problems found this way and fixed:
+
+- country names were clipped by the map edge («ترکیه» lost its first letter) and are now dropped near edges;
+- a cluster label sat on top of «ایران» on the phone map, so country labels now avoid marker labels too;
+- the approximate marker was a solid gold dot with a dashed border in the same colour, so it looked exact;
+  it is now a hollow dashed ring;
+- the three zoom buttons covered a third of the phone map and are now a row of 32 px buttons.
+
+### Not physically verified
+
+- Two-finger pinch and one-finger pan were verified through CDP touch events in headless Chrome only. No
+  real phone or tablet was used, and Safari/iOS behaviour was not tested.
+- Hover states, screen-reader announcements of the camera changes and the cluster list were not tested with
+  assistive technology.
+
+### Remaining limitations
+
+- Place names are hidden when they do not fit; they are never moved away from their dot.
+- The cluster list stays open until the visitor closes it; it does not follow the camera.
+- Borders are 1:110m, so small islands and small border details are absent. No sea or gulf names are drawn.
+- The «عصر غیبت» places still sit on modern city centres (کوفه and ری approximate), and کوه رضوی still
+  needs a sourced location before it can be drawn.
+- The inherited `askari-surveillance` / قم content question and the missing event-to-lesson link for قم are
+  untouched, as this session required.
+
+### Proof of no deployment
+
+No push, merge, Wrangler command or Cloudflare change was made in this session. `main` and `origin/main`
+remain at `b72ccd5`; the work sits only on `fix/historical-map-usability`.
+
+## Session 3D — complete international land borders (2026-12-12)
+
+- **Session:** 3D. **Branch:** `feature/complete-international-borders`. **Start revision:** `d9dd2b7`
+  (`fix/historical-map-usability`). **Worktree:** `../mahdi-3d`. **Code commit:** `4d054cb`; this report is
+  the commit after it.
+- **Scope:** borders between countries only. No province, state or other internal boundary was added, and
+  no historical boundary is drawn.
+
+### Dataset
+
+- Natural Earth **1:10m Admin 0 — Boundary Lines — Land Boundaries**, file
+  `ne_10m_admin_0_boundary_lines_land.geojson`, release **5.1.2** (tag `v5.1.2` of
+  `nvkelso/natural-earth-vector`). 2,284,669 bytes, SHA-256
+  `74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a`. Public domain.
+- The file is the dedicated land-boundary layer. Admin 1 provinces, maritime boundaries and exclusive
+  economic zones, and country polygon outlines were not used. Attributes inspected before processing:
+  `FEATURECLA`, `ADM0_LEFT`, `ADM0_RIGHT`, `TYPE`, `NOTE`, `MIN_ZOOM`, `ne_id`.
+- Country names and label points still come from `ne_110m_admin_0_countries` (`NAME_FA`, `LABEL_X`,
+  `LABEL_Y`), unchanged, so no Persian name was invented or rewritten.
+
+### Coverage and counts
+
+- Map extent: lon 10–75, lat 8–48, the same box the land layer is clipped to. The fitted view and the
+  widest allowed zoom-out (0.9×) stay well inside it, so no clip edge is visible.
+- Source features: **515**. Features whose geometry intersects the extent: **188**. Features included:
+  **188** (every one). Excluded: **327** outside the extent, **0** without geometry. **15** clipped pieces
+  collapsed to a single point after rounding (a border that only touches the box edge) and were dropped.
+- Output: **2,028 border lines, 18,918 points, 308,234 bytes** in `src/data/geography/countries.json`
+  (was 124 lines, 807 points, 17,147 bytes). No Douglas–Peucker simplification; coordinates rounded to
+  3 decimals (about 110 m). The 64 label records are unchanged.
+- `scripts/build-geography.mjs` regenerates the file and records the dataset version, tag, source hashes and
+  the counts above in `provenance`.
+
+### Geometry integrity
+
+- Every output vertex is either a source vertex (rounded) or lies on the clip box edge: 0 unknown vertices.
+- 2,008 endpoints lie inside the box; every one is shared with another piece or is a source line end
+  (tripoint or coast): 0 unmatched endpoints, so no segment was broken by the clip.
+- No duplicate lines: 0 of 2,028 share the same start, middle and end point.
+- Shared borders are continuous because the source stores each border once; nothing was merged or redrawn.
+
+### Rendering
+
+- The border geometry is projected once into map units (0..1) and drawn as one SVG group moved by a single
+  `translate(...) scale(...)` transform. Panning and zooming therefore move the layer with the camera
+  instead of re-projecting 18,918 points on every frame. Stroke stays 1.1 map units, so its on-screen width
+  is the same as before, and it keeps `--map-border` (warm tan), apart from the 0.75-unit coastline stroke.
+- Land, coastlines, country labels, markers, clustering, zoom and pan code are unchanged.
+
+### Verification
+
+- Alignment: 18–60 sampled border vertices per view, at the fitted view, 2× and 5× zoom, at 1280×900 and
+  390×844. Largest deviation from the projection formula: **0.017 px**.
+- Screenshots inspected at 1280×900 and 390×844: fitted view, zoomed Iran–Iraq, zoomed Turkey and
+  neighbours, zoomed Afghanistan and neighbours. Borders are continuous, distinct from the coastline, and
+  do not shift while panning or zooming.
+- `npm run check`: typecheck, ESLint, **136 tests in 14 files**, data validation and build pass.
+  `scripts/map-check.mjs` **68/68** (includes two-finger pinch, one-finger pan, drag panning, clustering and
+  marker alignment). `scripts/browser-check.mjs` **49/49**.
+- Load: map ready in 476–517 ms and 0 long tasks, against 502–563 ms on `d9dd2b7`.
+- Bundle: `HistoricalMap` 51.48 kB → **342.97 kB (19.83 → 112.86 kB gzip)**; entry `index` unchanged at
+  765.31 kB. The map chunk is still requested only on `/map`.
+
+### Remaining limitations
+
+- The land and coastline layer is still 1:110m. Near a coast, a 1:10m border can end a few kilometres past
+  the coarse 1:110m coastline at high zoom. The border geometry itself is not altered.
+- Natural Earth is a cartographic dataset, not a legal statement. Disputed or undefined boundaries are
+  drawn as the source draws them, including its «Indefinite» lines, and no commentary was added.
+- Two-finger pinch was verified through CDP touch events in headless Chrome only; no real phone or tablet
+  was used.
+
+### Proof of no deployment
+
+No push, merge, Wrangler command or Cloudflare change was made. `main` and `origin/main` stay at
+`b72ccd5`; the work sits only on `feature/complete-international-borders`.

@@ -52,17 +52,35 @@ describe('event to course lesson links', () => {
     })
   })
 
-  it('derives the reverse direction from the events', () => {
+  it('derives the reverse direction from the events in chronological order', () => {
     const buyid = eventsForLesson(events, 'iran-shia', 'buyid-period').map((event) => event.id)
+    // 334, 352, 413, 436 and 460 AH — oldest first, even though events.json
+    // stores these records in a different order.
     expect(buyid).toEqual([
+      'buyid-baghdad',
+      'ashura-baghdad',
       'mufid-death',
       'murtada-death',
       'tusi-ghayba',
-      'buyid-baghdad',
-      'ashura-baghdad',
     ])
+    const rawOrder = events
+      .filter((event) =>
+        (event.relatedLessons ?? []).some(
+          (ref) => ref.course === 'iran-shia' && ref.lessonId === 'buyid-period',
+        ),
+      )
+      .map((event) => event.id)
+    expect(rawOrder).not.toEqual(buyid)
+
     const mahdism = eventsForLesson(events, 'mahdism-iran', 'mahdism-and-early-expectations')
     expect(mahdism).toHaveLength(10)
+  })
+
+  it('orders the C2 reverse list by year as well', () => {
+    const mahdism = eventsForLesson(events, 'mahdism-iran', 'mahdism-and-early-expectations')
+    const years = mahdism.map((event) => event.dates.sortYear)
+    expect(years).toEqual([...years].sort((a, b) => Number(a) - Number(b)))
+    expect(years[0]).toBeLessThan(Number(years[years.length - 1]))
   })
 
   it('drops the reverse link when the event link is removed', () => {
@@ -79,6 +97,28 @@ describe('event to course lesson links', () => {
     expect(eventsForLesson(next, 'iran-shia', 'early-shia-communities').map((e) => e.id)).toContain(
       'mufid-death',
     )
+  })
+
+  it('resolves several lessons of one course in order', () => {
+    const event = {
+      ...eventWith('buyid-baghdad'),
+      relatedLessons: [
+        { course: 'iran-shia' as const, lessonId: 'buyid-period' },
+        { course: 'iran-shia' as const, lessonId: 'early-shia-communities' },
+      ],
+    }
+    const links = lessonsForEvent(event, courses)
+    expect(links.map((link) => link.lessonId)).toEqual(['buyid-period', 'early-shia-communities'])
+    expect(new Set(links.map((link) => link.to)).size).toBe(2)
+  })
+
+  it('leaves nothing to show when a stored reference no longer resolves', () => {
+    const stale = {
+      ...eventWith('buyid-baghdad'),
+      relatedLessons: [{ course: 'iran-shia' as const, lessonId: 'lesson-that-was-renamed' }],
+    }
+    expect(lessonsForEvent(stale, courses)).toEqual([])
+    expect(lessonsForEvent({ ...stale, relatedLessons: [] }, courses)).toEqual([])
   })
 
   it('builds valid routes for every reference', () => {

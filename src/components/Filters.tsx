@@ -1,5 +1,5 @@
 import { ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { cx } from '../lib/cx'
 import { courseIds, courseMeta } from '../lib/courseMeta'
@@ -72,6 +72,36 @@ export function Filters({
     (filters.reliability !== 'all' ? 1 : 0) +
     (filters.confidence !== 'all' ? 1 : 0)
 
+  // Names of the active advanced filters, so a collapsed panel still explains
+  // why the timeline shows fewer events.
+  const advancedLabels: string[] = []
+  if (filters.course !== 'all') {
+    advancedLabels.push(
+      filters.course === 'linked' ? 'رویدادهای دارای درس' : courseMeta[filters.course].shortTitle,
+    )
+  }
+  if (filters.person !== 'all') {
+    advancedLabels.push(people.find((person) => person.id === filters.person)?.name ?? filters.person)
+  }
+  if (filters.place !== 'all') {
+    advancedLabels.push(places.find((place) => place.id === filters.place)?.name ?? filters.place)
+  }
+  if (filters.reliability !== 'all') advancedLabels.push(reliabilityLabels[filters.reliability])
+  if (filters.confidence !== 'all') advancedLabels.push(confidenceLabels[filters.confidence])
+
+  const advancedSignature = [
+    filters.course,
+    filters.person,
+    filters.place,
+    filters.reliability,
+    filters.confidence,
+  ].join('|')
+  // A filter arriving from the URL keeps the panel open, so the visitor sees
+  // which filter is active. Closing it is remembered for the current filter
+  // combination only.
+  const [dismissedSignature, setDismissedSignature] = useState<string | null>(null)
+  const advancedOpen = advancedActive > 0 && dismissedSignature !== advancedSignature
+
   return (
     <div className="glass rounded-lg p-4 shadow-card sm:p-5">
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
@@ -135,14 +165,23 @@ export function Filters({
         </SelectField>
       </div>
 
-      <details className="mt-4 border-t border-line pt-3">
-        <summary className="flex cursor-pointer items-center gap-2 rounded-sm py-1.5 text-xs font-medium text-accent-strong">
-          <SlidersHorizontal className="size-4" aria-hidden />
+      <details
+        className="mt-4 border-t border-line pt-3"
+        open={advancedOpen}
+        onToggle={(event) => {
+          if (!event.currentTarget.open) setDismissedSignature(advancedSignature)
+        }}
+      >
+        <summary className="flex cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 rounded-sm py-1.5 text-xs font-medium text-accent-strong">
+          <SlidersHorizontal className="size-4 shrink-0" aria-hidden />
           جست‌وجوی بیشتر: درس‌ها، افراد، مکان‌ها و اعتبار تاریخ
           {advancedActive > 0 && (
             <span className="numeric rounded-pill bg-accent-wash px-1.5 py-0.5 text-2xs">
               {advancedActive.toLocaleString('fa-IR')}
             </span>
+          )}
+          {advancedLabels.length > 0 && (
+            <span className="text-2xs font-normal text-muted">فیلتر فعال: {advancedLabels.join('، ')}</span>
           )}
         </summary>
 
