@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, GraduationCap, MapPin, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, MapPin, Users } from 'lucide-react'
 import { Suspense, lazy, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
 
@@ -152,22 +152,14 @@ export function EventDetail() {
 
           {(event.relatedLessons?.length || relatedTerms.length > 0) && (
             <section className="mt-10 border-t border-line pt-6">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
-                <GraduationCap className="size-5 text-accent" aria-hidden />
-                این رویداد را بیشتر بشناسید
-              </h2>
+              {/* The lesson block owns its heading and renders nothing when no
+                  stored reference resolves, so the page never shows an empty list. */}
               {event.relatedLessons && event.relatedLessons.length > 0 ? (
-                <>
-                  <p className="mt-2 max-w-2xl text-sm leading-loose text-muted">
-                    این رویداد در درس‌های زیر توضیح داده می‌شود. برای خواندن زمینه تاریخی و پیامدهای
-                    آن، درس را باز کنید.
-                  </p>
-                  <Suspense
-                    fallback={<p className="mt-3 text-xs text-subtle">درس‌های مرتبط بارگذاری می‌شود…</p>}
-                  >
-                    <EventLessonCards links={event.relatedLessons} />
-                  </Suspense>
-                </>
+                <Suspense
+                  fallback={<p className="mt-3 text-xs text-subtle">درس‌های مرتبط بارگذاری می‌شود…</p>}
+                >
+                  <EventLessonCards links={event.relatedLessons} />
+                </Suspense>
               ) : null}
               {relatedTerms.length > 0 && (
                 <div className="mt-5">

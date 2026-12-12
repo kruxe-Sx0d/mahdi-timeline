@@ -1,6 +1,6 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Current status (2026-12-11)
 
@@ -31,6 +31,9 @@ those sentences describe the moment the session ended, not the current state.
   `c0face0`. It adds the `/map` route, a local Natural Earth basemap and geography on 7 of the 8 places
   (کوه رضوی stays list-only). **The branch is not pushed, not merged and not deployed**, so the live site
   still has no `/map`; its report is at the end of this file.
+- **Session 3A.1** (branch `fix/session-3a-review-findings`, from `b72ccd5`) fixes the eight findings of the
+  Session 3A code review. It is **not pushed, not merged and not deployed**; its report is at the end of this
+  file.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -910,3 +913,86 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 - `askari-surveillance` lists قم among its locations, which the place filter surfaces; the event text is
   about Samarra. This is inherited data, not a map bug, and needs a content decision.
 - No place page exists; a place is reachable only inside event pages and `/map`.
+
+---
+
+# Session 3A.1 — remediation of the Session 3A review findings (2026-12-12)
+
+## Git
+- Starting commit: `b72ccd5` (`origin/main`, the Session 3B merge; contains the Session 3A merge `ac5ab69`).
+- Branch: `fix/session-3a-review-findings`, created from the verified `origin/main`.
+- Final commit: the commit that adds this report.
+- No push, no merge, no deploy, no Wrangler command. Branch `fix/historical-map-usability` (Session 3C) and
+  `main` are untouched.
+- `npm ci` is not possible in this repository: there is no `package-lock.json`, the project installs with
+  `bun.lock`. The isolated worktree was prepared with `bun install --frozen-lockfile`.
+
+This session fixes only the eight confirmed findings of the Session 3A code review (`F1`–`F8`). Event IDs,
+dates, sources, event-to-lesson links and lesson text were not changed; 19 lesson links are still spread over
+the same 19 events and four lessons.
+
+## Corrections
+
+| ID | Status | Change |
+|---|---|---|
+| F1 | Fixed | `eventsForLesson` now sorts with `sortEvents`, so every lesson page lists its events oldest first. The lesson page for «دوره آل بویه» now shows ۳۳۴، ۳۵۲، ۴۱۳، ۴۳۶ and ۴۶۰ AH instead of the file order. |
+| F2 | Fixed | `EventLessonCards` imports a course only for the courses an event actually references. A C1 event no longer downloads the C2 chunk, and an event without links downloads neither. The heading moved into the cards block, so the same component owns the loading, empty and filled states. |
+| F3 | Fixed | Lesson order renders through `formatCount`, so the card reads «درس ۴» like the rest of the site. |
+| F4 | Fixed | The overview range comes from the events: `eventYearRange` reads `dates.sortYear` and prints «۵۸ رویداد از ۶۸۶ تا ۱۶۹۹ م». Period boundaries are no longer used for this sentence. |
+| F5 | Fixed | An advanced filter from the URL opens the panel and the summary names the active filters («فیلتر فعال: اندیشه مهدویت»). The visitor can still close the panel; it opens again when the filter combination changes. |
+| F6 | Fixed | The section heading and its explanatory sentence live inside the cards block and appear only when at least one reference resolves. A stale reference renders no heading, no paragraph and no empty list. |
+| F7 | Fixed | `validateDatasets` now fails when any event or glossary record carries `relatedLessons` but no course list was supplied. A dataset with no lesson links still validates without the course argument. |
+| F8 | Fixed | The Mecca caption now says the photograph is from the early 20th century and not a picture of the 317 AH attack. File, creator, source URL, licence and alt text are unchanged. |
+
+## Files changed
+- `src/components/EventLessonCards.tsx` — per-course dynamic imports, Persian numerals, own heading, empty state.
+- `src/pages/EventDetail.tsx` — the lesson block decides on resolved data; the duplicated heading was removed.
+- `src/components/CourseViews.tsx`, `src/pages/IranShiaLessonPage.tsx` — unchanged code, chronological order now
+  comes from `eventsForLesson` (verified in the browser on both courses).
+- `src/utils/courseLinks.ts`, `src/utils/dateUtils.ts` — sorting in the reverse direction, new `eventYearRange`.
+- `src/components/TimelineOverview.tsx` — event-based year range.
+- `src/components/Filters.tsx` — discoverable advanced filters.
+- `src/utils/dataValidation.ts` — no silent skip of course checks.
+- `src/data/events.json`, `src/data/images.json` — the Mecca caption only (one field in each file).
+- Tests: `courseLinks.test.ts`, `dataValidation.test.ts`, `dateUtils.test.ts` extended; `content.test.ts` and
+  `placeGeo.test.ts` now pass the course list to validation.
+
+## Checks
+- `npm run check`: typecheck, ESLint, **123 tests in 13 files**, data validation and build all pass. Warnings
+  are still only the two inherited undated people.
+- `scripts/timeline-check.mjs` **30/30**, `scripts/browser-check.mjs` **49/49**,
+  `scripts/iran-shia-check.mjs` **125/125**, `scripts/mahdism-iran-check.mjs` **151/151**.
+- Browser checks done by hand at 1280×900 and 390×844: both lesson pages in date order, «درس ۴», overview
+  «۵۸ رویداد از ۶۸۶ تا ۱۶۹۹ م», the advanced panel opening with one, two and three active filters, collapsing,
+  reopening after a new filter, clearing one filter without clearing the others, reload keeping both filters
+  and the open panel, and no horizontal overflow.
+
+## Bundle and network (production build)
+| Chunk | Before (`b72ccd5`) | After |
+|---|---|---|
+| entry `index` | 765.31 kB (197.91 gzip) | 765.40 kB (197.89 gzip) |
+| `TimelinePage` | 17.84 kB | 18.54 kB |
+| `EventDetail` | 16.13 kB | 15.54 kB |
+| `EventLessonCards` | 1.17 kB | 2.47 kB |
+| `iranShia` | 128.84 kB | 128.91 kB |
+| `mahdismIran` | 130.28 kB | 130.36 kB |
+
+Measured with the resource timing API on the built site:
+
+| Page | Before | After |
+|---|---|---|
+| C1 event `/timeline/buyid-baghdad` | `EventLessonCards` + `iranShia` + `mahdismIran` (260.29 kB) | `EventLessonCards` + `iranShia` (131.38 kB) |
+| C2 event `/timeline/mukhtar-revolt` | both courses | `EventLessonCards` + `mahdismIran` (132.83 kB) |
+| event without links `/timeline/baghdad-founded` | both courses | no course chunk |
+| lesson page `/learn/iran-shia/buyid-period` | `iranShia` | `iranShia` (unchanged) |
+
+## Remaining limitations
+- An event whose only stored references are stale still gives `<section>` its top border, because the page
+  cannot know the resolution result before the course chunk loads. No heading, paragraph or list appears.
+  Validation (F7) now blocks such data.
+- No event currently links two lessons of the same course, so that case is covered by unit tests
+  (`resolves several lessons of one course in order`) and not by a browser route.
+- The F6 empty-result branch cannot occur in the shipped data; it is covered by the resolver tests and by the
+  component returning nothing when the resolved list is empty.
+- The sitewide back/forward filter history behaviour is unchanged (filters still replace the history entry),
+  as it was before Session 3A.
