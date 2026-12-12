@@ -1236,3 +1236,78 @@ remain at `b72ccd5`; the work sits only on `fix/historical-map-usability`.
 
 No push, merge, Wrangler command or Cloudflare change was made. `main` and `origin/main` stay at
 `b72ccd5`; the work sits only on `feature/complete-international-borders`.
+
+## Final integration and release (2026-12-12)
+
+### Integration
+
+- Worktree `../mahdi-integration`, branch `integration/final-release`, created from the verified
+  `origin/main` `b72ccd5`. Dependencies installed with `bun install --frozen-lockfile`.
+- Merges, in order, all with `--no-ff` and no rebase or squash:
+  1. `fix/session-3a-review-findings` (`3e39d9d`) → merge `69514f7`.
+  2. `fix/historical-map-usability` (`d9dd2b7`) → merge `1287bca`.
+  3. `feature/complete-international-borders` (`9cf7ab2`, which already contains 3C) → merge `3213a54`.
+  4. Session 3C.1 fix, committed directly on the integration branch → `dbb1d25`.
+  5. Integration branch merged into `main` → `d438a68`.
+- Conflicts: one merge conflicted, the 3C merge, and only in `docs/progress.md` (the summary block and the
+  end-of-file reports). Resolution kept every report: 3B merged note, 3A.1 report, 3C report, and later the
+  3D report. No code file conflicted. The 3D merge auto-merged the same file.
+- `git worktree list` showed no other agent working; the original working directory stayed on
+  `fix/historical-map-usability` and was never changed.
+
+### Session 3C.1 — mobile map controls
+
+- Worktree `../mahdi-3c1` (branch `fix/map-mobile-control-hit-testing`) held no commits and no uncommitted
+  changes, so nothing was lost. The fix was written on the integration branch.
+- Cause: the control strip had no stacking order. Cluster and marker buttons are `z-20` / `z-10` and are
+  siblings of the strip, so a cluster marker painted over the strip and took the tap at 390×844.
+- Fix: the strip is `z-30`, above every marker, and each button is 44×44 CSS pixels (`size-11`) with a
+  `size-5` icon. Marker and cluster click handling, the cluster list, drag and pinch are unchanged.
+- `scripts/map-check.mjs` now runs three zoom steps at 390×844 and checks `document.elementFromPoint()` at
+  the centre of `+`, `−` and reset. Each control receives the hit (its own icon or path is returned).
+  Measured before the deploy: 44×44 px each, all three receive, no horizontal overflow.
+
+### Checks on the integrated tree
+
+- `npm run check`: typecheck, ESLint, **143 tests in 14 files**, data validation and build pass.
+- `scripts/map-check.mjs` **70/70**; `scripts/browser-check.mjs` **49/49**; `scripts/timeline-check.mjs`
+  **30/30**; `scripts/iran-shia-check.mjs` **125/125**; `scripts/mahdism-iran-check.mjs` **151/151**
+  (run with `BASE_URL=http://127.0.0.1:5351`; without it the script targets port 5352).
+- Border data after the merge: 2,028 lines, 18,918 points, 64 labels, Natural Earth 5.1.2.
+- Session 3D's 15 collapsed pieces reconciled: all 15 are clipped pieces whose vertices fall on the box
+  edge and collapse to one point after 3-decimal rounding, so they have no length. Verification against the
+  source found 0 unknown vertices and 0 unmatched interior endpoints, and all 188 intersecting source
+  features are present. No meaningful border segment is missing.
+- Console: no errors on `/`, `/timeline`, `/map`, the event page or `/glossary` at 1280×900 and 390×844;
+  no failed requests; no horizontal overflow. The map chunk is still requested only on `/map`.
+
+### Push
+
+- `origin/main` went from `b72ccd5` to `d438a68` (fast-forward, no force). Remote `main` was confirmed with
+  `git ls-remote` to equal the local commit. No feature branch was pushed.
+
+### Deploy
+
+- No GitHub Actions workflow exists, so there is no auto-deploy. `npx wrangler whoami` showed a valid login.
+- `npm run build` then `npx wrangler deploy` from the integration worktree on `main`. Worker `mahdi`,
+  static assets from `./dist`, SPA fallback, no bindings and no new resources.
+- Version ID `0cb2c910-35f8-4aa8-98c2-c88ebd087de5`, 30 assets uploaded, live at
+  https://mahdi.kruxe.workers.dev.
+- This documentation commit follows the deployed build and changes no asset.
+
+### Live verification
+
+- `/`, `/timeline`, `/map`, `/timeline/mukhtar-revolt`, `/glossary`, `/map?place=samarra` return 200 with the
+  expected titles and h1, no console errors, no failed requests and no overflow.
+- Deep-link refresh on `/learn/iran-shia/buyid-period` and `/timeline/mukhtar-revolt` serves the SPA and the
+  correct page. Both course pages and their first lessons open.
+- Deployed asset hashes match the build: `index-BNfr8lOx.js`, `HistoricalMap-CkkTBYvy.js`,
+  `MapPage-DMBLoveP.js`.
+- `/map` at 390×844 after three zoom steps: 2,028 border paths, country label «ایران», two clusters and two
+  markers, three 44×44 controls that all receive the hit at their centre.
+
+### Preserved after release
+
+- Branches kept: `integration/final-release`, `fix/session-3a-review-findings`, `fix/historical-map-usability`,
+  `feature/complete-international-borders`, `fix/map-mobile-control-hit-testing`, and all older branches.
+- Worktrees kept: `../mahdi-3c1`, `../mahdi-3d`, `../mahdi-integration`, plus the original directory.
