@@ -1,24 +1,32 @@
 /**
  * Builds the local basemap extras from Natural Earth (public domain):
- * modern country boundary lines and country label points, clipped to the
+ * international land-boundary lines and country label points, clipped to the
  * region the map shows. The output is committed; the map never fetches tiles.
  *
  * Sources:
+ *   ne_10m_admin_0_boundary_lines_land.geojson (international land borders, 1:10m)
  *   ne_110m_admin_0_countries.geojson          (label points, Persian names)
- *   ne_110m_admin_0_boundary_lines_land.geojson (shared land borders)
+ *
+ * The border file is pinned to the Natural Earth 5.1.2 release tag. Only
+ * international land-boundary lines are used: no admin-1 provinces, no
+ * maritime boundaries and no country polygon outlines.
  *
  * Usage: node scripts/build-geography.mjs
  */
+import { createHash } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 
 const BBOX = { west: 10, east: 75, south: 8, north: 48 }
-const TOLERANCE = 0.05 // degrees, Douglas-Peucker
+/** Coordinates keep three decimals (~110 m) and are not simplified away. */
+const DECIMALS = 3
 const OUT = new URL('../src/data/geography/countries.json', import.meta.url)
 
+const NE_TAG = 'v5.1.2'
+const NE_VERSION = '5.1.2'
 const COUNTRIES_URL =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson'
+  `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${NE_TAG}/geojson/ne_110m_admin_0_countries.geojson`
 const BORDERS_URL =
-  'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_boundary_lines_land.geojson'
+  `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${NE_TAG}/geojson/ne_10m_admin_0_boundary_lines_land.geojson`
 
 const inside = ([longitude, latitude]) =>
   longitude >= BBOX.west &&
@@ -79,50 +87,21 @@ function clipLine(points) {
   return pieces
 }
 
-function projectionDistance(point, start, end) {
-  const [x, y] = point
-  const [x1, y1] = start
-  const [x2, y2] = end
-  const dx = x2 - x1
-  const dy = y2 - y1
-  const lengthSquared = dx * dx + dy * dy
-  let t = lengthSquared === 0 ? 0 : ((x - x1) * dx + (y - y1) * dy) / lengthSquared
-  t = Math.max(0, Math.min(1, t))
-  return Math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
-}
-
-function simplify(points, tolerance) {
-  if (points.length < 3) return points
-  let worst = 0
-  let index = 0
-  for (let i = 1; i < points.length - 1; i += 1) {
-    const distance = projectionDistance(points[i], points[0], points[points.length - 1])
-    if (distance > worst) {
-      worst = distance
-      index = i
-    }
-  }
-  if (worst <= tolerance) return [points[0], points[points.length - 1]]
-  return [
-    ...simplify(points.slice(0, index + 1), tolerance).slice(0, -1),
-    ...simplify(points.slice(index), tolerance),
-  ]
-}
-
+const factor = 10 ** DECIMALS
 const round = ([longitude, latitude]) => [
-  Math.round(longitude * 100) / 100,
-  Math.round(latitude * 100) / 100,
+  Math.round(longitude * factor) / factor,
+  Math.round(latitude * factor) / factor,
 ]
 
+/** Rounding only. No small border is dropped to save bytes. */
 function clean(points) {
-  const simplified = simplify(points, TOLERANCE).map(round)
-  const deduped = simplified.filter(
+  const rounded = points.map(round)
+  return rounded.filter(
     (point, index) =>
       index === 0 ||
-      point[0] !== simplified[index - 1][0] ||
-      point[1] !== simplified[index - 1][1],
+      point[0] !== rounded[index - 1][0] ||
+      point[1] !== rounded[index - 1][1],
   )
-  return deduped
 }
 
 function ringArea(ring) {
@@ -159,27 +138,39 @@ const fetchJson = async (url) => {
   if (!response.ok) throw new Error(`${response.status} for ${url}`)
   const text = await response.text()
   const size = Buffer.byteLength(text)
-  return { data: JSON.parse(text), size }
+  const sha256 = createHash('sha256').update(text).digest('hex')
+  return { data: JSON.parse(text), size, sha256 }
 }
 
 const bordersSource = await fetchJson(BORDERS_URL)
 const borders = []
+const sourceFeatures = bordersSource.data.features.length
+let emptyFeatures = 0
+const excluded = { noGeometry: 0, outsideExtent: 0, degenerate: 0 }
 for (const feature of bordersSource.data.features) {
   const { geometry } = feature
-  if (!geometry) continue
+  if (!geometry) {
+    excluded.noGeometry += 1
+    continue
+  }
+  emptyFeatures += 1
   const lines =
     geometry.type === 'LineString'
       ? [geometry.coordinates]
       : geometry.type === 'MultiLineString'
         ? geometry.coordinates
         : []
+  let touched = false
   for (const line of lines) {
     for (const piece of clipLine(line)) {
       if (!piece.every(inside)) continue
+      touched = true
       const cleaned = clean(piece)
       if (cleaned.length > 1) borders.push(cleaned)
+      else excluded.degenerate += 1
     }
   }
+  if (!touched) excluded.outsideExtent += 1
 }
 
 const countriesSource = await fetchJson(COUNTRIES_URL)
@@ -212,16 +203,32 @@ for (const feature of countriesSource.data.features) {
   })
 }
 
+const intersecting = sourceFeatures - excluded.noGeometry - excluded.outsideExtent
 const output = {
   provenance: {
-    dataset: 'Natural Earth 1:110m admin 0 boundary lines and label points',
+    dataset:
+      'Natural Earth ne_10m_admin_0_boundary_lines_land (international land boundaries) and ne_110m_admin_0_countries label points',
+    version: NE_VERSION,
+    tag: NE_TAG,
     sources: [BORDERS_URL, COUNTRIES_URL],
+    sourceSha256: {
+      borders: bordersSource.sha256,
+      countries: countriesSource.sha256,
+    },
     license: 'Public domain (Natural Earth, naturalearthdata.com)',
-    note: 'Modern country borders and modern country names, for orientation only. They do not describe any historical political boundary.',
+    note: 'Modern international land borders and modern country names, for orientation only. They do not describe any historical political boundary, and Natural Earth is not a legal statement about disputed or undefined borders.',
     bbox: BBOX,
-    simplification: `Liang-Barsky clip to the region box, Douglas-Peucker ${TOLERANCE} degrees, coordinates rounded to 2 decimals`,
+    boundaryTypes: 'International land-boundary lines only; no admin-1 provinces, no maritime boundaries, no country polygon outlines.',
+    simplification: `Liang-Barsky clip to the region box, no Douglas-Peucker simplification, coordinates rounded to ${DECIMALS} decimals`,
+    counts: {
+      sourceFeatures,
+      featuresWithGeometry: emptyFeatures,
+      featuresIntersectingExtent: intersecting,
+      includedLines: borders.length,
+      excluded,
+    },
     generated: new Date().toISOString().slice(0, 10),
-    labelNames: 'NAME_FA and LABEL_X/LABEL_Y fields of the same dataset',
+    labelNames: 'NAME_FA and LABEL_X/LABEL_Y fields of the 1:110m countries dataset (unchanged)',
   },
   borders,
   labels,
@@ -231,7 +238,11 @@ writeFileSync(OUT, `${JSON.stringify(output)}\n`)
 console.log(
   `borders: ${borders.length} lines, ${borders.reduce((sum, line) => sum + line.length, 0)} points; labels: ${labels.length}`,
 )
+console.log(
+  `source features: ${sourceFeatures}, intersecting: ${intersecting}, excluded: ${JSON.stringify(excluded)}`,
+)
 console.log('source sizes', bordersSource.size, countriesSource.size)
+console.log('border sha256', bordersSource.sha256)
 console.log('output bytes', Buffer.byteLength(JSON.stringify(output)))
 console.log(
   labels
