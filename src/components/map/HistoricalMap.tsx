@@ -1,5 +1,5 @@
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   PointerEvent as ReactPointerEvent,
@@ -9,7 +9,7 @@ import countriesData from "../../data/geography/countries.json";
 import landData from "../../data/geography/region-land.json";
 import { cx } from "../../lib/cx";
 import type { Place } from "../../types/place";
-import { isApproximate, placeCoordinate } from "../../utils/geo";
+import { isApproximate, placeCoordinate, projectUnit } from "../../utils/geo";
 import {
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -38,6 +38,36 @@ import {
  */
 
 type Ring = number[][];
+
+/**
+ * Border geometry in map units (0..1), not screen pixels. The border layer is
+ * drawn once and moved with one SVG transform, so panning and zooming never
+ * re-project thousands of points.
+ */
+const BORDER_STROKE = 1.1
+const toUnitPath = (points: number[][]) => {
+  let path = "";
+  points.forEach(([longitude, latitude], index) => {
+    const unit = projectUnit(longitude, latitude);
+    path += `${index === 0 ? "M" : "L"}${unit.x.toFixed(6)} ${unit.y.toFixed(6)}`;
+  });
+  return path;
+};
+
+/** Border paths never change; only the parent transform does. */
+const BorderPaths = memo(function BorderPaths({
+  paths,
+}: {
+  paths: string[];
+}) {
+  return (
+    <>
+      {paths.map((path, index) => (
+        <path key={index} d={path} />
+      ))}
+    </>
+  );
+});
 type Line = number[][];
 
 const PALETTE = countriesData as unknown as {
@@ -242,9 +272,15 @@ export default function HistoricalMap({
     [toPath],
   );
   const borderPaths = useMemo(
-    () => PALETTE.borders.map((line) => toPath(line, false)),
-    [toPath],
+    () => PALETTE.borders.map((line) => toUnitPath(line)),
+    [],
   );
+  const borderTransform = useMemo(() => {
+    const center = projectUnit(camera.lon, camera.lat);
+    const translateX = MAP_WIDTH / 2 - center.x * camera.scale;
+    const translateY = MAP_HEIGHT / 2 - center.y * camera.scale;
+    return `translate(${translateX.toFixed(3)} ${translateY.toFixed(3)}) scale(${camera.scale.toFixed(3)})`;
+  }, [camera.lon, camera.lat, camera.scale]);
 
   // --- Clusters -----------------------------------------------------------
   const clusterRadiusUnits = CLUSTER_RADIUS_PX / pxPerUnit;
@@ -656,14 +692,13 @@ export default function HistoricalMap({
           <g
             fill="none"
             stroke="var(--map-border)"
-            strokeWidth={1.1}
+            strokeWidth={BORDER_STROKE / camera.scale}
             strokeLinejoin="round"
             strokeLinecap="round"
+            transform={borderTransform}
             data-borders
           >
-            {borderPaths.map((path, index) => (
-              <path key={index} d={path} />
-            ))}
+            <BorderPaths paths={borderPaths} />
           </g>
         </svg>
 
