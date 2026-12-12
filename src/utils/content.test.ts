@@ -27,6 +27,14 @@ describe('content datasets', () => {
     expect(errors).toEqual([])
   })
 
+  it('ties the Askari surveillance event to Samarra only', () => {
+    const event = datasets.events.find((entry) => entry.id === 'askari-surveillance')
+    expect(event?.relatedLocations).toEqual(['samarra'])
+    // The Ghulat groups in Kufa, Basra and Qom stay as context in the text.
+    expect(event?.description).toContain('قم')
+    expect(event?.description).toContain('کوفه')
+  })
+
   it('has a readable article for every learning level', () => {
     const levels = new Set(articles.map((article) => article.level))
     expect(levels.has('beginner')).toBe(true)

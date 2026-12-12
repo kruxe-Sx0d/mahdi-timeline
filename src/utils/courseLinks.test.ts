@@ -99,6 +99,23 @@ describe('event to course lesson links', () => {
     )
   })
 
+  it('keeps only the lesson that teaches each Qom-related event', () => {
+    // The lesson link exists only where the lesson text explains the event.
+    // al-Kafi's Qom transmission is stated in lesson 2; the other three events
+    // are not taught by any lesson and stay unlinked.
+    expect(lessonsForEvent(eventWith('kulayni-kafi'), courses).map((link) => link.lessonId)).toEqual([
+      'early-shia-communities',
+    ])
+    for (const id of ['ibn-ruh-qom', 'saduq-kamal', 'saduq-birth']) {
+      expect(lessonsForEvent(eventWith(id), courses)).toEqual([])
+      expect(eventWith(id).relatedLessons ?? []).toEqual([])
+    }
+
+    const lessonTwo = eventsForLesson(events, 'iran-shia', 'early-shia-communities').map((event) => event.id)
+    expect(lessonTwo).toContain('kulayni-kafi')
+    expect(lessonTwo).not.toContain('askari-surveillance')
+  })
+
   it('resolves several lessons of one course in order', () => {
     const event = {
       ...eventWith('buyid-baghdad'),
