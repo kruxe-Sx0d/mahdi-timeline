@@ -35,6 +35,10 @@ those sentences describe the moment the session ended, not the current state.
   modern country borders with Persian country names from Natural Earth. **The branch is not pushed, not
   merged and not deployed.** Its report is at the end of this file. Coordinates and place records are
   unchanged.
+- **Session 3D (complete international borders) is built on branch `feature/complete-international-borders`**,
+  from `d9dd2b7`. It replaces the 1:110m border lines with the full Natural Earth 1:10m international
+  land-boundary layer. **The branch is not pushed, not merged and not deployed.** Its report is at the end of
+  this file. Coordinates, labels, clustering and the land layer are unchanged.
 - **Open research items** carried into Session D: the Nurbakhsh biography (source access), the Zaydi
   conversions in Gilan and Mazandaran, the level of consultation of Sachedina and Amir-Moezzi, a 202 AH
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
@@ -1069,3 +1073,80 @@ coastline and none was drawn over the sea at random. Problems found this way and
 
 No push, merge, Wrangler command or Cloudflare change was made in this session. `main` and `origin/main`
 remain at `b72ccd5`; the work sits only on `fix/historical-map-usability`.
+
+## Session 3D — complete international land borders (2026-12-12)
+
+- **Session:** 3D. **Branch:** `feature/complete-international-borders`. **Start revision:** `d9dd2b7`
+  (`fix/historical-map-usability`). **Worktree:** `../mahdi-3d`. **Code commit:** `4d054cb`; this report is
+  the commit after it.
+- **Scope:** borders between countries only. No province, state or other internal boundary was added, and
+  no historical boundary is drawn.
+
+### Dataset
+
+- Natural Earth **1:10m Admin 0 — Boundary Lines — Land Boundaries**, file
+  `ne_10m_admin_0_boundary_lines_land.geojson`, release **5.1.2** (tag `v5.1.2` of
+  `nvkelso/natural-earth-vector`). 2,284,669 bytes, SHA-256
+  `74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a`. Public domain.
+- The file is the dedicated land-boundary layer. Admin 1 provinces, maritime boundaries and exclusive
+  economic zones, and country polygon outlines were not used. Attributes inspected before processing:
+  `FEATURECLA`, `ADM0_LEFT`, `ADM0_RIGHT`, `TYPE`, `NOTE`, `MIN_ZOOM`, `ne_id`.
+- Country names and label points still come from `ne_110m_admin_0_countries` (`NAME_FA`, `LABEL_X`,
+  `LABEL_Y`), unchanged, so no Persian name was invented or rewritten.
+
+### Coverage and counts
+
+- Map extent: lon 10–75, lat 8–48, the same box the land layer is clipped to. The fitted view and the
+  widest allowed zoom-out (0.9×) stay well inside it, so no clip edge is visible.
+- Source features: **515**. Features whose geometry intersects the extent: **188**. Features included:
+  **188** (every one). Excluded: **327** outside the extent, **0** without geometry. **15** clipped pieces
+  collapsed to a single point after rounding (a border that only touches the box edge) and were dropped.
+- Output: **2,028 border lines, 18,918 points, 308,234 bytes** in `src/data/geography/countries.json`
+  (was 124 lines, 807 points, 17,147 bytes). No Douglas–Peucker simplification; coordinates rounded to
+  3 decimals (about 110 m). The 64 label records are unchanged.
+- `scripts/build-geography.mjs` regenerates the file and records the dataset version, tag, source hashes and
+  the counts above in `provenance`.
+
+### Geometry integrity
+
+- Every output vertex is either a source vertex (rounded) or lies on the clip box edge: 0 unknown vertices.
+- 2,008 endpoints lie inside the box; every one is shared with another piece or is a source line end
+  (tripoint or coast): 0 unmatched endpoints, so no segment was broken by the clip.
+- No duplicate lines: 0 of 2,028 share the same start, middle and end point.
+- Shared borders are continuous because the source stores each border once; nothing was merged or redrawn.
+
+### Rendering
+
+- The border geometry is projected once into map units (0..1) and drawn as one SVG group moved by a single
+  `translate(...) scale(...)` transform. Panning and zooming therefore move the layer with the camera
+  instead of re-projecting 18,918 points on every frame. Stroke stays 1.1 map units, so its on-screen width
+  is the same as before, and it keeps `--map-border` (warm tan), apart from the 0.75-unit coastline stroke.
+- Land, coastlines, country labels, markers, clustering, zoom and pan code are unchanged.
+
+### Verification
+
+- Alignment: 18–60 sampled border vertices per view, at the fitted view, 2× and 5× zoom, at 1280×900 and
+  390×844. Largest deviation from the projection formula: **0.017 px**.
+- Screenshots inspected at 1280×900 and 390×844: fitted view, zoomed Iran–Iraq, zoomed Turkey and
+  neighbours, zoomed Afghanistan and neighbours. Borders are continuous, distinct from the coastline, and
+  do not shift while panning or zooming.
+- `npm run check`: typecheck, ESLint, **136 tests in 14 files**, data validation and build pass.
+  `scripts/map-check.mjs` **68/68** (includes two-finger pinch, one-finger pan, drag panning, clustering and
+  marker alignment). `scripts/browser-check.mjs` **49/49**.
+- Load: map ready in 476–517 ms and 0 long tasks, against 502–563 ms on `d9dd2b7`.
+- Bundle: `HistoricalMap` 51.48 kB → **342.97 kB (19.83 → 112.86 kB gzip)**; entry `index` unchanged at
+  765.31 kB. The map chunk is still requested only on `/map`.
+
+### Remaining limitations
+
+- The land and coastline layer is still 1:110m. Near a coast, a 1:10m border can end a few kilometres past
+  the coarse 1:110m coastline at high zoom. The border geometry itself is not altered.
+- Natural Earth is a cartographic dataset, not a legal statement. Disputed or undefined boundaries are
+  drawn as the source draws them, including its «Indefinite» lines, and no commentary was added.
+- Two-finger pinch was verified through CDP touch events in headless Chrome only; no real phone or tablet
+  was used.
+
+### Proof of no deployment
+
+No push, merge, Wrangler command or Cloudflare change was made. `main` and `origin/main` stay at
+`b72ccd5`; the work sits only on `feature/complete-international-borders`.
