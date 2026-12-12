@@ -1,6 +1,7 @@
 import { courseMeta } from '../lib/courseMeta'
 import type { Course, CourseId } from '../types/course'
 import type { EventLessonRef, HistoricalEvent } from '../types/event'
+import { sortEvents } from './dateUtils'
 
 /**
  * The only authoritative source of event ↔ lesson relationships is the
@@ -69,14 +70,20 @@ export function lessonsForEvent(event: HistoricalEvent | undefined, courses: Cou
   return resolveLessonRefs(event.relatedLessons ?? [], courses)
 }
 
-/** The reverse direction, derived from the event records on every call. */
+/**
+ * The reverse direction, derived from the event records on every call.
+ * Results use the same chronological order as the unified timeline, so a
+ * lesson never lists a newer event before an older one.
+ */
 export function eventsForLesson(
   events: HistoricalEvent[],
   courseId: CourseId,
   lessonId: string,
 ): HistoricalEvent[] {
-  return events.filter((event) =>
-    (event.relatedLessons ?? []).some((ref) => ref.course === courseId && ref.lessonId === lessonId),
+  return sortEvents(
+    events.filter((event) =>
+      (event.relatedLessons ?? []).some((ref) => ref.course === courseId && ref.lessonId === lessonId),
+    ),
   )
 }
 

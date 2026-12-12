@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { chronologicallySortedEvents, sortedPeriods } from '../data/index'
 import { courseIds, courseMeta } from '../lib/courseMeta'
 import { eventsWithLessonLinks, lessonRefCount } from '../utils/courseLinks'
-import { formatCount, toPersianDigits } from '../utils/dateUtils'
+import { eventYearRange, formatCount, toPersianDigits } from '../utils/dateUtils'
 
 /** One tint per era, reused by the ribbon above the cards. */
 const eraColors = ['var(--chart-2)', 'var(--chart-1)', 'var(--chart-3)', 'var(--chart-5)']
@@ -29,8 +29,7 @@ export function TimelineOverview() {
   )
 
   const total = eras.reduce((sum, era) => sum + era.count, 0)
-  const firstYear = Math.min(...eras.map((era) => era.period.startYear))
-  const lastYear = Math.max(...eras.map((era) => era.period.endYear))
+  const years = eventYearRange(chronologicallySortedEvents)
   const linkedEvents = eventsWithLessonLinks(chronologicallySortedEvents).length
 
   return (
@@ -43,7 +42,14 @@ export function TimelineOverview() {
           </h2>
         </div>
         <p className="numeric text-2xs text-subtle">
-          {formatCount(total)} رویداد از {toPersianDigits(firstYear)} تا {toPersianDigits(lastYear)} م
+          {years ? (
+            <>
+              {formatCount(total)} رویداد از {toPersianDigits(years.first)} تا{' '}
+              {toPersianDigits(years.last)} م
+            </>
+          ) : (
+            <>{formatCount(total)} رویداد</>
+          )}
         </p>
       </div>
 

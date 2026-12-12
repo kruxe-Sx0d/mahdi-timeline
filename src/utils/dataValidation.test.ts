@@ -1,15 +1,43 @@
 import { describe, expect, it } from 'vitest'
 
 import { datasets, type Datasets } from '../data/index'
+import { iranShiaCourse } from '../data/iranShia'
+import { mahdismIranCourse } from '../data/mahdismIran'
+import type { Course } from '../types/course'
 import { validateDatasets } from './dataValidation'
+
+const courses: Course[] = [iranShiaCourse, mahdismIranCourse]
 
 function clone(): Datasets {
   return JSON.parse(JSON.stringify(datasets)) as Datasets
 }
 
+/** Drops every lesson link so a dataset-only call is valid again. */
+function withoutLessonLinks(): Datasets {
+  const data = clone()
+  for (const event of data.events) delete event.relatedLessons
+  for (const term of data.glossary) delete term.relatedLessons
+  return data
+}
+
 describe('validateDatasets', () => {
-  it('accepts the shipped datasets', () => {
+  it('accepts the shipped datasets with course data', () => {
+    const { errors } = validateDatasets(datasets, [], courses)
+    expect(errors).toEqual([])
+  })
+
+  it('rejects lesson links when no course data is supplied', () => {
     const { errors } = validateDatasets(datasets)
+    expect(errors).toContain(
+      'events: relatedLessons are present but no course data was supplied to validation',
+    )
+    expect(errors).toContain(
+      'glossary: relatedLessons are present but no course data was supplied to validation',
+    )
+  })
+
+  it('accepts a dataset without lesson links and without course data', () => {
+    const { errors } = validateDatasets(withoutLessonLinks())
     expect(errors).toEqual([])
   })
 
