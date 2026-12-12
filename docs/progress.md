@@ -921,7 +921,9 @@ newspapers in Istanbul, Cairo and London, and a 202 AH source for Fatima Ma'suma
 
 - Starting commit: `b72ccd5` (merge of Session 3B into `main`), verified with `git log` and a clean tree.
 - Branch: `fix/historical-map-usability`, created from `b72ccd5`.
-- Final branch commit: `PENDING_HASH` (recorded after the commit; no push, no merge, no deploy).
+- Code commit: `1ba16bd` `fix(map): improve marker selection and map interactions`. This report follows it as
+  a small documentation commit on the same branch; `git log --oneline fix/historical-map-usability` shows the
+  branch tip. No push, no merge, no deploy.
 - Session 3B files were inspected as they are, not from the earlier report.
 
 ### Root causes of the reported faults
