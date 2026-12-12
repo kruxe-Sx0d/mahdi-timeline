@@ -836,31 +836,31 @@ export default function HistoricalMap({
         <div
           data-map-control
           onPointerDown={(event) => event.stopPropagation()}
-          className="absolute top-2 end-2 flex flex-row gap-1 sm:flex-col"
+          className="absolute top-2 end-2 z-30 flex flex-row gap-1 sm:flex-col"
         >
           <button
             type="button"
             onClick={() => zoomBy(ZOOM_STEP)}
             aria-label="بزرگ‌نمایی نقشه"
-            className="flex size-8 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink sm:size-9"
+            className="flex size-11 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink"
           >
-            <Plus className="size-4" aria-hidden />
+            <Plus className="size-5" aria-hidden />
           </button>
           <button
             type="button"
             onClick={() => zoomBy(1 / ZOOM_STEP)}
             aria-label="کوچک‌نمایی نقشه"
-            className="flex size-8 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink sm:size-9"
+            className="flex size-11 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink"
           >
-            <Minus className="size-4" aria-hidden />
+            <Minus className="size-5" aria-hidden />
           </button>
           <button
             type="button"
             onClick={resetView}
             aria-label="بازگشت به نمای کامل"
-            className="flex size-8 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink sm:size-9"
+            className="flex size-11 items-center justify-center rounded-sm border border-line bg-page/85 text-ink-2 backdrop-blur-sm transition-colors hover:text-ink"
           >
-            <RotateCcw className="size-4" aria-hidden />
+            <RotateCcw className="size-5" aria-hidden />
           </button>
         </div>
 

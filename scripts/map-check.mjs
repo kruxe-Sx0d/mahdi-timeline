@@ -629,6 +629,36 @@ for (const [width, height] of [
   record(`the zoom control works at ${width}px`, Boolean(mobileZoom?.visible) && after.scale > before.scale, JSON.stringify(mobileZoom))
 
   if (width === 390) {
+    // Session 3C.1: a cluster marker must never sit on top of the controls.
+    for (let step = 0; step < 3; step += 1) {
+      await clickElement(`document.querySelector('[aria-label="بزرگ‌نمایی نقشه"]')`)
+    }
+    const controlHits = await evaluate(`(() => {
+      const controls = [...document.querySelectorAll('[data-map-control] button')]
+      return controls.map((control) => {
+        const rect = control.getBoundingClientRect()
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+        return {
+          label: control.getAttribute('aria-label'),
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+          hit: hit ? hit.tagName.toLowerCase() : null,
+          receives: Boolean(hit && (control === hit || control.contains(hit))),
+        }
+      })
+    })()`)
+    record(
+      'every map control receives pointer events after three zoom steps at 390px',
+      controlHits.length === 3 && controlHits.every((entry) => entry.receives),
+      JSON.stringify(controlHits.map((entry) => `${entry.label}: ${entry.receives ? 'control' : entry.hit}`)),
+    )
+    record(
+      'every map control is at least 44x44 CSS pixels at 390px',
+      controlHits.length === 3 && controlHits.every((entry) => entry.width >= 44 && entry.height >= 44),
+      JSON.stringify(controlHits.map((entry) => `${entry.width}x${entry.height}`)),
+    )
+    await clickElement(`document.querySelector('[aria-label="بازگشت به نمای کامل"]')`)
+
     const clusterClickable = await evaluate(`(() => {
       const cluster = document.querySelector('[data-cluster]')
       if (!cluster) return false
