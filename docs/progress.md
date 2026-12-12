@@ -1311,3 +1311,66 @@ No push, merge, Wrangler command or Cloudflare change was made. `main` and `orig
 - Branches kept: `integration/final-release`, `fix/session-3a-review-findings`, `fix/historical-map-usability`,
   `feature/complete-international-borders`, `fix/map-mobile-control-hit-testing`, and all older branches.
 - Worktrees kept: `../mahdi-3c1`, `../mahdi-3d`, `../mahdi-integration`, plus the original directory.
+
+## Session 3D.1 — Qom location and event-to-lesson links (2026-12-12)
+
+### Git
+
+- Start: `126ce11295f681567cb3fb3f54c31690d152d2c2` on `origin/main`, confirmed with `git cat-file -t` and
+  `git merge-base --is-ancestor`. The remote had not advanced.
+- Worktree `../mahdi-qom-fix`, branch `fix/qom-event-location-and-lesson-links`. The original directory and
+  the other worktrees were not changed.
+- `npm ci` cannot run in this repository (no `package-lock.json`); the worktree was installed with
+  `bun install --frozen-lockfile`.
+
+### Issue A — `askari-surveillance` locations
+
+Source: `iranica-askari`, Heinz Halm, *Encyclopaedia Iranica*, Vol. II, Fasc. 7, p. 769,
+https://www.iranicaonline.org/articles/askari-abu-mohammad-hasan-b (section: the imamate and the Ghulat
+groups). The page was opened and read; the event's own `sourceIds` cite only this entry.
+
+| Location | Source sentence (exact) | Decision |
+|---|---|---|
+| سامرا | «He died on 8 Rabīʿ I 260/January 1, 874 in Sāmarrā» | Kept: the imamate was lived and ended there. |
+| کوفه | «the Namīrīya, the adherents of Moḥammad b. Noṣayr Namīrī … in Kūfa» | Removed: the Namīrīya is a background group, not a central participant. |
+| قم | «the Ḥasakīya, the supporters and disciples of ʿAlī b. Ḥasaka, in Qom» | Removed: same reason; the event did not take place in Qom. |
+
+- The event is the Abbasid surveillance of the eleventh imam, so the only place it happened is Samarra.
+  Kufa, Basra and Qom are named only as places where Ghulat groups were active. Basra and Madāʾen never
+  appeared in `relatedLocations`.
+- Final `relatedLocations`: `["samarra"]`. The contextual sentence stays in `description`
+  («در همین سالها گروههایی از غالیان … در کوفه، بصره و قم فعال بودند»), so no information was lost.
+- Side effect on the site: the Qom place filter no longer lists this event; the map count for Qom drops by
+  one event. Coordinates, map geometry and the place records are untouched.
+- `relatedPeople` (`hasan-al-askari`) is unchanged: he is the central participant.
+
+### Issue B — event-to-lesson links
+
+Lesson 2 `early-shia-communities` was read in full, as were all nine C2 lessons and the other C1 lessons.
+
+| Event | Lesson 2 evidence (≤15 words) | Alternative lesson | Decision |
+|---|---|---|---|
+| `kulayni-kafi` | «حدود ۸۰ درصد روایات الکافی کلینی از عالمان قم نقل شده است» | none (lesson 4 does not discuss hadith collections) | Existing link kept; it is the same link Session 3A added and documented. |
+| `ibn-ruh-qom` | Not covered | C2 lesson 1 «دو غیبت و یک پرسش» explains mediation and its end in 941, but not this correspondence | No link |
+| `saduq-kamal` | Not covered | none; no lesson names Sheykh Saduq, Kamāl al-Dīn or the travel to Nishapur | No link |
+| `saduq-birth` | Not covered | none; no lesson names his birth or his father | No link |
+
+- No lesson names Ḥosayn b. Ruh, Sheykh Saduq, Ebn Bābawayh, Kamāl al-Dīn or Nīshāpūr in this context.
+  A link for those three events would rest only on the shared city or period, which the brief forbids.
+- `askari-surveillance` stays unlinked (Session 3A.1 removal, no new evidence).
+- Total lesson references stay at 19; nothing was added or removed.
+- Lesson 2 was not modified. Word count by one method (JSON text, punctuation stripped, whitespace split):
+  **1,437 before and 1,437 after**; under the 1,800 cap. No lesson text was added, so no new source was
+  needed.
+
+### Files changed
+
+- `src/data/events.json` — `relatedLocations` of `askari-surveillance` only.
+- `src/utils/content.test.ts`, `src/utils/filterEvents.test.ts`, `src/utils/courseLinks.test.ts` — focused tests.
+- `docs/progress.md` — this report.
+
+### Checks
+
+- `npm run check`: typecheck, ESLint, tests, data validation and build.
+- `scripts/timeline-check.mjs`, `scripts/iran-shia-check.mjs`, `scripts/mahdism-iran-check.mjs`,
+  `scripts/browser-check.mjs` and `scripts/map-check.mjs` re-run against the built site.

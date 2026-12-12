@@ -97,6 +97,14 @@ describe('filterEvents', () => {
     expect(mahdism.length + iranShia.length).toBeLessThan(chronologicallySortedEvents.length)
   })
 
+  it('keeps Qom off the Askari surveillance event', () => {
+    const qom = filterEvents(chronologicallySortedEvents, filters({ place: 'qom' }), searchIndex)
+    expect(qom.map((event) => event.id)).not.toContain('askari-surveillance')
+
+    const samarra = filterEvents(chronologicallySortedEvents, filters({ place: 'samarra' }), searchIndex)
+    expect(samarra.map((event) => event.id)).toContain('askari-surveillance')
+  })
+
   it('filters only events that link to any lesson', () => {
     const linked = filterEvents(chronologicallySortedEvents, filters({ course: 'linked' }), searchIndex)
     expect(linked).toHaveLength(19)

@@ -185,7 +185,8 @@ describe('event to place relationships', () => {
 
   it('derives the place side from the event records', () => {
     const kufaEvents = events.filter((event) => event.relatedLocations.includes('kufa'))
-    expect(kufaEvents).toHaveLength(8)
+    // 7 since Session 3D.1 removed Kufa from askari-surveillance.
+    expect(kufaEvents).toHaveLength(7)
     expect(kufaEvents.map((event) => event.id)).toContain('mukhtar-revolt')
   })
 
@@ -193,13 +194,13 @@ describe('event to place relationships', () => {
     const event = events.find((entry) => entry.id === 'mukhtar-revolt')!
     const next = withEvent({ ...event, relatedLocations: [] })
     const kufaEvents = next.filter((entry) => entry.relatedLocations.includes('kufa'))
-    expect(kufaEvents).toHaveLength(7)
+    expect(kufaEvents).toHaveLength(6)
   })
 
   it('moves the reverse relationship when the event link changes', () => {
     const event = events.find((entry) => entry.id === 'mukhtar-revolt')!
     const next = withEvent({ ...event, relatedLocations: ['qom'] })
-    expect(next.filter((entry) => entry.relatedLocations.includes('kufa'))).toHaveLength(7)
+    expect(next.filter((entry) => entry.relatedLocations.includes('kufa'))).toHaveLength(6)
     expect(next.filter((entry) => entry.relatedLocations.includes('qom')).map((entry) => entry.id)).toContain(
       'mukhtar-revolt',
     )
