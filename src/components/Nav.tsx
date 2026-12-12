@@ -20,13 +20,13 @@ const links = [
 function Brand() {
   return (
     <Link to="/" className="group flex items-center gap-3 rounded-sm">
-      <span
-        aria-hidden
-        className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/60"
-      >
-        <span className="absolute inset-x-0 top-1/2 h-px bg-gold opacity-40" />
-        <span className="size-2 rounded-full bg-gold" />
-      </span>
+      <img
+        src="/brand/mahdi-timeline-logo.svg"
+        alt=""
+        width={36}
+        height={36}
+        className="size-9 shrink-0"
+      />
       <span className="flex flex-col gap-0.5 leading-tight">
         <span className="text-base font-bold text-ink">گاه‌شمار مهدویت</span>
         <span className="numeric font-latin text-2xs tracking-[0.22em] text-subtle uppercase">
