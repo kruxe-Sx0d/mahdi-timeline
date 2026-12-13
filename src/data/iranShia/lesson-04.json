@@ -48,7 +48,8 @@
         "این عالمان به دربار بویهیان نزدیک بودند، اما استقلال نسبی خود را حفظ می‌کردند. حمایت امیران، مجال بحث و نوشتن فراهم می‌کرد، اما محتوای بحث را تعیین نمی‌کرد. به همین دلیل، کلام امامیه در این دوره به یک نظام منسجم تبدیل شد.",
         "مدرسه‌های خصوصی و حلقه‌های درس، شکل اصلی آموزش بودند. کتابخانه‌ها نیز اهمیت داشتند. بغداد، نجف و کربلا به مراکز زیارتی و آموزشی شیعه تبدیل شدند و پیوند میان ایران و عراق را تقویت کردند.",
         "بویهیان در کنار عالمان، از شاعران و نویسندگان نیز پشتیبانی می‌کردند. بریتانیکا می‌گوید فردوسی و متنبی از جمله کسانی بودند که در این دوره جایگاه یافتند. دربار بویهی، فارسی و عربی را در کنار هم پرورش می‌داد. این ترکیب زبانی، در شکل‌گیری فرهنگ ایرانی-اسلامی سده‌های بعد اثر گذاشت."
-      ]
+      ],
+      "imageId": "buyid-coin-muayyad"
     },
     {
       "heading": "پایان دوره بویهی",
@@ -93,7 +94,24 @@
     "گرایش دینی بویهیان از زیدیه به امامیه تغییر کرد، اما یکدست نبود.",
     "دوره بویهی زمان شکوفایی کلام امامیه و آیین‌های عمومی شیعه بود."
   ],
-  "terms": ["buyids", "imamiyya", "zaydiyya", "ismailiyya", "kalam", "khilafat-abbasi"],
-  "articles": ["shia-community-abbasid", "occultation-theology", "cities-of-shia"],
-  "sources": ["iranica-buyids", "britannica-buyid", "iranica-iran-islam-advent", "iranica-baghdad", "iranica-bibliographies"]
+  "terms": [
+    "buyids",
+    "imamiyya",
+    "zaydiyya",
+    "ismailiyya",
+    "kalam",
+    "khilafat-abbasi"
+  ],
+  "articles": [
+    "shia-community-abbasid",
+    "occultation-theology",
+    "cities-of-shia"
+  ],
+  "sources": [
+    "iranica-buyids",
+    "britannica-buyid",
+    "iranica-iran-islam-advent",
+    "iranica-baghdad",
+    "iranica-bibliographies"
+  ]
 }

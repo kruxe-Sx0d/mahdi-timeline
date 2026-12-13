@@ -2,12 +2,13 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock, Compass, Link2 } 
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { articleById, events, termById } from '../data/index'
+import { articleById, events, imageById, termById } from '../data/index'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import type { Course, CourseId, CourseLesson } from '../types/course'
 import { eventsForLesson } from '../utils/courseLinks'
 import { formatCount } from '../utils/dateUtils'
 import { Container } from './Container'
+import { ContextFigure } from './ContextFigure'
 import { PageHeader } from './PageHeader'
 import { SectionHeading } from './SectionHeading'
 import { SourceList } from './SourceList'
@@ -225,6 +226,9 @@ export function CourseLessonView({ course, lesson, lessons, basePath }: CourseLe
                     <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                   ))}
                 </div>
+                {section.imageId && imageById.get(section.imageId) && (
+                  <ContextFigure image={imageById.get(section.imageId)!} className="mt-5" />
+                )}
               </section>
             ))}
           </div>

@@ -16,7 +16,7 @@ export function ContextFigure({ image, className }: { image: ImageCredit; classN
         className="aspect-[16/9] w-full bg-surface-2 object-cover"
       />
       <figcaption className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <span className="text-xs leading-relaxed text-muted">{image.caption}</span>
+        <span className="min-w-0 text-xs leading-relaxed text-muted">{image.caption}</span>
         <span className="font-latin text-2xs text-subtle" dir="ltr">
           {image.creator}
           {' · '}

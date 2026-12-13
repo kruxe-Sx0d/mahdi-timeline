@@ -2,8 +2,9 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Link2 } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
 import { Container } from '../components/Container'
+import { ContextFigure } from '../components/ContextFigure'
 import { SourceList } from '../components/SourceList'
-import { articleById, events, termById } from '../data/index'
+import { articleById, events, imageById, termById } from '../data/index'
 import { iranShiaCourse, iranShiaLessonById, sortedIranShiaLessons } from '../data/iranShia'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { eventsForLesson } from '../utils/courseLinks'
@@ -104,6 +105,9 @@ export function IranShiaLessonPage() {
                     <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                   ))}
                 </div>
+                {section.imageId && imageById.get(section.imageId) && (
+                  <ContextFigure image={imageById.get(section.imageId)!} className="mt-5" />
+                )}
               </section>
             ))}
           </div>

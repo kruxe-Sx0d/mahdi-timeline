@@ -27,7 +27,8 @@
         "شاه اسماعیل در ژوئیه ۱۵۰۱ میلادی تبریز را از آق‌قویونلوها گرفت و خود را شاه خواند. بریتانیکا می‌گوید او با وجود اکثریت سنی، تشیع را دین رسمی اعلام کرد و آیین و نماز شیعی را در مسجدهای قلمرو خود اجرا کرد. در ده سال بعد، بخش بزرگ ایران و استان‌های بغداد و موصل را گرفت.",
         "ایرانیکا تصویر پیچیده‌تری می‌دهد. شاه اسماعیل در آغاز، خود را تجسم دوباره علی علیه‌السلام، بازگشت امام دوازدهم و حتی ذات الهی خواند. این ادعاها در چارچوب تشیع غالیانه آن دوره فهمیده می‌شد، نه فقه امامیه. گسترش تشیع در سال‌های نخست، همراه با اجبار و در همین شکل بود.",
         "در سال ۱۵۱۴ میلادی، شاه اسماعیل در چالدران از سلطان سلیم عثمانی شکست خورد. این شکست ضربه‌ای به اقتدار مذهبی او بود و در سال‌های بعد، شکل غالیانه تشیع کنار گذاشته شد. این گذار، یکی از مهم‌ترین تحولات دوره صفوی است."
-      ]
+      ],
+      "imageId": "shah-ismail-chehel-sotoun"
     },
     {
       "heading": "عالمان مهاجر و ساختن نهاد دینی",
@@ -94,7 +95,23 @@
     "عالمان مهاجر، به‌ویژه از جبل عامل، نهاد دینی صفوی را ساختند.",
     "سیاست دولت، بحث علمی و آیین مردمی سه لایه جداگانه بودند."
   ],
-"terms": ["imamiyya","twelver","zaydiyya","ismailiyya","taqiyya","sayyid","safavid-dynasty"],
-  "articles": ["islam-to-twelver-shia", "shia-community-abbasid", "cities-of-shia"],
-  "sources": ["iranica-iran-shiism-safavids", "britannica-safavid", "iranica-iran-islam-advent"]
+  "terms": [
+    "imamiyya",
+    "twelver",
+    "zaydiyya",
+    "ismailiyya",
+    "taqiyya",
+    "sayyid",
+    "safavid-dynasty"
+  ],
+  "articles": [
+    "islam-to-twelver-shia",
+    "shia-community-abbasid",
+    "cities-of-shia"
+  ],
+  "sources": [
+    "iranica-iran-shiism-safavids",
+    "britannica-safavid",
+    "iranica-iran-islam-advent"
+  ]
 }

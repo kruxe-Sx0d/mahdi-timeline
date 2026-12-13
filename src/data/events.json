@@ -40,7 +40,15 @@
         "course": "mahdism-iran",
         "lessonId": "mahdism-and-early-expectations"
       }
-    ]
+    ],
+    "image": {
+      "src": "/images/kufa-mosque-2016.webp",
+      "alt": "مسجد کوفه، عکس ۲۰۱۶",
+      "caption": "مسجد کوفه در عکس ۲۰۱۶؛ عکس امروزی است، نه تصویری تاریخی. مختار در ۶۶ ق از همین شهر قیام کرد و لقب «مهدی» را برای نخستین بار در مقیاس سیاسی به کار برد.",
+      "credit": "David Stanley  in Nanaimo, Canada now on flickr; originally from panoramio",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kufa_Mosque_(4).jpg"
+    }
   },
   {
     "id": "ibn-hanafiyya-death",
@@ -231,7 +239,15 @@
     "sourceIds": [
       "iranica-askari",
       "daftary-history"
-    ]
+    ],
+    "image": {
+      "src": "/images/samarra-domes-east-1913.webp",
+      "alt": "نمای شرقی گنبدهای حرم سامرا، عکس ۱۹۱۱ تا ۱۹۱۳",
+      "caption": "نمای شرقی حرم امام هادی و امام عسکری و بنای غیبت در عکس هرتسفلد. انتقال دو امام به سامرا در دوره متوکل، این شهر را به کانون امامیه بدل کرد.",
+      "credit": "Ernst Herzfeld",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_East_View_of_the_Domes_of_Shrine_of_Imam_al-Hadi_and_Imam_al-Askari,_and_of_Ghaibat_al-Mahdi.jpg"
+    }
   },
   {
     "id": "ali-hadi-death",
@@ -303,7 +319,15 @@
     ],
     "sourceIds": [
       "iranica-askari"
-    ]
+    ],
+    "image": {
+      "src": "/images/samarra-shrine-domes-1913.webp",
+      "alt": "نمای گنبدهای حرم امام هادی و امام عسکری و بنای غیبت در سامرا، عکس ۱۹۱۱ تا ۱۹۱۳",
+      "caption": "عکس تاریخی ارنست هرتسفلد از مجموعه زیارتی سامرا (حدود ۱۹۱۱ تا ۱۹۱۳)؛ گنبدهای حرم دو امام و بنای معروف به «غیبت» در آن دیده می‌شود. عکس، وضع بنا را پیش از بازسازی سده بیستم ثبت کرده است.",
+      "credit": "Ernst Herzfeld",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_View_of_the_Domes_of_Shrine_of_Imam_al-Hadi_and_Imam_al-Askari,_and_of_Ghaibat_al-Mahdi.jpg"
+    }
   },
   {
     "id": "mahdi-birth",
@@ -891,7 +915,15 @@
       "saduq-kamal",
       "tusi-ghayba"
     ],
-    "featured": true
+    "featured": true,
+    "image": {
+      "src": "/images/samarra-ghaibat-dome-1913.webp",
+      "alt": "گنبد آسیب‌دیده بنای غیبت در سامرا، عکس حدود ۱۹۱۳",
+      "caption": "گنبد آسیب‌دیده بنای غیبت در عکس هرتسفلد، حدود ۱۹۱۳. عکس وضع بنا را پیش از بازسازی‌های سده بیستم نشان می‌دهد.",
+      "credit": "Ernst Herzfeld",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_View_of_Damaged_Dome_of_Ghaibat_al-Mahdi.jpg"
+    }
   },
   {
     "id": "major-occultation-begins",
@@ -929,7 +961,15 @@
         "course": "mahdism-iran",
         "lessonId": "mahdism-and-early-expectations"
       }
-    ]
+    ],
+    "image": {
+      "src": "/images/samarra-ghaibat-view-1913.webp",
+      "alt": "بنای معروف به غیبت در سامرا، عکس حدود ۱۹۱۳",
+      "caption": "عکس هرتسفلد از بنای معروف به «غیبت» در سامرا، حدود ۱۹۱۳؛ بنایی که در روایت‌های متأخر به محل غیبت امام دوازدهم نسبت داده شده است.",
+      "credit": "Ernst Herzfeld",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Excavation_of_Samarra_(Iraq),_Shiite_Shrine_Complex,_View_of_Ghaibat_al-Mahdi.jpg"
+    }
   },
   {
     "id": "kulayni-kafi",
@@ -1093,7 +1133,15 @@
       "iranica-ebn-babawayh",
       "iranica-mahdi-concept",
       "saduq-kamal"
-    ]
+    ],
+    "image": {
+      "src": "/images/ibn-babawayh-cemetery.webp",
+      "alt": "گورستان ابن‌بابویه در ری، عکس ۲۰۱۹",
+      "caption": "گورستان ابن‌بابویه در ری، عکس ۲۰۱۹ (عکس امروزی). صدوق در ۳۸۱ ق در ری درگذشت و آرامگاهش نام این گورستان شد.",
+      "credit": "GTVM92",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibn_Babawayh_Cemetery_2551.jpg"
+    }
   },
   {
     "id": "mufid-death",

@@ -1374,3 +1374,96 @@ Lesson 2 `early-shia-communities` was read in full, as were all nine C2 lessons 
 - `npm run check`: typecheck, ESLint, tests, data validation and build.
 - `scripts/timeline-check.mjs`, `scripts/iran-shia-check.mjs`, `scripts/mahdism-iran-check.mjs`,
   `scripts/browser-check.mjs` and `scripts/map-check.mjs` re-run against the built site.
+
+## Session 3E — visual content audit and contextual images (2026-12-13)
+
+### What the audit found
+
+Counts were recomputed from the data files on `origin/main` (`d1ad132`), not copied from older notes.
+
+| Area | Before | After |
+| --- | --- | --- |
+| Timeline events with an image | 24 / 58 | 30 / 58 |
+| Articles with a hero image | 7 / 19 | 8 / 19 |
+| Lessons with a section figure | 0 / 19 | 8 / 19 |
+| Image manifest entries | 42 | 56 |
+| Local image files | 42 | 56 |
+
+People biographies (21), facts (30) and glossary terms (70) carry no images before or after.
+
+### Decisions
+
+| Page / content | Current visual | Gap | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Home | Hero, feature cards, image archive block | none | already illustrated | The archive grid already shows six photographs. |
+| Timeline cards | Thumbnail only when the event has one | 28 events had none | add image to the 6 events with a real subject | Only events with a documented place or object got one. |
+| Event pages | `EventFigure` under the summary | same 6 events | add image | See the list below. |
+| C1 lessons | None | 10 lessons, no figures | section figure in 4 lessons | One photograph per lesson, placed in the section it explains. |
+| C2 lessons | None | 9 lessons, no figures | section figure in 4 lessons | Same rule. |
+| Articles | Hero photo on 7 of 19 | Conceptual articles | 1 added, 11 left without | A portrait or scene would be invented; text only is honest. |
+| People (21) | None | No authentic portraits | no image needed | A modern drawing of an Imam or a scholar is decoration, not evidence. |
+| Facts (30) | None | Short statements | no image needed | No fact is about one object or building. |
+| Glossary (70) | None | Terms, not things | no image needed | Only «سرداب» could use a photo, and the file found is already used on the occultation event. |
+| About / image archive | Six featured photos + count | none | already illustrated | The grid and the manifest count update by themselves. |
+| Map | Historical map with markers | none | no image needed | Out of scope in this session. |
+
+### Images added (all licences read on the Commons file page)
+
+Samarra, Ernst Herzfeld excavation photographs, 1911–1913, public domain:
+
+| File | Placed on |
+| --- | --- |
+| `samarra-shrine-domes-1913.webp` | event `askari-surveillance` |
+| `samarra-ghaibat-view-1913.webp` | event `major-occultation-begins` |
+| `samarra-domes-east-1913.webp` | event `mutawakkil-samarra` |
+| `samarra-ghaibat-dome-1913.webp` | event `samarri-final-letter` |
+| `samarra-hadi-askari-shrine-1913.webp` | article `succession-crisis-article` |
+
+Other files:
+
+| File | Creator | Licence | Placed on |
+| --- | --- | --- | --- |
+| `kufa-mosque-2016.webp` | David Stanley | CC BY 2.0 | event `mukhtar-revolt` (modern photo) |
+| `ibn-babawayh-cemetery.webp` | GTVM92 | CC BY-SA 4.0 | event `saduq-kamal` (modern photo) |
+| `tehran-parliament-1906.webp` | unknown | public domain | C1 `qajar-constitutional`, section 3 |
+| `shah-ismail-chehel-sotoun.webp` | ca. 1647 artist | public domain | C1 `safavid-establishment`, section 2 |
+| `fatima-masumeh-shrine.webp` | Amir Pashaei | CC BY-SA 4.0 | C1 `early-shia-communities`, section 1 (modern photo) |
+| `arg-karim-khan.webp` | Mostafameraji | CC BY-SA 4.0 | C1 `afsharid-zand`, section 4 (modern photo) |
+| `ahmad-al-ahsai-drawing.webp` | unknown | public domain | C2 `qajar-shaykhism`, section 2 (19th-century drawing) |
+| `ardabil-sheikh-safi-shrine.webp` | MAF70 | CC BY-SA 4.0 | C2 `safavid-origins-and-mahdist-claims`, section 1 (modern photo) |
+| `house-of-the-bab-2008.webp` | NicholasJB | CC BY-SA 3.0 | C2 `from-shaykhism-to-babism`, section 3 (modern photo) |
+
+Reused: `buyid-coin-muayyad` on C1 `buyid-period`, section 4. No other existing image was repeated.
+
+### Data model and rendering
+
+- `src/types/course.ts`: `CourseSection` gains an optional `imageId`.
+- `src/components/CourseViews.tsx` (C2) and `src/pages/IranShiaLessonPage.tsx` (C1) render that image with
+  the existing `ContextFigure` under the section paragraphs.
+- `src/utils/dataValidation.ts` rejects an unknown lesson `imageId`, the same way it already checks articles.
+- `ContextFigure` and `EventFigure`: the caption span got `min-w-0`, so a long Persian caption wraps instead
+  of running past the card edge.
+- `scripts/iran-shia-check.mjs`: the «no stray Latin words» check now ignores `figcaption`, because the photo
+  credit is Latin by design. The prose scan itself is unchanged.
+
+### Budget and bundle
+
+- 14 new files, 1,961 KB in total (largest 189 KB); each is WebP, 1600 px at most. No existing file changed.
+- Main bundle `index-*.js`: 765.2 kB before, 779.8 kB after; gzip 198.8 kB → 201.5 kB. The growth is the new
+  manifest records and event captions, which ship in the data chunk; no component was added to the entry.
+
+### Checks
+
+- `npm run check`: pass (146 tests, 14 files, 2 known date warnings).
+- `scripts/browser-check.mjs` 49/49, `scripts/timeline-check.mjs` 30/30, `scripts/iran-shia-check.mjs` 125/125,
+  `scripts/mahdism-iran-check.mjs` 151/151.
+- Manual view at 1280×900 and 390×844: event, C1 lesson, C2 lesson, article and the About archive; no broken
+  image, no horizontal overflow, captions and credits visible.
+
+### Gaps left for a later session
+
+- C2 `ilkhanid-timurid-movements`: the Jami' al-Tawarikh miniature could not be downloaded (the file page
+  returned 404); no other licensed image was verified for that lesson.
+- No authentic image was found for the tawqi' collections, the wikala network, the Samarra succession crisis
+  (event), or the four deputies as people, so those stay text-only.
+- 21 person biographies have no image, by decision.

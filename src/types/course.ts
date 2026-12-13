@@ -6,6 +6,8 @@ export type CourseId = 'iran-shia' | 'mahdism-iran'
 export interface CourseSection {
   heading: string
   paragraphs: string[]
+  /** Optional photograph from the image manifest (see images.json). */
+  imageId?: string
 }
 
 export interface CourseChronologyEntry {

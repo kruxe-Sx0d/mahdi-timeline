@@ -738,6 +738,7 @@ export function validateCourse(course: Course, data: Datasets, label: string): V
   const termIds = new Set(data.glossary.map((term) => term.id))
   const articleIds = new Set(data.articles.map((article) => article.id))
   const sourceIds = new Set(data.sources.map((source) => source.id))
+  const imageIds = new Set(data.images.map((image) => image.id))
   const lessonIds = new Set<string>()
   const orders = new Set<number>()
 
@@ -794,6 +795,9 @@ export function validateCourse(course: Course, data: Datasets, label: string): V
         if (!isNonEmptyString(section.heading)) errors.push(`${sectionPath}: heading required`)
         else if (LATIN_LETTER.test(section.heading)) {
           errors.push(`${sectionPath}: heading contains Latin letters`)
+        }
+        if (section.imageId !== undefined && !imageIds.has(section.imageId)) {
+          errors.push(`${sectionPath}: unknown imageId "${section.imageId}"`)
         }
         if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
           errors.push(`${sectionPath}: at least one paragraph is required`)

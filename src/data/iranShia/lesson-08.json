@@ -39,7 +39,8 @@
         "انقلاب مشروطه از سال ۱۹۰۵ تا ۱۹۱۱ میلادی ادامه یافت. هدف اصلی آن برپایی حکومت قانون بود. در نیمه دوم سده نوزدهم، روشنفکران ایرانی با روزنامه، ترجمه و آموزش نو آشنا شدند و خواستار اصلاحات شدند.مشکلات اقتصادی و دخالت روسیه و بریتانیا نیز به نارضایتی افزود.",
         "در سال ۱۹۰۵ میلادی، اعتراض‌ها با موضوعاتی مانند اجرای عدالت و برکناری حاکم تهران آغاز شد. در ژانویه ۱۹۰۶، شاه فرمان ایجاد «عدالتخانه» را صادر کرد. در اوت ۱۹۰۶، فرمان مشروطیت صادر شد و در اکتبر همان سال مجلس اول تشکیل شد.",
         "قانون اساسی در ۲۷ دسامبر ۱۹۰۶ تصویب شد. متمم آن در سال ۱۹۰۷ بحث‌های شدیدی برانگیخت. در ژوئن ۱۹۰۸، محمدعلی شاه با کودتا مجلس را به توپ بست. در ژوئیه ۱۹۰۹، مشروطه‌خواهان پیروز شدند و مشروطه بازگشت. اما این پیروزی، وحدت پیشین را از میان برد."
-      ]
+      ],
+      "imageId": "tehran-parliament-1906"
     },
     {
       "heading": "دو موضع دینی در برابر مشروطه",
@@ -93,7 +94,27 @@
     "عالمان درباره مشروطه یک موضع نداشتند؛ برخی پشتیبان و برخی مخالف بودند.",
     "مشروطه آغاز بحث‌های سیاسی معاصر در تشیع ایران است."
   ],
-"terms": ["imamiyya","twelver","ghaybat-kubra","intizar","taqiyya","kalam","qajar-dynasty","marjaiyyat","ijtihad","akhbari","usuli"],
-  "articles": ["occultation-theology", "why-ghayba-doctrine", "intizar"],
-  "sources": ["iranica-iran-shiism-safavids", "iranica-constitutional-revolution", "iranica-iran-islam-advent"]
+  "terms": [
+    "imamiyya",
+    "twelver",
+    "ghaybat-kubra",
+    "intizar",
+    "taqiyya",
+    "kalam",
+    "qajar-dynasty",
+    "marjaiyyat",
+    "ijtihad",
+    "akhbari",
+    "usuli"
+  ],
+  "articles": [
+    "occultation-theology",
+    "why-ghayba-doctrine",
+    "intizar"
+  ],
+  "sources": [
+    "iranica-iran-shiism-safavids",
+    "iranica-constitutional-revolution",
+    "iranica-iran-islam-advent"
+  ]
 }

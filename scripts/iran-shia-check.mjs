@@ -120,8 +120,12 @@ for (const id of IDS) {
   const terms = await evaluate(`document.querySelectorAll('a[href^="/glossary#term-"]').length`)
   const latin = await evaluate(
     `(() => {
-      const text = document.querySelector('.article-prose')?.innerText ?? ''
-      return (text.match(/[A-Za-z]{3,}/g) || []).join(',')
+      const prose = document.querySelector('.article-prose')
+      if (!prose) return ''
+      // Photo credits are Latin by design; the prose itself must stay Persian.
+      const copy = prose.cloneNode(true)
+      copy.querySelectorAll('figcaption').forEach((node) => node.remove())
+      return (copy.innerText.match(/[A-Za-z]{3,}/g) || []).join(',')
     })()`,
   )
   record(`${id}: h1 renders`, h1.length > 5, h1.slice(0, 40))
