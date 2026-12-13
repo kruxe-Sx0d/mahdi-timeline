@@ -96,7 +96,7 @@ export function Nav() {
       />
 
       {open && (
-        <div id="mobile-nav" className="border-t border-line/60 bg-page/90 backdrop-blur-xl md:hidden">
+        <div id="mobile-nav" className="border-t border-line/60 bg-page/90 backdrop-blur-md md:hidden">
           <Container className="py-3">
             <nav aria-label="ناوبری موبایل" className="flex flex-col">
               {links.map((link) => (

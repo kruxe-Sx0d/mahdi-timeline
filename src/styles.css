@@ -19,14 +19,43 @@
   --surface-3: rgb(38 80 63 / 0.7);
   --glass: linear-gradient(
     152deg,
-    rgb(232 209 158 / 0.11),
-    rgb(12 37 29 / 0.72) 46%,
-    rgb(34 30 46 / 0.62)
+    rgb(236 216 172 / 0.12),
+    rgb(9 32 25 / 0.6) 44%,
+    rgb(24 32 40 / 0.54)
   );
-  --glass-border: rgb(198 228 206 / 0.15);
+  /* Tier 1 — floating: the only surfaces that blur the page behind them. */
+  --glass-float: linear-gradient(
+    152deg,
+    rgb(240 221 180 / 0.13),
+    rgb(8 30 24 / 0.56) 44%,
+    rgb(20 28 38 / 0.5)
+  );
+  /* Tier 2 — surface: cards and panels, translucent fill but no blur. */
+  --glass-surface: linear-gradient(
+    150deg,
+    rgb(238 219 178 / 0.1),
+    rgb(11 34 27 / 0.76) 46%,
+    rgb(20 33 32 / 0.7)
+  );
+  /* Tier 3 — reading: calm, nearly opaque. */
+  --glass-quiet: linear-gradient(150deg, rgb(18 44 35 / 0.95), rgb(12 34 27 / 0.97));
+  --glass-border: rgb(198 228 206 / 0.12);
+  --glass-border-bottom: rgb(0 0 0 / 0.32);
+  --glass-sheen: rgb(255 255 255 / 0.05);
+  --glass-edge-light: rgb(255 255 255 / 0.12);
+  --glass-edge-shade: rgb(0 0 0 / 0.28);
   --glass-shadow:
-    0 1px 0 rgb(255 255 255 / 0.06) inset,
-    0 30px 70px -40px rgb(0 0 0 / 0.95);
+    0 1px 0 var(--glass-edge-light) inset,
+    0 -1px 0 var(--glass-edge-shade) inset,
+    0 2px 10px -8px rgb(1 12 9 / 0.65),
+    0 18px 40px -32px rgb(1 12 9 / 0.8);
+  --glass-shadow-float:
+    0 1px 0 rgb(255 255 255 / 0.1) inset,
+    0 -1px 0 rgb(0 0 0 / 0.3) inset,
+    0 4px 14px -10px rgb(1 12 9 / 0.7),
+    0 30px 70px -40px rgb(0 0 0 / 0.92);
+  --glass-blur-float: 18px;
+  --glass-saturate: 150%;
   --line: rgb(186 216 192 / 0.13);
   --line-strong: rgb(198 228 204 / 0.28);
   --ink: #f7f4e8;
@@ -60,7 +89,8 @@
   --map-label: rgb(236 231 212 / 0.72);
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
-    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 1px 0 rgb(255 255 255 / 0.1) inset,
+    0 3px 12px -8px rgb(0 0 0 / 0.65),
     0 28px 70px -34px rgb(0 0 0 / 0.95);
 }
 
@@ -74,15 +104,41 @@
   --surface-3: rgb(226 243 231 / 0.94);
   --glass: linear-gradient(
     148deg,
-    rgb(255 255 255 / 0.96) 0%,
-    rgb(220 245 230 / 0.9) 38%,
-    rgb(252 241 214 / 0.86) 70%,
-    rgb(249 230 227 / 0.84) 100%
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(224 245 232 / 0.84) 38%,
+    rgb(252 243 220 / 0.8) 70%,
+    rgb(250 234 230 / 0.78) 100%
   );
-  --glass-border: rgb(44 92 60 / 0.2);
+  --glass-float: linear-gradient(
+    148deg,
+    rgb(255 255 255 / 0.86) 0%,
+    rgb(230 247 238 / 0.8) 44%,
+    rgb(250 242 224 / 0.78) 100%
+  );
+  --glass-surface: linear-gradient(
+    148deg,
+    rgb(255 255 255 / 0.92) 0%,
+    rgb(230 247 238 / 0.88) 40%,
+    rgb(253 246 228 / 0.86) 100%
+  );
+  --glass-quiet: linear-gradient(150deg, rgb(255 253 247 / 0.98), rgb(245 251 247 / 0.97));
+  --glass-border: rgb(44 92 60 / 0.18);
+  --glass-border-bottom: rgb(44 92 60 / 0.15);
+  --glass-sheen: rgb(255 255 255 / 0.55);
+  --glass-edge-light: rgb(255 255 255 / 0.95);
+  --glass-edge-shade: rgb(44 92 60 / 0.08);
   --glass-shadow:
+    0 1px 0 var(--glass-edge-light) inset,
+    0 -1px 0 var(--glass-edge-shade) inset,
+    0 1px 3px -2px rgb(28 70 44 / 0.14),
+    0 16px 34px -30px rgb(28 70 44 / 0.4);
+  --glass-shadow-float:
     0 1px 0 rgb(255 255 255 / 0.95) inset,
-    0 22px 44px -34px rgb(28 70 44 / 0.4);
+    0 -1px 0 rgb(44 92 60 / 0.08) inset,
+    0 3px 8px -6px rgb(28 70 44 / 0.2),
+    0 22px 44px -34px rgb(28 70 44 / 0.42);
+  --glass-blur-float: 16px;
+  --glass-saturate: 135%;
   --line: rgb(44 92 60 / 0.16);
   --line-strong: rgb(44 92 60 / 0.34);
   --ink: #131a10;
@@ -117,7 +173,8 @@
   --shadow-card: var(--glass-shadow);
   --shadow-raise:
     0 1px 0 rgb(255 255 255 / 0.95) inset,
-    0 24px 50px -32px rgb(28 48 32 / 0.32);
+    0 3px 10px -8px rgb(28 48 32 / 0.22),
+    0 24px 50px -32px rgb(28 48 32 / 0.34);
 }
 
 @theme {
@@ -230,13 +287,48 @@ h4 {
 
 /* ---------- glass system ---------- */
 
+/*
+  Three tiers, one system:
+  1 floating — navbar and sticky bars; the only tier with backdrop blur.
+  2 surface  — cards, heroes and image frames; translucent fill, no blur.
+  3 reading  — panels holding prose or source lists; nearly opaque.
+*/
 .glass {
-  background: var(--glass);
+  /* A faint top sheen reads as a light source; no image and under 3% of the fill. */
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 24%),
+    var(--glass-surface);
   border: 1px solid var(--glass-border);
   border-top-color: var(--gold-line);
+  border-bottom-color: var(--glass-border-bottom);
   box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Tier 1. The sticky header is the only surface that always floats. */
+header.glass,
+.glass[class~='sticky'],
+.glass[class~='fixed'] {
+  background:
+    linear-gradient(180deg, var(--glass-sheen), transparent 30%),
+    var(--glass-float);
+  box-shadow: var(--glass-shadow-float);
+  border-bottom-color: var(--glass-border-bottom);
+}
+
+/* Tier 3. Long-form panels stay calm so the text never sits on a busy layer. */
+.glass:has(.article-prose),
+.glass:has(article[id^='source-']) {
+  background: var(--glass-quiet);
+  box-shadow: 0 1px 0 var(--glass-edge-light) inset, 0 0 0 1px var(--glass-border);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.glass,
+  .glass[class~='sticky'],
+  .glass[class~='fixed'] {
+    -webkit-backdrop-filter: blur(var(--glass-blur-float)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur-float)) saturate(var(--glass-saturate));
+  }
 }
 
 /* Solid fallback where backdrop filters are unsupported. */
@@ -244,6 +336,61 @@ h4 {
   .glass {
     background: var(--surface-solid);
   }
+}
+
+/* Users who ask for less transparency get an opaque, quiet surface. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--surface-solid);
+    box-shadow: 0 0 0 1px var(--glass-border);
+  }
+
+  .glass:has(.article-prose),
+  .glass:has(article[id^='source-']) {
+    background: var(--surface-solid);
+  }
+
+  header.glass,
+  .glass[class~='sticky'],
+  .glass[class~='fixed'] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Higher contrast: solid fills and stronger edges. */
+@media (prefers-contrast: more) {
+  .glass {
+    background: var(--surface-solid);
+    border-color: var(--line-strong);
+    border-top-color: var(--gold);
+  }
+
+  header.glass {
+    background: var(--page-deep);
+    border-bottom-color: var(--line-strong);
+  }
+}
+
+/* Forced colours keep native system colours and drop the material. */
+@media (forced-colors: active) {
+  .glass {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  header.glass,
+  .glass[class~='sticky'],
+  .glass[class~='fixed'] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A hairline separates an image caption from the photograph. */
+figure.glass figcaption {
+  box-shadow: inset 0 1px 0 var(--line);
 }
 
 /* The hero light: layered green and gold glows behind the glass. */

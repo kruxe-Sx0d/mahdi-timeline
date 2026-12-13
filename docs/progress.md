@@ -1467,3 +1467,79 @@ Reused: `buyid-coin-muayyad` on C1 `buyid-period`, section 4. No other existing 
 - No authentic image was found for the tawqi' collections, the wikala network, the Samarra succession crisis
   (event), or the four deputies as people, so those stay text-only.
 - 21 person biographies have no image, by decision.
+
+## Session 3F — premium glass material (2026-12-13)
+
+Branch `feature/subtle-glass-refinement`, started from `6d43760` (`origin/main`, image work included).
+
+### Three tiers
+
+| Tier | Selector | Blur | Used by |
+| --- | --- | --- | --- |
+| 1 floating | `header.glass`, `.glass[class~='sticky']`, `.glass[class~='fixed']` | 18 px dark / 16 px light, saturate 150 % / 135 % | sticky navbar (and any future sticky bar) |
+| 2 surface | `.glass` | none | event, article, fact, term, person and course cards; page headers; hero panels; filters; image frames and captions; map container |
+| 3 reading | `.glass:has(.article-prose)`, `.glass:has(article[id^='source-'])` | none, near-opaque | source lists and any panel that would hold prose |
+
+The mobile menu panel and the map controls keep their small Tailwind blur classes (tier 1 by nature);
+the menu went from `backdrop-blur-xl` (24 px) to `backdrop-blur-md` (12 px).
+
+### Variables (dark → light)
+
+| Token | Before | After |
+| --- | --- | --- |
+| `--glass` (tier 2 fill) | one gradient, alpha 0.72 mid | renamed `--glass-surface`, alpha 0.76 mid |
+| `--glass-float` | absent | new tier 1 fill, alpha 0.56 mid (dark) / 0.86 (light) |
+| `--glass-quiet` | absent | new tier 3 fill, ~0.95 opaque |
+| `--glass-border` | `rgb(198 228 206 / 0.15)` / `rgb(44 92 60 / 0.2)` | `0.12` / `0.18` |
+| `--glass-border-bottom` | absent | new, `rgb(0 0 0 / 0.32)` / `rgb(44 92 60 / 0.15)` |
+| `--glass-sheen` | absent | new top sheen, `rgb(255 255 255 / 0.05)` / `0.55` |
+| `--glass-edge-light` | inset highlight 0.06 / 0.95 | 0.12 / 0.95 |
+| `--glass-edge-shade` | absent | new bottom inner shade |
+| `--glass-shadow` | 2 layers, `0 30px 70px -40px` | 4 layers, adds tinted close shadow |
+| `--glass-shadow-float` | absent | new deeper shadow for tier 1 |
+| blur | hard-coded `16px` on every `.glass` | `--glass-blur-float` 18 px / 16 px, tier 1 only |
+| saturate | 140 % on every `.glass` | `--glass-saturate` 150 % / 135 %, tier 1 only |
+
+### Selectors and guards
+
+- `@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))` wraps the only
+  backdrop-filter rule, and both properties are set.
+- `@supports not (...)` keeps the solid `--surface-solid` fallback.
+- `@media (prefers-reduced-transparency: reduce)` makes every tier solid and drops the blur.
+- `@media (prefers-contrast: more)` uses solid fills, `--line-strong` borders and a gold top edge.
+- `@media (forced-colors: active)` uses `Canvas`/`CanvasText` and no blur.
+- `@media (prefers-reduced-motion: reduce)` was already in the file and is unchanged; no motion was added.
+- `figure.glass figcaption` gets a hairline top inner line so the caption reads as a separate strip.
+
+### Measurements
+
+| Metric | Before | After |
+| --- | --- | --- |
+| CSS size | 57,741 B (gzip 11,243) | 62,207 B (gzip 11,941) |
+| backdrop-filter elements, timeline | 69 | 1 |
+| …, homepage | 28 | 1 |
+| …, event page | 12 | 1 |
+| …, article | 25 | 2 |
+| …, lesson | 19 | 2 |
+| …, About | 8 | 1 |
+| …, map | 24 | 9 (5 visible: navbar, 3 zoom buttons, scale pill; 4 are 0×0 tooltips) |
+| max blur anywhere | 16 px | 18 px |
+| layout boxes (7 pages × 2 viewports × 2 themes) | baseline | identical, overflow 0 |
+| map controls after 3 zoom steps (`elementFromPoint`) | all hit | all hit |
+| contrast, dark card | ink2 12.49, subtle 5.60, gold 8.36 | ink2 10.99, subtle 4.93, gold 7.35 |
+| contrast, light card | ink2 13.74, subtle 4.77, gold 4.98 | ink2 13.86, subtle 4.81, gold 5.02 |
+| 4× CPU scroll, timeline p95 / frames > 50 ms | 63 ms / 9 | 52 ms / 4 |
+| 4× CPU scroll, homepage p95 / frames > 50 ms | 74 ms / 4 | 35 ms / 0 |
+
+All measured ratios stay above 4.5:1; the lowest is the dark `--subtle` caption at 4.93:1 and the light
+`--subtle` at 4.81:1. The tinted shadows keep the emerald hue instead of pure black.
+
+### Checks
+
+- `npm run check` pass (146 tests); `browser-check` 49/49, `timeline-check` 30/30, `map-check` 70/70,
+  `iran-shia-check` 125/125, `mahdism-iran-check` 151/151.
+- Screenshots at 1280×900 and 390×844, dark and light, for home, timeline, event, article, lesson,
+  map and About were compared with the baseline build; mean pixel difference is 0.8–4.4 per channel,
+  so the change stays a refinement.
+- Not covered: Safari and Firefox rendering, real-device scroll feel, and `prefers-contrast` on a
+  system that actually sets it.
