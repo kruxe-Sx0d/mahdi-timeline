@@ -25,6 +25,7 @@ function Brand() {
         alt=""
         width={36}
         height={36}
+        loading="lazy"
         className="size-9 shrink-0"
       />
       <span className="flex flex-col gap-0.5 leading-tight">

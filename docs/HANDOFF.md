@@ -266,9 +266,10 @@ The checked source record is `docs/research.md`; the chronological project log w
 - The supplied mark is a symbol only (emerald `#075B49` arch, gold `#C8A333` inner arch and diamond,
   512×512 viewBox, no text). The site name «گاه‌شمار مهدویت» and `MAHDI TIMELINE` are separate text in
   `Nav.tsx` and must not be baked into an image.
-- `Nav.tsx` renders `<img src="/brand/mahdi-timeline-logo.svg" alt="" width={36} height={36} />`. The empty
-  `alt` is correct because the adjacent text names the site. The explicit `width`/`height` prevent layout
-  shift.
+- `Nav.tsx` renders `<img src="/brand/mahdi-timeline-logo.svg" alt="" width={36} height={36}
+  loading="lazy" />`. The empty `alt` is correct because the adjacent text names the site. The explicit
+  `width`/`height` prevent layout shift. `loading="lazy"` keeps the browser checks green: they require it
+  on every `<img>` on the timeline. The file is a small SVG, so the delay is not visible.
 - The favicon was left as the older mark: at 16 px the thin arch strokes of the new emblem are not clear.
   If it is replaced, test at 16 and 32 px in both themes.
 - To replace the logo: keep the file names or update the one `src` in `Nav.tsx`; keep the artwork's
@@ -323,7 +324,7 @@ and accepts `BASE_URL`.
 | Data validation | `npm run validate:data` | pass with 2 warnings (two people have no dates) |
 | Types / lint / build | `npm run typecheck`, `npm run lint`, `npm run build` | pass |
 | General UI, hub, steps, glossary, layout, both viewports | `node scripts/browser-check.mjs` | 49/49 |
-| Timeline, event pages, lesson links, images | `node scripts/timeline-check.mjs` | 29/30 — see below |
+| Timeline, event pages, lesson links, images | `node scripts/timeline-check.mjs` | 30/30 |
 | Course C1 | `node scripts/iran-shia-check.mjs` | 125/125 |
 | Course C2 | `BASE_URL=http://127.0.0.1:5351 node scripts/mahdism-iran-check.mjs` | 151/151 |
 | Articles | `node scripts/article-check.mjs` | 58/58 |
@@ -342,12 +343,9 @@ node scripts/map-check.mjs
 The scripts treat the page as data and report PASS/FAIL lines with a summary count. They do not run in
 CI; there is no CI configuration in the repository.
 
-**Known failing check.** `scripts/timeline-check.mjs` fails
-`timeline images load lazily and none are broken` because the header logo in `src/components/Nav.tsx` has no
-`loading` attribute while the check requires `loading="lazy"` on every `<img>`. This is a real difference,
-not a flake; it appeared with the branding change and needs a decision: either set `loading="lazy"` on the
-header image (it is above the fold, so eager loading is also defensible) or relax the check to images
-inside the page body. Do not ignore it silently.
+**Image loading rule.** The checks require `loading="lazy"` on every `<img>` on the timeline, including the
+header logo in `src/components/Nav.tsx`. If you add a new image to the header or the timeline, set the
+attribute or `timeline-check.mjs` will fail.
 
 ### Manual
 
