@@ -16,6 +16,12 @@ const IDS = [
   'waiting-and-social-responsibility',
   'from-belief-to-action',
 ]
+const DEEP_IDS = [
+  'what-is-civilization',
+  'justice-and-the-desired-society',
+  'reform-revolution-social-change',
+  'peoples-role-in-history',
+]
 
 const results = []
 const record = (name, ok, detail = '') => {
@@ -326,9 +332,11 @@ for (const id of IDS) {
     mainInfo.sections >= 4 && mainInfo.sections <= 6,
     `${mainInfo.sections} sections`,
   )
+  const expectedTabs = DEEP_IDS.includes(id) ? 3 : 2
   record(
-    `${id} (main): two tabs with clear selected state`,
-    mainInfo.table === 2 && mainInfo.selected === 'true' && mainInfo.summarySelected === 'false',
+    `${id} (main): all layer tabs with clear selected state`,
+    mainInfo.table === expectedTabs && mainInfo.selected === 'true' && mainInfo.summarySelected === 'false',
+    `${mainInfo.table} tabs`,
   )
   record(
     `${id} (main): reading time 5–8 min in header`,
@@ -511,6 +519,308 @@ await waitForMain()
   fs.writeFileSync('/tmp/horizon-main-top-390-light.png', Buffer.from(shot.data, 'base64'))
 }
 await toggleTheme()
+await setViewport(1280, 900)
+
+// ── Layer 3 («مطالعه عمیق‌تر») ────────────────────────────────────────────
+const waitForDeep = () =>
+  waitFor(
+    `document.querySelectorAll('[id^="horizon-deep-section-"]').length >= 2 && Boolean(document.querySelector('#horizon-layer-tab-deep[aria-selected="true"]'))`,
+    8000,
+  )
+const ensureTheme = async (theme) => {
+  const current = await evaluate(`document.documentElement.dataset.theme`)
+  if (current !== theme) await toggleTheme()
+}
+
+await ensureTheme('dark')
+for (const id of DEEP_IDS) {
+  await goto(`/horizon/${id}?layer=deep`)
+  const loaded = await waitForDeep()
+  record(`${id} (deep): layer loads from ?layer=deep`, loaded)
+  if (!loaded) continue
+  const deepInfo = await evaluate(`(() => {
+    const panel = document.getElementById('horizon-layer-panel')
+    const heading = document.querySelector('main header .numeric')?.textContent ?? ''
+    const proseParagraphs = [...panel.querySelectorAll('.article-prose p')]
+    const prose = proseParagraphs.map((p) => p.innerText).join(' ')
+    const citeLinks = [...panel.querySelectorAll('a[href^="#horizon-deep-source-"]')]
+    const resolved = citeLinks.filter((a) => document.getElementById(a.getAttribute('href').slice(1))).length
+    const backLinks = [...panel.querySelectorAll('#horizon-deep-bibliography a[href^="#horizon-deep-"]')]
+      .filter((a) => !a.getAttribute('href').startsWith('#horizon-deep-source-'))
+    return {
+      table: document.querySelectorAll('[role="tablist"] [role="tab"]').length,
+      selectedDeep: document.getElementById('horizon-layer-tab-deep')?.getAttribute('aria-selected'),
+      selectedMain: document.getElementById('horizon-layer-tab-main')?.getAttribute('aria-selected'),
+      selectedSummary: document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected'),
+      heading: heading.trim(),
+      sections: panel.querySelectorAll('[id^="horizon-deep-section-"]').length,
+      central: panel.innerText.includes('سؤال محوری پژوهش'),
+      terms: panel.querySelectorAll('#horizon-deep-terms article').length,
+      perspectives: panel.querySelectorAll('#horizon-deep-perspectives article').length,
+      questions: panel.querySelectorAll('#horizon-deep-questions ol > li').length,
+      guided: panel.querySelectorAll('#horizon-deep-guided article').length,
+      sources: panel.querySelectorAll('#horizon-deep-bibliography ol > li').length,
+      citationCount: citeLinks.length,
+      resolved,
+      backLinks: backLinks.length,
+      toc: document.querySelectorAll('aside nav a[href^="#horizon-deep-"]').length,
+      latin: prose.match(/[A-Za-z]{3,}/g) || [],
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      bibliographyAlwaysVisible: Boolean(document.getElementById('horizon-deep-bibliography')),
+    }
+  })()`)
+  const minutes = Number(faToEn(deepInfo.heading).match(/(\d+)/)?.[1] ?? 0)
+  record(
+    `${id} (deep): three tabs with deep selected`,
+    deepInfo.table === 3 &&
+      deepInfo.selectedDeep === 'true' &&
+      deepInfo.selectedMain === 'false' &&
+      deepInfo.selectedSummary === 'false',
+    JSON.stringify({ table: deepInfo.table, deep: deepInfo.selectedDeep }),
+  )
+  record(
+    `${id} (deep): reading time 8–12 min in header`,
+    minutes >= 8 && minutes <= 12,
+    deepInfo.heading,
+  )
+  record(
+    `${id} (deep): central question and study sections`,
+    deepInfo.central && deepInfo.sections >= 2 && deepInfo.sections <= 6,
+    `${deepInfo.sections} sections`,
+  )
+  record(
+    `${id} (deep): terms, perspectives, questions and guided reading`,
+    deepInfo.terms >= 5 &&
+      deepInfo.terms <= 7 &&
+      deepInfo.perspectives >= 2 &&
+      deepInfo.questions >= 3 &&
+      deepInfo.questions <= 5 &&
+      deepInfo.guided === 3,
+    JSON.stringify({
+      terms: deepInfo.terms,
+      perspectives: deepInfo.perspectives,
+      questions: deepInfo.questions,
+      guided: deepInfo.guided,
+    }),
+  )
+  record(
+    `${id} (deep): visible bibliography with back-links`,
+    deepInfo.sources >= 5 &&
+      deepInfo.sources <= 8 &&
+      deepInfo.backLinks >= 5 &&
+      deepInfo.bibliographyAlwaysVisible,
+    JSON.stringify({ sources: deepInfo.sources, backLinks: deepInfo.backLinks }),
+  )
+  record(
+    `${id} (deep): inline citations all resolve to bibliography entries`,
+    deepInfo.citationCount >= 5 && deepInfo.resolved === deepInfo.citationCount,
+    `${deepInfo.resolved}/${deepInfo.citationCount}`,
+  )
+  record(
+    `${id} (deep): table of contents lists every Layer 3 block`,
+    deepInfo.toc === deepInfo.sections + 6,
+    `${deepInfo.toc} links for ${deepInfo.sections} sections + 6 blocks`,
+  )
+  record(
+    `${id} (deep): no stray Latin words in Persian prose`,
+    deepInfo.latin.length === 0,
+    deepInfo.latin.join(','),
+  )
+  record(`${id} (deep): no overflow at 1280px`, deepInfo.overflow <= 1, `${deepInfo.overflow}px`)
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync(`/tmp/horizon-deep-${id}-1280-dark.png`, Buffer.from(shot.data, 'base64'))
+}
+
+// Selector behaviour, URL states, citation navigation and lazy loading
+await goto('/horizon/what-is-civilization')
+const summaryResources = await evaluate(
+  `performance.getEntriesByType('resource').map((entry) => entry.name).filter((name) => /article-0[1-4]-/.test(name))`,
+)
+record(
+  'summary layer loads no Layer 2/3 article chunks',
+  summaryResources.length === 0,
+  summaryResources.join(','),
+)
+const selectorLabels = await evaluate(
+  `[...document.querySelectorAll('[role="tablist"] [role="tab"]')].map((tab) => tab.textContent.trim())`,
+)
+record(
+  'selector offers the three layers in order',
+  JSON.stringify(selectorLabels) ===
+    JSON.stringify(['خلاصه و آشنایی', 'متن اصلی', 'مطالعه عمیق‌تر']),
+  JSON.stringify(selectorLabels),
+)
+await evaluate(`document.getElementById('horizon-layer-tab-deep')?.click()`)
+const deepFromClick = await waitForDeep()
+const deepResources = await evaluate(
+  `performance.getEntriesByType('resource').map((entry) => entry.name).filter((name) => /article-0[1-4]-/.test(name))`,
+)
+record(
+  'selecting deep loads one lazy chunk and updates the URL',
+  deepFromClick && (await evaluate(`location.search`)) === '?layer=deep' && deepResources.length === 1,
+  JSON.stringify(deepResources),
+)
+const deepA11y = await evaluate(`({
+  role: document.getElementById('horizon-layer-panel')?.getAttribute('role'),
+  labelledby: document.getElementById('horizon-layer-panel')?.getAttribute('aria-labelledby'),
+  controls: document.getElementById('horizon-layer-tab-deep')?.getAttribute('aria-controls'),
+})`)
+record(
+  'deep tab and panel roles are wired together',
+  deepA11y.role === 'tabpanel' &&
+    deepA11y.labelledby === 'horizon-layer-tab-deep' &&
+    deepA11y.controls === 'horizon-layer-panel',
+  JSON.stringify(deepA11y),
+)
+const deepNavHref = await evaluate(
+  `document.querySelector('nav[aria-label="مقاله‌های دیگر"] a[href*="/horizon/"]')?.getAttribute('href') ?? ''`,
+)
+record(
+  'article navigation keeps the deep layer',
+  deepNavHref.includes('?layer=deep'),
+  deepNavHref,
+)
+await goto('/horizon/what-is-civilization?layer=bogus')
+record(
+  'invalid layer value falls back to the summary layer',
+  (await evaluate(`document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected')`)) === 'true' &&
+    (await evaluate(`document.querySelectorAll('[id^="horizon-section-"]').length`)) >= 2,
+)
+await goto('/horizon/what-is-civilization?layer=deep')
+await waitForDeep()
+await evaluate(`document.querySelector('#horizon-layer-panel .article-prose a[href^="#horizon-deep-source-"]')?.click()`)
+await sleep(500)
+const citationJump = await evaluate(`({
+  hash: location.hash,
+  targetVisible: (() => {
+    const id = location.hash.slice(1)
+    const target = id ? document.getElementById(id) : null
+    if (!target) return false
+    const rect = target.getBoundingClientRect()
+    return rect.top >= -20 && rect.top <= window.innerHeight * 0.8
+  })(),
+})`)
+record(
+  'inline citation jumps to the bibliography entry',
+  citationJump.hash.startsWith('#horizon-deep-source-') && citationJump.targetVisible,
+  JSON.stringify(citationJump),
+)
+await evaluate(`document.querySelector('#horizon-deep-bibliography a[href^="#horizon-deep-"]:not([href^="#horizon-deep-source-"])')?.click()`)
+await sleep(500)
+const backJump = await evaluate(`({
+  hash: location.hash,
+  visible: (() => {
+    const id = location.hash.slice(1)
+    const target = id ? document.getElementById(id) : null
+    if (!target) return false
+    const rect = target.getBoundingClientRect()
+    return rect.top >= -200 && rect.top <= window.innerHeight * 0.6
+  })(),
+})`)
+record(
+  'bibliography back-link returns to the first citation context',
+  backJump.hash.startsWith('#horizon-deep-') && backJump.visible,
+  JSON.stringify(backJump),
+)
+
+// Keyboard roving across three tabs in RTL
+await goto('/horizon/what-is-civilization?layer=deep')
+await waitForDeep()
+await evaluate(`document.getElementById('horizon-layer-tab-deep')?.focus()`)
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+await sleep(450)
+record(
+  'ArrowRight moves from deep to main in RTL',
+  (await waitForMain()) &&
+    (await evaluate(`document.activeElement?.id`)) === 'horizon-layer-tab-main' &&
+    (await evaluate(`location.search`)) === '?layer=main',
+)
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 })
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 })
+await sleep(450)
+record(
+  'ArrowLeft moves from main back to deep in RTL',
+  (await waitForDeep()) &&
+    (await evaluate(`document.activeElement?.id`)) === 'horizon-layer-tab-deep' &&
+    (await evaluate(`location.search`)) === '?layer=deep',
+)
+await evaluate(`window.scrollTo(0, document.body.scrollHeight)`)
+await sleep(200)
+await evaluate(`document.getElementById('horizon-layer-tab-summary')?.click()`)
+const resetReached = await waitFor(
+  `window.scrollY <= 700 && document.activeElement?.id === 'horizon-layer-tab-summary'`,
+  4000,
+)
+const deepReset = await evaluate(`({
+  scrollY: Math.round(window.scrollY),
+  focused: document.activeElement?.id,
+  selected: document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected'),
+  search: location.search,
+})`)
+record(
+  'switching from deep resets scroll and focus to the summary tab',
+  resetReached &&
+    deepReset.scrollY <= 700 &&
+    deepReset.focused === 'horizon-layer-tab-summary' &&
+    deepReset.selected === 'true' &&
+    deepReset.search === '',
+  JSON.stringify(deepReset),
+)
+
+// Desktop light screenshots of two studies
+await setViewport(1280, 900)
+await ensureTheme('light')
+for (const id of ['justice-and-the-desired-society', 'reform-revolution-social-change']) {
+  await goto(`/horizon/${id}?layer=deep`)
+  if (!(await waitForDeep())) continue
+  await evaluate(`document.getElementById('horizon-deep-terms')?.scrollIntoView({ block: 'start' })`)
+  await sleep(350)
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync(`/tmp/horizon-deep-${id}-1280-light.png`, Buffer.from(shot.data, 'base64'))
+}
+
+// Mobile 390px, light theme: three studies including the longest bibliography
+await setViewport(390, 844)
+await ensureTheme('light')
+for (const [id, target] of [
+  ['what-is-civilization', '#horizon-deep-bibliography'],
+  ['justice-and-the-desired-society', '#horizon-deep-terms'],
+  ['peoples-role-in-history', '#horizon-deep-guided'],
+]) {
+  await goto(`/horizon/${id}?layer=deep`)
+  const loaded = await waitForDeep()
+  record(`${id} (deep, 390px): loads`, loaded)
+  if (!loaded) continue
+  const mobileInfo = await evaluate(`({
+    dir: getComputedStyle(document.documentElement).direction,
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    fontSize: (() => {
+      const p = document.querySelector('#horizon-deep-section-1 p')
+      return p ? parseFloat(getComputedStyle(p).fontSize) : 0
+    })(),
+    citationsResolved: [...document.querySelectorAll('#horizon-layer-panel a[href^="#horizon-deep-source-"]')]
+      .every((a) => Boolean(document.getElementById(a.getAttribute('href').slice(1)))),
+  })`)
+  record(
+    `${id} (deep, 390px): RTL, readable type, no overflow, citations resolve`,
+    mobileInfo.dir === 'rtl' &&
+      mobileInfo.overflow <= 1 &&
+      mobileInfo.fontSize >= 15 &&
+      mobileInfo.citationsResolved,
+    JSON.stringify(mobileInfo),
+  )
+  await evaluate(`document.querySelector('${target}')?.scrollIntoView({ block: 'start' })`)
+  await sleep(350)
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync(`/tmp/horizon-deep-${id}-390-light.png`, Buffer.from(shot.data, 'base64'))
+}
+await goto('/horizon/what-is-civilization?layer=deep')
+if (await waitForDeep()) {
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync('/tmp/horizon-deep-top-390-light.png', Buffer.from(shot.data, 'base64'))
+}
+await ensureTheme('dark')
 await setViewport(1280, 900)
 
 record('no browser console errors', exceptions.length === 0, exceptions.join(' | '))

@@ -14,8 +14,14 @@ import type { Person } from '../types/person'
 import type { CoordinatePrecision } from '../types/place'
 import type { Source } from '../types/source'
 import type { Datasets } from '../data/index'
-import type { HorizonData, HorizonMainLayer } from '../types/horizon'
-import { horizonMainReadingTime } from './readingTime'
+import type {
+  HorizonData,
+  HorizonDeepLayer,
+  HorizonDeepParagraph,
+  HorizonDeepSourceCategory,
+  HorizonMainLayer,
+} from '../types/horizon'
+import { horizonDeepReadingTime, horizonMainReadingTime, stripCitationMarkers } from './readingTime'
 
 const PRECISIONS: DatePrecision[] = ['day', 'month', 'year', 'range', 'century', 'unknown']
 const RELIABILITIES: DateReliability[] = ['exact', 'approximate', 'disputed', 'unknown']
@@ -1240,6 +1246,356 @@ export function validateHorizonMain(
 
   if (usedImages.size < 12 || usedImages.size > 16) {
     errors.push(`horizon main: ${usedImages.size} images used (expected 12–16)`)
+  }
+
+  return { errors, warnings }
+}
+
+const HORIZON_DEEP_CATEGORIES: HorizonDeepSourceCategory[] = [
+  'primary',
+  'secondary',
+  'reference',
+  'archival',
+]
+const HORIZON_DEEP_MARKER = /\{\{([^{}]*)\}\}/g
+
+function deepMarkerIds(text: string): string[] {
+  return [...text.matchAll(HORIZON_DEEP_MARKER)].map((match) => match[1])
+}
+
+/**
+ * Validates «افق مهدوی» Layer 3 («مطالعه عمیق‌تر»): research-oriented studies
+ * with core prose of 1,000–1,400 Persian words, 8–12 minutes, 5–7 terms,
+ * 5–8 sources, 2+ scholarly perspectives, 3–5 open questions, a three-group
+ * guided reading path, and inline citation markers that resolve to stable
+ * source ids.
+ */
+export function validateHorizonDeep(
+  horizon: HorizonData,
+  layers: HorizonDeepLayer[],
+  expectedIds: string[],
+): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+  const articleById = new Map(horizon.articles.map((article) => [article.id, article]))
+  const expected = new Set(expectedIds)
+  const list = Array.isArray(layers) ? layers : []
+  const seenLayerIds = new Set<string>()
+
+  const checkParagraph = (
+    paragraph: HorizonDeepParagraph,
+    path: string,
+    sourceIds: Set<string>,
+    cited: Set<string>,
+  ) => {
+    if (!paragraph || typeof paragraph !== 'object' || !isNonEmptyString(paragraph.text)) {
+      errors.push(`${path}: text required`)
+      return
+    }
+    const markers = deepMarkerIds(paragraph.text)
+    for (const marker of markers) {
+      if (!sourceIds.has(marker)) {
+        errors.push(`${path}: citation "${marker}" does not resolve to a source id`)
+      } else {
+        cited.add(marker)
+      }
+    }
+    const plain = stripCitationMarkers(paragraph.text)
+    if (LATIN_LETTER.test(plain)) errors.push(`${path}: contains Latin letters`)
+    if (/[{}]/.test(plain)) errors.push(`${path}: malformed citation marker`)
+    if (!Array.isArray(paragraph.sourceIds)) {
+      errors.push(`${path}: sourceIds must be an array`)
+      return
+    }
+    const declared = new Set<string>()
+    for (const id of paragraph.sourceIds) {
+      if (!isNonEmptyString(id) || !sourceIds.has(id)) {
+        errors.push(`${path}: unknown sourceId "${String(id)}"`)
+      } else {
+        declared.add(id)
+      }
+    }
+    const markerSet = new Set(markers)
+    if (markerSet.size !== declared.size || [...markerSet].some((id) => !declared.has(id))) {
+      errors.push(`${path}: inline markers and sourceIds must list the same sources`)
+    }
+  }
+
+  for (const layer of list) {
+    const id = isNonEmptyString(layer?.id) ? layer.id : '?'
+    const path = `horizon deep ${id}`
+    if (!isNonEmptyString(layer?.id)) {
+      errors.push(`${path}: id required`)
+      continue
+    }
+    if (seenLayerIds.has(layer.id)) errors.push(`${path}: duplicate layer id`)
+    seenLayerIds.add(layer.id)
+    if (!articleById.has(layer.id)) {
+      errors.push(`${path}: unknown article slug`)
+      continue
+    }
+    if (expectedIds.length > 0 && !expected.has(layer.id)) {
+      errors.push(`${path}: layer is not in the targeted article list`)
+    }
+
+    for (const field of ['intro', 'centralQuestion', 'scope'] as const) {
+      if (!isNonEmptyString(layer[field])) {
+        errors.push(`${path}: ${field} required`)
+      } else if (LATIN_LETTER.test(layer[field])) {
+        errors.push(`${path}: ${field} contains Latin letters`)
+      }
+    }
+
+    // Sources
+    const sources = Array.isArray(layer.sources) ? layer.sources : []
+    if (sources.length < 5 || sources.length > 8) {
+      errors.push(`${path}: five to eight sources are required (got ${sources.length})`)
+    }
+    const sourceIds = new Set<string>()
+    let primaryCount = 0
+    let secondaryCount = 0
+    sources.forEach((source, index) => {
+      const sourcePath = `${path}.sources[${index}]`
+      if (!isNonEmptyString(source?.id)) {
+        errors.push(`${sourcePath}: id required`)
+        return
+      }
+      if (!ID_PATTERN.test(source.id)) {
+        errors.push(`${sourcePath}: id "${source.id}" must be lowercase latin kebab-case`)
+      }
+      if (sourceIds.has(source.id)) errors.push(`${sourcePath}: duplicate source id "${source.id}"`)
+      sourceIds.add(source.id)
+      if (!HORIZON_DEEP_CATEGORIES.includes(source.category)) {
+        errors.push(`${sourcePath}: invalid category "${String(source.category)}"`)
+      }
+      if (source.category === 'primary' || source.category === 'archival') primaryCount += 1
+      if (source.category === 'secondary') secondaryCount += 1
+      for (const field of ['title', 'author', 'note'] as const) {
+        if (!isNonEmptyString(source[field])) {
+          errors.push(`${sourcePath}: ${field} required`)
+        } else if (LATIN_LETTER.test(source[field])) {
+          errors.push(`${sourcePath}: ${field} contains Latin letters`)
+        }
+      }
+      for (const field of ['publication', 'locator'] as const) {
+        if (source[field] !== undefined) {
+          if (!isNonEmptyString(source[field])) {
+            errors.push(`${sourcePath}: ${field} must be non-empty when present`)
+          } else if (LATIN_LETTER.test(source[field])) {
+            errors.push(`${sourcePath}: ${field} contains Latin letters`)
+          }
+        }
+      }
+      if (source.url !== undefined) {
+        if (!isNonEmptyString(source.url) || !validateUrl(source.url)) {
+          errors.push(`${sourcePath}: url must be a valid http(s) URL`)
+        }
+      }
+    })
+    if (primaryCount < 2) {
+      errors.push(`${path}: at least two primary sources are required (got ${primaryCount})`)
+    }
+    if (secondaryCount < 3) {
+      errors.push(`${path}: at least three secondary sources are required (got ${secondaryCount})`)
+    }
+
+    // Core prose
+    const cited = new Set<string>()
+    let coreWords = 0
+    if (isNonEmptyString(layer.intro)) coreWords += wordCount(layer.intro)
+    if (isNonEmptyString(layer.centralQuestion)) coreWords += wordCount(layer.centralQuestion)
+    if (isNonEmptyString(layer.scope)) coreWords += wordCount(layer.scope)
+
+    if (!Array.isArray(layer.sections) || layer.sections.length < 2 || layer.sections.length > 6) {
+      errors.push(`${path}: two to six sections are required`)
+    }
+    if (Array.isArray(layer.sections)) {
+      const headings = new Set<string>()
+      layer.sections.forEach((section, sectionIndex) => {
+        const sectionPath = `${path}.sections[${sectionIndex}]`
+        if (!isNonEmptyString(section?.heading)) {
+          errors.push(`${sectionPath}: heading required`)
+        } else {
+          if (LATIN_LETTER.test(section.heading)) {
+            errors.push(`${sectionPath}: heading contains Latin letters`)
+          }
+          if (headings.has(section.heading)) {
+            errors.push(`${sectionPath}: duplicate heading "${section.heading}"`)
+          }
+          headings.add(section.heading)
+          coreWords += wordCount(section.heading)
+        }
+        if (!Array.isArray(section?.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+          return
+        }
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          const paragraphPath = `${sectionPath}.paragraphs[${paragraphIndex}]`
+          checkParagraph(paragraph, paragraphPath, sourceIds, cited)
+          if (isNonEmptyString(paragraph?.text)) {
+            coreWords += wordCount(stripCitationMarkers(paragraph.text))
+          }
+        })
+      })
+    }
+
+    if (!Array.isArray(layer.criticalEvaluation) || layer.criticalEvaluation.length === 0) {
+      errors.push(`${path}: criticalEvaluation requires at least one paragraph`)
+    } else {
+      layer.criticalEvaluation.forEach((paragraph, index) => {
+        const paragraphPath = `${path}.criticalEvaluation[${index}]`
+        checkParagraph(paragraph, paragraphPath, sourceIds, cited)
+        if (isNonEmptyString(paragraph?.text)) {
+          coreWords += wordCount(stripCitationMarkers(paragraph.text))
+        }
+      })
+    }
+
+    if (coreWords < 1000 || coreWords > 1400) {
+      errors.push(`${path}: core prose has ${coreWords} words (expected 1,000–1,400)`)
+    }
+
+    const minutes = horizonDeepReadingTime(layer)
+    if (!Number.isFinite(minutes) || minutes < 8 || minutes > 12) {
+      errors.push(`${path}: reading time is ${minutes} minutes (expected 8–12)`)
+    }
+
+    // Terms
+    const terms = Array.isArray(layer.terms) ? layer.terms : []
+    if (terms.length < 5 || terms.length > 7) {
+      errors.push(`${path}: five to seven terms are required (got ${terms.length})`)
+    }
+    const seenTerms = new Set<string>()
+    terms.forEach((term, index) => {
+      const termPath = `${path}.terms[${index}]`
+      if (!isNonEmptyString(term?.term)) {
+        errors.push(`${termPath}: term required`)
+      } else {
+        if (LATIN_LETTER.test(term.term)) errors.push(`${termPath}: term contains Latin letters`)
+        if (seenTerms.has(term.term)) errors.push(`${termPath}: duplicate term "${term.term}"`)
+        seenTerms.add(term.term)
+      }
+      if (!isNonEmptyString(term?.original)) {
+        errors.push(`${termPath}: original form required`)
+      }
+      for (const field of ['definition', 'usage', 'contrast'] as const) {
+        if (!isNonEmptyString(term?.[field])) {
+          errors.push(`${termPath}: ${field} required`)
+        } else if (LATIN_LETTER.test(term[field])) {
+          errors.push(`${termPath}: ${field} contains Latin letters`)
+        }
+      }
+    })
+
+    // Perspectives
+    const perspectives = Array.isArray(layer.perspectives) ? layer.perspectives : []
+    if (perspectives.length < 2) {
+      errors.push(`${path}: at least two scholarly perspectives are required`)
+    }
+    perspectives.forEach((perspective, index) => {
+      const perspectivePath = `${path}.perspectives[${index}]`
+      for (const field of ['name', 'argument', 'evidence', 'criticism'] as const) {
+        if (!isNonEmptyString(perspective?.[field])) {
+          errors.push(`${perspectivePath}: ${field} required`)
+        } else if (LATIN_LETTER.test(perspective[field])) {
+          errors.push(`${perspectivePath}: ${field} contains Latin letters`)
+        }
+      }
+      if (perspective.label !== undefined) {
+        if (!isNonEmptyString(perspective.label)) {
+          errors.push(`${perspectivePath}: label must be non-empty when present`)
+        } else if (LATIN_LETTER.test(perspective.label)) {
+          errors.push(`${perspectivePath}: label contains Latin letters`)
+        }
+      }
+      if (!Array.isArray(perspective?.sourceIds) || perspective.sourceIds.length === 0) {
+        errors.push(`${perspectivePath}: at least one sourceId is required`)
+      } else {
+        for (const id of perspective.sourceIds) {
+          if (!sourceIds.has(id)) {
+            errors.push(`${perspectivePath}: unknown sourceId "${String(id)}"`)
+          } else {
+            cited.add(id)
+          }
+        }
+      }
+    })
+
+    // Questions
+    const questions = Array.isArray(layer.questions) ? layer.questions : []
+    if (questions.length < 3 || questions.length > 5) {
+      errors.push(`${path}: three to five open research questions are required (got ${questions.length})`)
+    }
+    questions.forEach((question, index) => {
+      const questionPath = `${path}.questions[${index}]`
+      if (!isNonEmptyString(question?.question)) {
+        errors.push(`${questionPath}: question required`)
+      } else if (LATIN_LETTER.test(question.question)) {
+        errors.push(`${questionPath}: question contains Latin letters`)
+      }
+      if (question?.note !== undefined) {
+        if (!isNonEmptyString(question.note)) {
+          errors.push(`${questionPath}: note must be non-empty when present`)
+        } else if (LATIN_LETTER.test(question.note)) {
+          errors.push(`${questionPath}: note contains Latin letters`)
+        }
+      }
+    })
+
+    // Guided reading
+    const groups = Array.isArray(layer.guidedReading) ? layer.guidedReading : []
+    if (groups.length !== 3) {
+      errors.push(`${path}: guidedReading needs exactly three groups (got ${groups.length})`)
+    }
+    const groupKeys = new Set<string>()
+    const guidedSources = new Set<string>()
+    groups.forEach((group, index) => {
+      const groupPath = `${path}.guidedReading[${index}]`
+      if (!['primary', 'secondary', 'reference'].includes(group?.key)) {
+        errors.push(`${groupPath}: invalid key "${String(group?.key)}"`)
+      } else if (groupKeys.has(group.key)) {
+        errors.push(`${groupPath}: duplicate key "${group.key}"`)
+      } else {
+        groupKeys.add(group.key)
+      }
+      for (const field of ['heading', 'note'] as const) {
+        if (!isNonEmptyString(group?.[field])) {
+          errors.push(`${groupPath}: ${field} required`)
+        } else if (LATIN_LETTER.test(group[field])) {
+          errors.push(`${groupPath}: ${field} contains Latin letters`)
+        }
+      }
+      if (!Array.isArray(group?.sourceIds) || group.sourceIds.length === 0) {
+        errors.push(`${groupPath}: at least one sourceId is required`)
+      } else {
+        for (const id of group.sourceIds) {
+          if (!sourceIds.has(id)) {
+            errors.push(`${groupPath}: unknown sourceId "${String(id)}"`)
+          } else if (guidedSources.has(id)) {
+            errors.push(`${groupPath}: source "${id}" is already in an earlier reading group`)
+          } else {
+            guidedSources.add(id)
+          }
+        }
+      }
+    })
+    for (const key of ['primary', 'secondary', 'reference']) {
+      if (!groupKeys.has(key)) errors.push(`${path}: guidedReading is missing the "${key}" group`)
+    }
+    for (const id of sourceIds) {
+      if (!guidedSources.has(id)) {
+        errors.push(`${path}: source "${id}" is not in any guided reading group`)
+      }
+      if (!cited.has(id)) {
+        errors.push(`${path}: source "${id}" is never cited in the study`)
+      }
+    }
+  }
+
+  for (const id of expectedIds) {
+    if (!seenLayerIds.has(id)) {
+      errors.push(`horizon deep: missing layer for the targeted article "${id}"`)
+    }
   }
 
   return { errors, warnings }

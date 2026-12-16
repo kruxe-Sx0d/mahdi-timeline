@@ -1,5 +1,5 @@
 import type { Article, GlossaryTerm } from '../types/content'
-import type { HorizonArticle, HorizonMainLayer } from '../types/horizon'
+import type { HorizonArticle, HorizonDeepLayer, HorizonMainLayer } from '../types/horizon'
 
 /**
  * A conservative Persian reading-speed estimate: about 900 characters per
@@ -45,6 +45,49 @@ export function horizonMainText(layer: HorizonMainLayer): string {
 
 export function horizonMainReadingTime(layer: HorizonMainLayer): number {
   return readingTimeMinutes(horizonMainText(layer))
+}
+
+const CITATION_MARKER = /\{\{[a-z0-9-]+\}\}/g
+
+/** Removes inline citation tokens before measuring or displaying prose. */
+export function stripCitationMarkers(text: string): string {
+  return text.replace(CITATION_MARKER, ' ')
+}
+
+/** Core prose of a Layer 3 study: introduction, scope, sections and critical evaluation. */
+export function horizonDeepCoreText(layer: HorizonDeepLayer): string {
+  return [
+    layer.intro,
+    layer.centralQuestion,
+    layer.scope,
+    ...layer.sections.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs.map((paragraph) => paragraph.text),
+    ]),
+    ...layer.criticalEvaluation.map((paragraph) => paragraph.text),
+  ]
+    .map(stripCitationMarkers)
+    .join(' ')
+}
+
+/** Complete Layer 3 prose used for the reading-time estimate. */
+export function horizonDeepText(layer: HorizonDeepLayer): string {
+  return [
+    horizonDeepCoreText(layer),
+    ...layer.terms.flatMap((term) => [term.term, term.definition, term.usage, term.contrast]),
+    ...layer.perspectives.flatMap((perspective) => [
+      perspective.name,
+      perspective.argument,
+      perspective.evidence,
+      perspective.criticism,
+    ]),
+    ...layer.questions.flatMap((question) => [question.question, question.note ?? '']),
+    ...layer.guidedReading.flatMap((group) => [group.heading, group.note]),
+  ].join(' ')
+}
+
+export function horizonDeepReadingTime(layer: HorizonDeepLayer): number {
+  return readingTimeMinutes(horizonDeepText(layer))
 }
 
 export function termText(term: GlossaryTerm): string {

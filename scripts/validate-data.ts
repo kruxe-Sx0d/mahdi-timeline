@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { horizonData } from '../src/data/horizon'
+import { horizonDeepIds } from '../src/data/horizonDeep'
 import { datasets } from '../src/data/index'
 import { iranShiaCourse } from '../src/data/iranShia'
 import { mahdismIranCourse } from '../src/data/mahdismIran'
@@ -9,6 +10,7 @@ import { steps } from '../src/data/steps'
 import {
   validateDatasets,
   validateHorizon,
+  validateHorizonDeep,
   validateHorizonMain,
   validateIranShia,
   validateMahdism,
@@ -34,12 +36,21 @@ const horizonMainLayers = fs.existsSync(horizonMainDir)
       .sort()
       .map((file) => JSON.parse(fs.readFileSync(path.join(horizonMainDir, file), 'utf8')))
   : []
+const horizonDeepDir = path.join(process.cwd(), 'src', 'data', 'horizon', 'deep')
+const horizonDeepLayers = fs.existsSync(horizonDeepDir)
+  ? fs
+      .readdirSync(horizonDeepDir)
+      .filter((file) => file.endsWith('.json'))
+      .sort()
+      .map((file) => JSON.parse(fs.readFileSync(path.join(horizonDeepDir, file), 'utf8')))
+  : []
 
 for (const result of [
   validateIranShia(iranShiaCourse, datasets),
   validateMahdism(mahdismIranCourse, datasets),
   validateHorizon(horizonData, datasets, [iranShiaCourse, mahdismIranCourse]),
   validateHorizonMain(horizonData, horizonMainLayers, datasets),
+  validateHorizonDeep(horizonData, horizonDeepLayers, horizonDeepIds),
 ]) {
   errors.push(...result.errors)
   warnings.push(...result.warnings)
@@ -78,7 +89,7 @@ console.log(
     `${steps.length} steps, ${iranShiaCourse.lessons.length} Iran-Shia lessons, ` +
     `${mahdismIranCourse.lessons.length} Mahdism-in-Iran lessons, ` +
     `${horizonData.articles.length} horizon articles in ${horizonData.axes.length} axes, ` +
-    `${horizonMainLayers.length} main-text layers.`,
+    `${horizonMainLayers.length} main-text layers, ${horizonDeepLayers.length} deep-study layers.`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +
