@@ -1,12 +1,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { horizonData } from '../src/data/horizon'
 import { datasets } from '../src/data/index'
 import { iranShiaCourse } from '../src/data/iranShia'
 import { mahdismIranCourse } from '../src/data/mahdismIran'
 import { steps } from '../src/data/steps'
 import {
   validateDatasets,
+  validateHorizon,
   validateIranShia,
   validateMahdism,
   validateSteps,
@@ -26,6 +28,7 @@ warnings.push(...stepResult.warnings)
 for (const result of [
   validateIranShia(iranShiaCourse, datasets),
   validateMahdism(mahdismIranCourse, datasets),
+  validateHorizon(horizonData, datasets, [iranShiaCourse, mahdismIranCourse]),
 ]) {
   errors.push(...result.errors)
   warnings.push(...result.warnings)
@@ -62,7 +65,8 @@ console.log(
     `${datasets.categories.length} categories, ${datasets.sources.length} sources, ` +
     `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB), ` +
     `${steps.length} steps, ${iranShiaCourse.lessons.length} Iran-Shia lessons, ` +
-    `${mahdismIranCourse.lessons.length} Mahdism-in-Iran lessons.`,
+    `${mahdismIranCourse.lessons.length} Mahdism-in-Iran lessons, ` +
+    `${horizonData.articles.length} horizon articles in ${horizonData.axes.length} axes.`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +

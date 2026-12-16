@@ -1,6 +1,6 @@
 # Mahdi Timeline — progress
 
-Updated: 2026-12-12
+Updated: 2026-12-16
 
 ## Current status (2026-12-12)
 
@@ -47,6 +47,30 @@ those sentences describe the moment the session ended, not the current state.
   source for Fatima Ma'suma's death, the Qajar seminary economy, the political atmosphere of 1941–1953, and
   Iranian newspapers published in Istanbul, Cairo and London. Session D closed two of them; see its report
   at the end of this file.
+
+## Session 3G — «افق مهدوی», Layer 1 (2026-12-16)
+
+- **Branch:** `feature/mahdi-horizon-layer-one`, from `a67b7d3`. Not pushed, merged or deployed when this log was committed.
+- **New section:** «افق مهدوی» with subtitle «تمدن، عدالت و مسئولیت اجتماعی», labelled «بخش تحلیلی و دیدگاهی» in the landing header, every article header and the sidebar. Routes `/horizon` and `/horizon/:slug` are lazy chunks; article content lives in one typed data module.
+- **Content:** eight articles in four axes (two per axis). Every article has a 25–40 word intro, 300–400 word body in 2–3 sections, a concrete example, an «ایدهٔ کلیدی» box, a closing paragraph, a «بیندیشید» question, and 2–4 references. Unfamiliar terms are defined at first use. Four common objections with short answers sit on the landing page.
+
+| # | Article | Axis | Intro words | Body words | Reading time | Refs |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | تمدن چیست و چگونه شکل می‌گیرد؟ | تمدن و جامعه‌سازی | 38 | 393 | 3 min | 4 |
+| 2 | عدالت و جامعه مطلوب در اندیشه مهدوی | تمدن و جامعه‌سازی | 34 | 361 | 3 min | 4 |
+| 3 | اصلاح، انقلاب و دگرگونی اجتماعی چه تفاوتی دارند؟ | انقلاب و تحول اجتماعی | 39 | 323 | 2 min | 3 |
+| 4 | مردم چه نقشی در تحولات تاریخی دارند؟ | انقلاب و تحول اجتماعی | 36 | 323 | 2 min | 3 |
+| 5 | سلطه و استعمار چگونه عمل می‌کنند؟ | دشمن‌شناسی و مقاومت در برابر سلطه | 35 | 343 | 3 min | 4 |
+| 6 | تفاوت دشمن‌شناسی با دشمن‌تراشی چیست؟ | دشمن‌شناسی و مقاومت در برابر سلطه | 40 | 342 | 2 min | 3 |
+| 7 | انتظار چه نسبتی با مسئولیت اجتماعی دارد؟ | انتظار و مسئولیت انسان | 37 | 301 | 2 min | 4 |
+| 8 | از باور تا عمل: سهم فرد در بهترشدن جامعه | انتظار و مسئولیت انسان | 40 | 326 | 2 min | 3 |
+
+- **Data and links:** `src/types/horizon.ts`, `src/data/horizon.ts` and `src/data/horizon/article-01..08.json`. References carry an internal `confidence` field (`high`/`medium`/`low`) that is never rendered; `docs/horizon-verification-todo.md` lists every reference and factual claim for the owner's later check. Cross-links point only to lessons, articles and events that exist.
+- **Validation:** `validateHorizon` checks unique kebab-case slugs, consecutive order, required fields, four axes with at least one article each, 2–3 sections, intro 25–40 words, body 300–400 words, 2–4 references with valid confidence, 3–4 objections with answers, no Latin letters in Persian prose, and all cross-links against the real courses and datasets. It runs in `npm run validate:data`; `src/utils/horizon.test.ts` adds 7 tests (15 test files, 153 tests).
+- **Navigation:** one link added to the desktop/mobile nav and footer. The desktop links use `text-xs` at `md`, `text-sm` at `lg` and tighter gaps so nine links fit at 768 px without overflow.
+- **Bundle:** main `index-*.js` 779,550 B (gzip 200.59 kB) → 780,390 B (gzip 200.81 kB); CSS 62,207 B (gzip 11.94 kB) → 64,011 B (gzip 12.29 kB). Article data is in the lazy shared chunk `horizon-*.js` (52.26 kB, gzip 15.12 kB); `HorizonPage` and `HorizonArticlePage` are 1.99 kB and 2.61 kB gzip.
+- **Checks:** `npm run check` pass; `scripts/horizon-check.mjs` 102/102; `browser-check` 49/49; `timeline-check` 30/30; `map-check` 70/70; `iran-shia-check` 125/125; `mahdism-iran-check` 151/151 (run with `BASE_URL=http://127.0.0.1:5351`). Real screenshots reviewed at 1280×900 dark and light and 390×844 light for landing and article pages; RTL, reading time, label and boxes render; no overflow or console errors.
+- **Limits:** sources were not verified by design (build-first; see the verification todo). Reading times are the site's character-based estimate (2–3 min per article).
 
 ## Session A — repository sync, images, timeline expansion (2026-12-09)
 - **Session:** A. **Branch:** `content/expansion-session-a`. **Start commit:** `041c2ba` (fast-forward from `88bcf22`, two commits from the owner).

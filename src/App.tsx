@@ -35,6 +35,12 @@ const SourcesPage = lazy(() =>
 )
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
 const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
+const HorizonPage = lazy(() =>
+  import('./pages/HorizonPage').then((m) => ({ default: m.HorizonPage })),
+)
+const HorizonArticlePage = lazy(() =>
+  import('./pages/HorizonArticlePage').then((m) => ({ default: m.HorizonArticlePage })),
+)
 
 const TimelinePage = lazy(() =>
   import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })),
@@ -97,6 +103,8 @@ export function App() {
               <Route path="facts" element={<FactsPage />} />
               <Route path="sources" element={<SourcesPage />} />
               <Route path="about" element={<About />} />
+              <Route path="horizon" element={<HorizonPage />} />
+              <Route path="horizon/:slug" element={<HorizonArticlePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

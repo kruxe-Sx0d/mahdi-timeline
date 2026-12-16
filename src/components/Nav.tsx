@@ -9,6 +9,7 @@ import { Container } from './Container'
 const links = [
   { to: '/', label: 'خانه', end: true },
   { to: '/learn', label: 'آشنایی', end: false },
+  { to: '/horizon', label: 'افق مهدوی', end: false },
   { to: '/timeline', label: 'گاه‌شمار', end: false },
   { to: '/map', label: 'نقشه', end: false },
   { to: '/facts', label: 'دانستنی‌ها', end: false },
@@ -47,7 +48,7 @@ export function Nav() {
       <Container className="flex h-16 items-center justify-between gap-3">
         <Brand />
 
-        <nav aria-label="ناوبری اصلی" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="ناوبری اصلی" className="hidden items-center gap-0.5 lg:gap-1 md:flex">
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -55,7 +56,7 @@ export function Nav() {
               end={link.end}
               className={({ isActive }) =>
                 cx(
-                  'rounded-sm px-3 py-2 text-sm transition-colors',
+                  'rounded-sm px-2 py-2 text-xs transition-colors lg:px-2.5 lg:text-sm xl:px-3',
                   isActive
                     ? 'bg-surface-2 font-medium text-accent-strong'
                     : 'text-muted hover:bg-surface-2 hover:text-ink',

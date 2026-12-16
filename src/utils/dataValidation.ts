@@ -14,6 +14,7 @@ import type { Person } from '../types/person'
 import type { CoordinatePrecision } from '../types/place'
 import type { Source } from '../types/source'
 import type { Datasets } from '../data/index'
+import type { HorizonData } from '../types/horizon'
 
 const PRECISIONS: DatePrecision[] = ['day', 'month', 'year', 'range', 'century', 'unknown']
 const RELIABILITIES: DateReliability[] = ['exact', 'approximate', 'disputed', 'unknown']
@@ -861,4 +862,202 @@ export function validateIranShia(course: Course, data: Datasets): ValidationResu
 /** C2 — «تاریخ اندیشه مهدویت در ایران». */
 export function validateMahdism(course: Course, data: Datasets): ValidationResult {
   return validateCourse(course, data, 'mahdismIran')
+}
+
+const HORIZON_AXIS_IDS = ['civilization', 'revolution', 'resistance', 'expectation'] as const
+const HORIZON_REFERENCE_CONFIDENCES = ['high', 'medium', 'low'] as const
+
+function wordCount(text: string): number {
+  return text.split(/\s+/).filter(Boolean).length
+}
+
+/**
+ * Validates «افق مهدوی» (Layer 1): eight analytical articles in four axes.
+ * Reference confidence is an internal audit field and is checked for a valid
+ * value, never for display.
+ */
+export function validateHorizon(
+  horizon: HorizonData,
+  data: Datasets,
+  courses: Course[] = [],
+): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+
+  for (const field of ['label', 'title', 'subtitle', 'thesis', 'introduction'] as const) {
+    if (!isNonEmptyString(horizon[field])) errors.push(`horizon: ${field} required`)
+  }
+
+  const axisIds = new Set<string>()
+  if (!Array.isArray(horizon.axes) || horizon.axes.length !== 4) {
+    errors.push('horizon: exactly four axes are required')
+  } else {
+    const orders = new Set<number>()
+    for (const axis of horizon.axes) {
+      const path = `horizon axis "${axis.id}"`
+      if (!HORIZON_AXIS_IDS.includes(axis.id)) {
+        errors.push(`${path}: invalid axis id "${String(axis.id)}"`)
+      }
+      if (axisIds.has(axis.id)) errors.push(`${path}: duplicate axis id`)
+      axisIds.add(axis.id)
+      if (!Number.isInteger(axis.order) || axis.order < 1) {
+        errors.push(`${path}: order must be a positive integer`)
+      } else if (orders.has(axis.order)) {
+        errors.push(`${path}: duplicate order ${axis.order}`)
+      } else {
+        orders.add(axis.order)
+      }
+      if (!isNonEmptyString(axis.title)) errors.push(`${path}: title required`)
+      if (!isNonEmptyString(axis.description)) errors.push(`${path}: description required`)
+    }
+    for (const id of HORIZON_AXIS_IDS) {
+      if (!axisIds.has(id)) errors.push(`horizon: missing axis "${id}"`)
+    }
+  }
+
+  if (!Array.isArray(horizon.objections) || horizon.objections.length < 3 || horizon.objections.length > 4) {
+    errors.push('horizon: three or four common objections are required')
+  } else {
+    horizon.objections.forEach((objection, index) => {
+      if (!isNonEmptyString(objection.question)) {
+        errors.push(`horizon objection[${index}]: question required`)
+      }
+      if (!isNonEmptyString(objection.answer)) {
+        errors.push(`horizon objection[${index}]: answer required`)
+      }
+    })
+  }
+
+  if (!Array.isArray(horizon.articles) || horizon.articles.length !== 8) {
+    errors.push('horizon: exactly eight articles are required')
+    if (!Array.isArray(horizon.articles)) return { errors, warnings }
+  }
+
+  const articleIds = new Set(data.articles.map((article) => article.id))
+  const eventIds = new Set(data.events.map((event) => event.id))
+  const seenIds = new Set<string>()
+  const seenOrders = new Set<number>()
+  const axisUse = new Map<string, number>()
+
+  for (const article of horizon.articles) {
+    const path = `horizon article "${article.id}"`
+    if (!ID_PATTERN.test(article.id)) errors.push(`${path}: id must be kebab-case`)
+    if (seenIds.has(article.id)) errors.push(`${path}: duplicate id`)
+    seenIds.add(article.id)
+
+    if (!Number.isInteger(article.order) || article.order < 1) {
+      errors.push(`${path}: order must be a positive integer`)
+    } else if (seenOrders.has(article.order)) {
+      errors.push(`${path}: duplicate order ${article.order}`)
+    } else {
+      seenOrders.add(article.order)
+    }
+
+    if (!axisIds.has(article.axis)) {
+      errors.push(`${path}: unknown axis "${String(article.axis)}"`)
+    } else {
+      axisUse.set(article.axis, (axisUse.get(article.axis) ?? 0) + 1)
+    }
+
+    for (const field of ['title', 'summary', 'intro', 'keyIdea', 'closing', 'reflection'] as const) {
+      if (!isNonEmptyString(article[field])) {
+        errors.push(`${path}: ${field} required`)
+      } else if (LATIN_LETTER.test(article[field])) {
+        errors.push(`${path}: ${field} contains Latin letters`)
+      }
+    }
+
+    if (isNonEmptyString(article.intro)) {
+      const introWords = wordCount(article.intro)
+      if (introWords < 25 || introWords > 40) {
+        errors.push(`${path}: intro has ${introWords} words (expected 25–40)`)
+      }
+    }
+
+    let bodyWords = 0
+    if (!Array.isArray(article.sections) || article.sections.length < 2 || article.sections.length > 3) {
+      errors.push(`${path}: two or three sections are required`)
+    }
+    if (Array.isArray(article.sections)) {
+      article.sections.forEach((section, index) => {
+        const sectionPath = `${path}.sections[${index}]`
+        if (!isNonEmptyString(section.heading)) {
+          errors.push(`${sectionPath}: heading required`)
+        } else if (LATIN_LETTER.test(section.heading)) {
+          errors.push(`${sectionPath}: heading contains Latin letters`)
+        }
+        if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+          return
+        }
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          if (!isNonEmptyString(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: required`)
+            return
+          }
+          if (LATIN_LETTER.test(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: contains Latin letters`)
+          }
+          bodyWords += wordCount(paragraph)
+        })
+      })
+    }
+    if (bodyWords < 300 || bodyWords > 400) {
+      errors.push(`${path}: body has ${bodyWords} words (expected 300–400)`)
+    }
+
+    if (!Array.isArray(article.references) || article.references.length < 2 || article.references.length > 4) {
+      errors.push(`${path}: two to four references are required`)
+    } else {
+      article.references.forEach((reference, index) => {
+        const refPath = `${path}.references[${index}]`
+        if (!isNonEmptyString(reference.title)) errors.push(`${refPath}: title required`)
+        if (!isNonEmptyString(reference.author)) errors.push(`${refPath}: author required`)
+        if (
+          reference.publication !== undefined &&
+          !isNonEmptyString(reference.publication)
+        ) {
+          errors.push(`${refPath}: publication must be a non-empty string when present`)
+        }
+        if (!HORIZON_REFERENCE_CONFIDENCES.includes(reference.confidence)) {
+          errors.push(`${refPath}: invalid confidence "${String(reference.confidence)}"`)
+        }
+      })
+    }
+
+    if (article.related) {
+      for (const ref of article.related.lessons ?? []) {
+        if (!ref || typeof ref !== 'object' || !isNonEmptyString(ref.course) || !isNonEmptyString(ref.lessonId)) {
+          errors.push(`${path}: related lesson needs a course and a lessonId`)
+          continue
+        }
+        if (courses.length === 0) continue
+        const course = courses.find((entry) => entry.id === ref.course)
+        if (!course) {
+          errors.push(`${path}: unknown related lesson course "${ref.course}"`)
+        } else if (!course.lessons.some((entry) => entry.id === ref.lessonId)) {
+          errors.push(`${path}: unknown related lesson "${ref.lessonId}" in ${course.id}`)
+        }
+      }
+      for (const articleId of article.related.articles ?? []) {
+        if (!articleIds.has(articleId)) {
+          errors.push(`${path}: unknown related article "${articleId}"`)
+        }
+      }
+      for (const eventId of article.related.events ?? []) {
+        if (!eventIds.has(eventId)) {
+          errors.push(`${path}: unknown related event "${eventId}"`)
+        }
+      }
+    }
+  }
+
+  for (let index = 1; index <= horizon.articles.length; index += 1) {
+    if (!seenOrders.has(index)) warnings.push(`horizon: no article with order ${index}`)
+  }
+  for (const id of axisIds) {
+    if ((axisUse.get(id) ?? 0) === 0) errors.push(`horizon axis "${id}": no articles assigned`)
+  }
+
+  return { errors, warnings }
 }

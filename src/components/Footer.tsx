@@ -8,6 +8,7 @@ const sections = [
   { to: '/learn', label: 'آشنایی با مهدویت' },
   { to: '/learn/iran-shia', label: 'تاریخ تشیع در ایران' },
   { to: '/learn/mahdism-iran', label: 'تاریخ اندیشه مهدویت در ایران' },
+  { to: '/horizon', label: 'افق مهدوی (تحلیلی)' },
   { to: '/timeline', label: 'گاه‌شمار رویدادها' },
   { to: '/facts', label: 'دانستنی‌های تاریخی' },
   { to: '/glossary', label: 'واژه‌نامه' },
