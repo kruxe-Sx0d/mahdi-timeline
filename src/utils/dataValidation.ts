@@ -14,7 +14,8 @@ import type { Person } from '../types/person'
 import type { CoordinatePrecision } from '../types/place'
 import type { Source } from '../types/source'
 import type { Datasets } from '../data/index'
-import type { HorizonData } from '../types/horizon'
+import type { HorizonData, HorizonMainLayer } from '../types/horizon'
+import { horizonMainReadingTime } from './readingTime'
 
 const PRECISIONS: DatePrecision[] = ['day', 'month', 'year', 'range', 'century', 'unknown']
 const RELIABILITIES: DateReliability[] = ['exact', 'approximate', 'disputed', 'unknown']
@@ -1057,6 +1058,188 @@ export function validateHorizon(
   }
   for (const id of axisIds) {
     if ((axisUse.get(id) ?? 0) === 0) errors.push(`horizon axis "${id}": no articles assigned`)
+  }
+
+  return { errors, warnings }
+}
+
+/**
+ * Validates «افق مهدوی» Layer 2 («متن اصلی»): one layered text per article,
+ * with 4–6 sections, 650–850 Persian words, a 5–8 minute reading time, inline
+ * images that resolve to the manifest, and valid extra references.
+ */
+export function validateHorizonMain(
+  horizon: HorizonData,
+  layers: HorizonMainLayer[],
+  data: Datasets,
+): ValidationResult {
+  const errors: string[] = []
+  const warnings: string[] = []
+  const articleById = new Map(horizon.articles.map((article) => [article.id, article]))
+  const imageById = new Map(data.images.map((image) => [image.id, image]))
+  const seenLayerIds = new Set<string>()
+  const usedImages = new Map<string, string>()
+
+  const list = Array.isArray(layers) ? layers : []
+  if (list.length !== horizon.articles.length) {
+    errors.push(
+      `horizon main: expected ${horizon.articles.length} layers, got ${list.length}`,
+    )
+  }
+
+  for (const layer of list) {
+    const id = isNonEmptyString(layer?.id) ? layer.id : '?'
+    const path = `horizon main ${id}`
+    if (!isNonEmptyString(layer?.id)) {
+      errors.push(`${path}: id required`)
+      continue
+    }
+    if (seenLayerIds.has(layer.id)) errors.push(`${path}: duplicate layer id`)
+    seenLayerIds.add(layer.id)
+    const article = articleById.get(layer.id)
+    if (!article) {
+      errors.push(`${path}: unknown article slug`)
+      continue
+    }
+
+    let words = 0
+    if (!isNonEmptyString(layer.intro)) {
+      errors.push(`${path}: intro required`)
+    } else {
+      if (LATIN_LETTER.test(layer.intro)) errors.push(`${path}: intro contains Latin letters`)
+      words += wordCount(layer.intro)
+      const introWords = wordCount(layer.intro)
+      if (introWords < 25 || introWords > 110) {
+        errors.push(`${path}: intro has ${introWords} words (expected 25–110)`)
+      }
+    }
+
+    if (!Array.isArray(layer.sections) || layer.sections.length < 4 || layer.sections.length > 6) {
+      errors.push(`${path}: four to six sections are required`)
+    }
+    if (Array.isArray(layer.sections)) {
+      layer.sections.forEach((section, sectionIndex) => {
+        const sectionPath = `${path}.sections[${sectionIndex}]`
+        if (!isNonEmptyString(section.heading)) {
+          errors.push(`${sectionPath}: heading required`)
+        } else if (LATIN_LETTER.test(section.heading)) {
+          errors.push(`${sectionPath}: heading contains Latin letters`)
+        }
+        if (!Array.isArray(section.paragraphs) || section.paragraphs.length === 0) {
+          errors.push(`${sectionPath}: at least one paragraph is required`)
+          return
+        }
+        section.paragraphs.forEach((paragraph, paragraphIndex) => {
+          if (!isNonEmptyString(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: required`)
+            return
+          }
+          if (LATIN_LETTER.test(paragraph)) {
+            errors.push(`${sectionPath}.paragraphs[${paragraphIndex}]: contains Latin letters`)
+          }
+          words += wordCount(paragraph)
+        })
+      })
+    }
+    if (words < 650 || words > 850) {
+      errors.push(`${path}: text has ${words} words (expected 650–850)`)
+    }
+
+    const minutes = horizonMainReadingTime(layer)
+    if (!Number.isFinite(minutes) || minutes < 5 || minutes > 8) {
+      errors.push(`${path}: reading time is ${minutes} minutes (expected 5–8)`)
+    }
+
+    if (layer.references !== undefined && !Array.isArray(layer.references)) {
+      errors.push(`${path}: references must be an array when present`)
+    } else {
+      const seenRefs = new Set(article.references.map((reference) => reference.title))
+      for (const [refIndex, reference] of (layer.references ?? []).entries()) {
+        const refPath = `${path}.references[${refIndex}]`
+        if (!isNonEmptyString(reference.title)) {
+          errors.push(`${refPath}: title required`)
+        } else if (seenRefs.has(reference.title)) {
+          errors.push(`${refPath}: duplicate reference title "${reference.title}"`)
+        } else {
+          seenRefs.add(reference.title)
+        }
+        if (!isNonEmptyString(reference.author)) errors.push(`${refPath}: author required`)
+        if (!HORIZON_REFERENCE_CONFIDENCES.includes(reference.confidence)) {
+          errors.push(`${refPath}: invalid confidence "${String(reference.confidence)}"`)
+        }
+      }
+    }
+
+    if (!Array.isArray(layer.images) || layer.images.length < 1 || layer.images.length > 3) {
+      errors.push(`${path}: one to three images are required`)
+    }
+    if (Array.isArray(layer.images)) {
+      layer.images.forEach((image, imageIndex) => {
+        const imagePath = `${path}.images[${imageIndex}]`
+        if (!isNonEmptyString(image?.imageId)) {
+          errors.push(`${imagePath}: imageId required`)
+          return
+        }
+        const manifest = imageById.get(image.imageId)
+        if (!manifest) {
+          errors.push(`${imagePath}: unknown imageId "${image.imageId}"`)
+          return
+        }
+        if (usedImages.has(image.imageId)) {
+          errors.push(
+            `${imagePath}: image "${image.imageId}" is already used in ${usedImages.get(image.imageId)}`,
+          )
+        } else {
+          usedImages.set(image.imageId, layer.id)
+        }
+        if (!isNonEmptyString(manifest.alt)) {
+          errors.push(`${imagePath}: image "${image.imageId}" needs alt text`)
+        }
+        if (!isNonEmptyString(manifest.caption) && !isNonEmptyString(image.caption)) {
+          errors.push(`${imagePath}: image "${image.imageId}" needs a caption`)
+        }
+        if (image.caption !== undefined) {
+          if (!isNonEmptyString(image.caption)) {
+            errors.push(`${imagePath}: caption must be non-empty when present`)
+          } else if (LATIN_LETTER.test(image.caption)) {
+            errors.push(`${imagePath}: caption contains Latin letters`)
+          }
+        }
+        if (!isNonEmptyString(manifest.creator)) {
+          errors.push(`${imagePath}: image "${image.imageId}" needs a creator or source name`)
+        }
+        if (!isNonEmptyString(manifest.sourceUrl)) {
+          errors.push(`${imagePath}: image "${image.imageId}" needs a source link`)
+        }
+        if (!isNonEmptyString(manifest.license)) {
+          errors.push(`${imagePath}: image "${image.imageId}" needs a license field`)
+        }
+        const section = Array.isArray(layer.sections)
+          ? layer.sections[image.section - 1]
+          : undefined
+        if (!Number.isInteger(image.section) || !section) {
+          errors.push(`${imagePath}: section ${String(image.section)} is out of range`)
+        } else if (
+          !Number.isInteger(image.beforeParagraph) ||
+          image.beforeParagraph < 1 ||
+          image.beforeParagraph > section.paragraphs.length
+        ) {
+          errors.push(
+            `${imagePath}: beforeParagraph ${String(image.beforeParagraph)} is out of range for section ${image.section}`,
+          )
+        }
+      })
+    }
+  }
+
+  for (const article of horizon.articles) {
+    if (!seenLayerIds.has(article.id)) {
+      errors.push(`horizon main: missing layer for article "${article.id}"`)
+    }
+  }
+
+  if (usedImages.size < 12 || usedImages.size > 16) {
+    errors.push(`horizon main: ${usedImages.size} images used (expected 12–16)`)
   }
 
   return { errors, warnings }

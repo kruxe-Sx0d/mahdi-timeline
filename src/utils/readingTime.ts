@@ -1,5 +1,5 @@
 import type { Article, GlossaryTerm } from '../types/content'
-import type { HorizonArticle } from '../types/horizon'
+import type { HorizonArticle, HorizonMainLayer } from '../types/horizon'
 
 /**
  * A conservative Persian reading-speed estimate: about 900 characters per
@@ -34,6 +34,17 @@ export function horizonArticleText(article: HorizonArticle): string {
 
 export function horizonReadingTime(article: HorizonArticle): number {
   return readingTimeMinutes(horizonArticleText(article))
+}
+
+export function horizonMainText(layer: HorizonMainLayer): string {
+  return [
+    layer.intro,
+    ...layer.sections.flatMap((section) => [section.heading, ...section.paragraphs]),
+  ].join(' ')
+}
+
+export function horizonMainReadingTime(layer: HorizonMainLayer): number {
+  return readingTimeMinutes(horizonMainText(layer))
 }
 
 export function termText(term: GlossaryTerm): string {

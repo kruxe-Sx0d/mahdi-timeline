@@ -55,6 +55,32 @@ export interface HorizonArticle {
   related?: HorizonRelated
 }
 
+/** One image placed inside the main text of an article (Layer 2). */
+export interface HorizonMainImage {
+  /** Manifest image id in src/data/images.json. */
+  imageId: string
+  /** 1-based section index in the main text. */
+  section: number
+  /** 1-based paragraph index inside the section; the figure sits before it. */
+  beforeParagraph: number
+  /** Optional caption override shown under the image. */
+  caption?: string
+}
+
+/** Layer 2 («متن اصلی») of a Horizon article, loaded lazily. */
+export interface HorizonMainLayer {
+  /** Matches the article slug. */
+  id: string
+  /** Short opening that links the reader back to the Layer 1 summary. */
+  intro: string
+  /** Four to six headed sections; the last one closes the argument. */
+  sections: HorizonSection[]
+  /** Inline images placed beside the paragraphs they explain. */
+  images: HorizonMainImage[]
+  /** Additional references on top of the Layer 1 list. */
+  references?: HorizonReference[]
+}
+
 export interface HorizonAxis {
   id: HorizonAxisId
   order: number

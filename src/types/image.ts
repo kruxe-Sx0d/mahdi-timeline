@@ -12,6 +12,8 @@ export interface ImageCredit {
   creator: string
   license: string
   licenseUrl?: string | null
+  /** Short status note for newly added files (e.g. "unchecked"). */
+  licenseStatus?: string
   /** Page where the license and author were checked. */
   sourceUrl: string
   date?: string | null

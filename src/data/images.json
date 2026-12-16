@@ -782,5 +782,50 @@
     "caption": "ارگ کریم‌خان در شیراز (عکس امروزی)؛ پایتخت کریم‌خان زند و نشانه دوره زندیه.",
     "licenseVerified": true,
     "bytes": 192354
+  },
+  {
+    "id": "kongokonferenz",
+    "file": "/images/kongokonferenz.webp",
+    "title": "Kongokonferenz.jpg",
+    "creator": "Adalbert von Rössler",
+    "license": "Public domain",
+    "licenseStatus": "stated on source page: Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kongokonferenz.jpg",
+    "date": "1884",
+    "alt": "نگارهٔ نشست کنفرانس برلین در ۱۸۸۴ با نقشهٔ آفریقا بر دیوار",
+    "caption": "نگارهٔ آدالبرت فون رسلر از نشست کنفرانس برلین در ۱۸۸۴؛ در این نشست قدرت‌های اروپایی برای تقسیم آفریقا مذاکره کردند. تصویر، نگاره‌ای تاریخی است، نه عکس.",
+    "licenseVerified": false,
+    "bytes": 173032
+  },
+  {
+    "id": "punch-rhodes-colossus",
+    "file": "/images/punch-rhodes-colossus.webp",
+    "title": "Punch Rhodes Colossus.png",
+    "creator": "Edward Linley Sambourne",
+    "license": "Public domain",
+    "licenseStatus": "stated on source page: Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punch_Rhodes_Colossus.png",
+    "date": "1892",
+    "alt": "کاریکاتور رودز کولوسوس از نشریهٔ پانچ، ۱۸۹۲",
+    "caption": "کاریکاتور «رودز کولوسوس» از نشریهٔ پانچ، ۱۸۹۲، اثر ادوارد لینلی سمبورن؛ سسیل رودز را در حال گام برداشتن از آفریقا به مصر نشان می‌دهد. تصویر، کاریکاتوری تاریخی است، نه عکس.",
+    "licenseVerified": false,
+    "bytes": 193978
+  },
+  {
+    "id": "kitchener-recruitment-poster",
+    "file": "/images/kitchener-recruitment-poster.webp",
+    "title": "Britons (Kitchener) wants you, 1914 poster",
+    "creator": "Alfred Leete",
+    "license": "Public domain",
+    "licenseStatus": "stated on source page: Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_(1882%E2%80%931933)_Britons_(Kitchener)_wants_you_(Briten_Kitchener_braucht_Euch)._1914_(Nachdruck),_74_x_50_cm._(Slg.Nr._552).jpg",
+    "date": "1914",
+    "alt": "پوستر «بریتانیایی‌ها، کیتچنر شما را می‌خواهد»، ۱۹۱۴",
+    "caption": "پوستر تبلیغاتی بریتانیا در جنگ جهانی اول، ۱۹۱۴، اثر آلفرد لییت؛ تصویر، پوستر تاریخی است، نه عکس.",
+    "licenseVerified": false,
+    "bytes": 161314
   }
 ]

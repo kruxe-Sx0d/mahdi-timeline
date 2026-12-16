@@ -290,6 +290,229 @@ for (const [path, name] of [
 }
 await toggleTheme()
 
+// ── Layer 2 («متن اصلی») ───────────────────────────────────────────────
+const faToEn = (text) => text.replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+const waitForMain = () =>
+  waitFor(
+    `document.querySelectorAll('[id^="horizon-main-section-"]').length >= 4 && Boolean(document.querySelector('#horizon-layer-tab-main[aria-selected="true"]'))`,
+    8000,
+  )
+
+await setViewport(1280, 900)
+for (const id of IDS) {
+  await goto(`/horizon/${id}?layer=main`)
+  const loaded = await waitForMain()
+  record(`${id} (main): layer loads from ?layer=main`, loaded)
+  if (!loaded) continue
+  const mainInfo = await evaluate(`(() => {
+    const panel = document.getElementById('horizon-layer-panel')
+    const heading = document.querySelector('main header .numeric')?.textContent ?? ''
+    const paragraphs = [...panel.querySelectorAll('.article-prose p')].map((p) => p.innerText).join(' ')
+    return {
+      sections: panel.querySelectorAll('[id^="horizon-main-section-"]').length,
+      selected: document.getElementById('horizon-layer-tab-main')?.getAttribute('aria-selected'),
+      summarySelected: document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected'),
+      heading,
+      figures: panel.querySelectorAll('figure').length,
+      keyIdea: panel.innerText.includes('ایدهٔ کلیدی'),
+      table: document.querySelectorAll('[role="tablist"] [role="tab"]').length,
+      toc: document.querySelectorAll('aside nav a[href^="#horizon-main-section-"]').length,
+      latin: paragraphs.match(/[A-Za-z]{3,}/g) || [],
+    }
+  })()`)
+  const minutes = Number(faToEn(mainInfo.heading).match(/(\d+)/)?.[1] ?? 0)
+  record(
+    `${id} (main): 4–6 headed sections`,
+    mainInfo.sections >= 4 && mainInfo.sections <= 6,
+    `${mainInfo.sections} sections`,
+  )
+  record(
+    `${id} (main): two tabs with clear selected state`,
+    mainInfo.table === 2 && mainInfo.selected === 'true' && mainInfo.summarySelected === 'false',
+  )
+  record(
+    `${id} (main): reading time 5–8 min in header`,
+    minutes >= 5 && minutes <= 8,
+    mainInfo.heading.trim(),
+  )
+  record(
+    `${id} (main): two images, key idea box and TOC entries`,
+    mainInfo.figures === 2 && mainInfo.keyIdea && mainInfo.toc === mainInfo.sections,
+    JSON.stringify({ figures: mainInfo.figures, keyIdea: mainInfo.keyIdea, toc: mainInfo.toc }),
+  )
+  record(
+    `${id} (main): no stray Latin words in paragraphs`,
+    mainInfo.latin.length === 0,
+    mainInfo.latin.join(','),
+  )
+  record(`${id} (main): no overflow at 1280px`, (await overflow()) <= 1, `${await overflow()}px`)
+
+  const imageInfo = await evaluate(`(async () => {
+    const figures = [...document.querySelectorAll('#horizon-layer-panel figure')]
+    const out = []
+    for (const figure of figures) {
+      figure.scrollIntoView({ block: 'center' })
+      await new Promise((resolve) => setTimeout(resolve, 280))
+      const img = figure.querySelector('img')
+      const caption = figure.querySelector('figcaption')?.innerText ?? ''
+      const link = figure.querySelector('figcaption a[href^="https://"]')?.getAttribute('href') ?? ''
+      out.push({
+        alt: img?.getAttribute('alt') ?? '',
+        width: img?.getAttribute('width') ?? '',
+        height: img?.getAttribute('height') ?? '',
+        lazy: img?.getAttribute('loading') ?? '',
+        complete: Boolean(img?.complete && img?.naturalWidth > 0),
+        captionLength: caption.trim().length,
+        source: link.startsWith('https://'),
+      })
+    }
+    return out
+  })()`)
+  record(
+    `${id} (main): images load with alt, caption, dimensions, lazy-loading and attribution`,
+    imageInfo.length === 2 &&
+      imageInfo.every(
+        (image) =>
+          image.complete &&
+          image.alt.trim().length > 0 &&
+          image.captionLength > 30 &&
+          image.source &&
+          image.lazy === 'lazy' &&
+          image.width === '1200' &&
+          image.height === '675',
+      ),
+    JSON.stringify(imageInfo),
+  )
+  record(
+    `${id} (main): no overflow with images at 1280px`,
+    (await overflow()) <= 1,
+    `${await overflow()}px`,
+  )
+}
+
+// Desktop screenshots of every Layer 2 page, scrolled to the first inline image
+for (const id of IDS) {
+  await goto(`/horizon/${id}?layer=main`)
+  if (!(await waitForMain())) continue
+  await evaluate(`document.querySelector('#horizon-layer-panel figure')?.scrollIntoView({ block: 'start' })`)
+  await sleep(420)
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync(`/tmp/horizon-main-${id}-1280-dark.png`, Buffer.from(shot.data, 'base64'))
+}
+
+// Selector, shareable URL, keyboard and focus/scroll behaviour
+await goto('/horizon/what-is-civilization')
+record(
+  'summary layer is the default under the plain URL',
+  (await evaluate(`document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected')`)) === 'true' &&
+    (await evaluate(`location.search`)) === '',
+)
+await evaluate(`document.getElementById('horizon-layer-tab-main')?.click()`)
+record('clicking the main tab loads Layer 2 and updates the URL', await waitForMain() && (await evaluate(`location.search`)) === '?layer=main')
+const panelA11y = await evaluate(`({
+  role: document.getElementById('horizon-layer-panel')?.getAttribute('role'),
+  labelledby: document.getElementById('horizon-layer-panel')?.getAttribute('aria-labelledby'),
+  controls: document.getElementById('horizon-layer-tab-main')?.getAttribute('aria-controls'),
+})`)
+record(
+  'tab and panel roles are wired together',
+  panelA11y.role === 'tabpanel' &&
+    panelA11y.labelledby === 'horizon-layer-tab-main' &&
+    panelA11y.controls === 'horizon-layer-panel',
+  JSON.stringify(panelA11y),
+)
+const nextLayerHref = await evaluate(
+  `document.querySelector('nav[aria-label="مقاله‌های دیگر"] a[href*="/horizon/"]')?.getAttribute('href') ?? ''`,
+)
+record(
+  'article navigation keeps the selected layer',
+  nextLayerHref.includes('?layer=main'),
+  nextLayerHref,
+)
+
+await evaluate(`document.getElementById('horizon-layer-tab-main')?.focus()`)
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+await sleep(350)
+record(
+  'ArrowRight moves to the summary tab in RTL',
+  (await evaluate(`document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected')`)) === 'true' &&
+    (await evaluate(`document.activeElement?.id`)) === 'horizon-layer-tab-summary' &&
+    (await evaluate(`location.search`)) === '',
+)
+await evaluate(`document.getElementById('horizon-layer-tab-summary')?.focus()`)
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 })
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 })
+record(
+  'ArrowLeft moves back to the main tab in RTL',
+  (await waitForMain()) &&
+    (await evaluate(`document.activeElement?.id`)) === 'horizon-layer-tab-main' &&
+    (await evaluate(`location.search`)) === '?layer=main',
+)
+
+// Scroll reset when switching from far down the page
+await evaluate(`window.scrollTo(0, document.body.scrollHeight)`)
+await sleep(200)
+await evaluate(`document.getElementById('horizon-layer-tab-summary')?.click()`)
+await sleep(900)
+const resetState = await evaluate(`({
+  scrollY: Math.round(window.scrollY),
+  focused: document.activeElement?.id,
+  selected: document.getElementById('horizon-layer-tab-summary')?.getAttribute('aria-selected'),
+})`)
+record(
+  'switching layers resets scroll and keeps focus on the selected tab',
+  resetState.scrollY <= 700 && resetState.focused === 'horizon-layer-tab-summary' && resetState.selected === 'true',
+  JSON.stringify(resetState),
+)
+
+// Top-of-page screenshot with the selector visible
+await goto('/horizon/what-is-civilization?layer=main')
+await waitForMain()
+{
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync('/tmp/horizon-main-top-1280-dark.png', Buffer.from(shot.data, 'base64'))
+}
+
+// Narrow viewport, light theme, multi-image pages
+await setViewport(390, 844)
+await toggleTheme()
+record('light theme active for Layer 2 mobile', (await evaluate(`document.documentElement.dataset.theme`)) === 'light')
+for (const id of ['how-domination-and-colonialism-work', 'waiting-and-social-responsibility', 'from-belief-to-action']) {
+  await goto(`/horizon/${id}?layer=main`)
+  const loaded = await waitForMain()
+  record(`${id} (main, 390px): loads`, loaded)
+  if (!loaded) continue
+  await evaluate(`document.querySelector('#horizon-layer-panel figure')?.scrollIntoView({ block: 'center' })`)
+  await sleep(350)
+  const mobileInfo = await evaluate(`(() => {
+    const images = [...document.querySelectorAll('#horizon-layer-panel figure img')]
+    const dir = getComputedStyle(document.documentElement).direction
+    const p = document.querySelector('#horizon-layer-panel .article-prose p')
+    return {
+      imagesLoaded: images.every((img) => img.complete && img.naturalWidth > 0),
+      dir,
+      fontSize: p ? parseFloat(getComputedStyle(p).fontSize) : 0,
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }
+  })()`)
+  record(
+    `${id} (main, 390px): images load, RTL, readable type, no overflow`,
+    mobileInfo.imagesLoaded && mobileInfo.dir === 'rtl' && mobileInfo.fontSize >= 15 && mobileInfo.overflow <= 1,
+    JSON.stringify(mobileInfo),
+  )
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync(`/tmp/horizon-main-${id}-390-light.png`, Buffer.from(shot.data, 'base64'))
+}
+await goto('/horizon/how-domination-and-colonialism-work?layer=main')
+await waitForMain()
+{
+  const shot = await send('Page.captureScreenshot', { format: 'png' })
+  fs.writeFileSync('/tmp/horizon-main-top-390-light.png', Buffer.from(shot.data, 'base64'))
+}
+await toggleTheme()
+await setViewport(1280, 900)
+
 record('no browser console errors', exceptions.length === 0, exceptions.join(' | '))
 
 const failed = results.filter((entry) => !entry.ok)

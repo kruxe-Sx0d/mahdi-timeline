@@ -9,6 +9,7 @@ import { steps } from '../src/data/steps'
 import {
   validateDatasets,
   validateHorizon,
+  validateHorizonMain,
   validateIranShia,
   validateMahdism,
   validateSteps,
@@ -25,10 +26,20 @@ const { errors, warnings } = validateDatasets(datasets, courseSourceIds, [
 const stepResult = validateSteps(steps, datasets)
 errors.push(...stepResult.errors)
 warnings.push(...stepResult.warnings)
+const horizonMainDir = path.join(process.cwd(), 'src', 'data', 'horizon', 'main')
+const horizonMainLayers = fs.existsSync(horizonMainDir)
+  ? fs
+      .readdirSync(horizonMainDir)
+      .filter((file) => file.endsWith('.json'))
+      .sort()
+      .map((file) => JSON.parse(fs.readFileSync(path.join(horizonMainDir, file), 'utf8')))
+  : []
+
 for (const result of [
   validateIranShia(iranShiaCourse, datasets),
   validateMahdism(mahdismIranCourse, datasets),
   validateHorizon(horizonData, datasets, [iranShiaCourse, mahdismIranCourse]),
+  validateHorizonMain(horizonData, horizonMainLayers, datasets),
 ]) {
   errors.push(...result.errors)
   warnings.push(...result.warnings)
@@ -66,7 +77,8 @@ console.log(
     `${datasets.images.length} images (${(bytes / 1024 / 1024).toFixed(1)} MB), ` +
     `${steps.length} steps, ${iranShiaCourse.lessons.length} Iran-Shia lessons, ` +
     `${mahdismIranCourse.lessons.length} Mahdism-in-Iran lessons, ` +
-    `${horizonData.articles.length} horizon articles in ${horizonData.axes.length} axes.`,
+    `${horizonData.articles.length} horizon articles in ${horizonData.axes.length} axes, ` +
+    `${horizonMainLayers.length} main-text layers.`,
 )
 console.log(
   `Verification: ${datasets.sources.filter((s) => s.verificationStatus === 'verified').length} verified sources, ` +

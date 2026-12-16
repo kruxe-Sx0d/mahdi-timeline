@@ -48,6 +48,33 @@ those sentences describe the moment the session ended, not the current state.
   Iranian newspapers published in Istanbul, Cairo and London. Session D closed two of them; see its report
   at the end of this file.
 
+## Session 3H — «افق مهدوی», Layer 2 («متن اصلی») (2026-12-16)
+
+- **Branch:** `feature/mahdi-horizon-layer-two`, from `b963c6b` (`origin/main`, includes Session 3G). Committed locally only; not pushed, merged or deployed.
+- **Task:** a second layer «متن اصلی» for the same eight articles on the same URL `/horizon/:slug`. Layer 1 («خلاصه و آشنایی») is the default and is unchanged; its eight JSON files and all Layer 1 fields hash-checked byte-identical before and after.
+- **Data:** `src/types/horizon.ts` gains `HorizonMainImage` and `HorizonMainLayer`; the Layer 2 texts are `src/data/horizon/main/article-01..08.json` (no duplicated Layer 1 content; Layer 1 `keyIdea` is reused for the box and Layer 1 references are merged with a small list of extra references). `src/data/horizonMain.ts` loads each text with a dynamic import only when «متن اصلی» is selected or `?layer=main` is present. Reading time comes from `horizonMainReadingTime` in `src/utils/readingTime.ts`.
+- **Voice and shape:** each main text has a 43–54 word intro that links back to the Layer 1 summary, 4–6 headed sections (five each; the last section closes the argument), and a short «ایدهٔ کلیدی» box shared from Layer 1. No Latin letters in Persian prose, no invented quotations, hadiths, verses, dates, stats or page numbers.
+
+| # | Article | Words (intro + body) | Sections | Reading time | Images |
+| --- | --- | --- | --- | --- | --- |
+| 1 | تمدن چیست و چگونه شکل می‌گیرد؟ | 786 | 5 | 5 min | 2 |
+| 2 | عدالت و جامعه مطلوب در اندیشه مهدوی | 777 | 5 | 5 min | 2 |
+| 3 | اصلاح، انقلاب و دگرگونی اجتماعی چه تفاوتی دارند؟ | 757 | 5 | 5 min | 2 |
+| 4 | مردم چه نقشی در تحولات تاریخی دارند؟ | 743 | 5 | 5 min | 2 |
+| 5 | سلطه و استعمار چگونه عمل می‌کنند؟ | 848 | 5 | 5 min | 2 |
+| 6 | تفاوت دشمن‌شناسی با دشمن‌تراشی چیست؟ | 812 | 5 | 5 min | 2 |
+| 7 | انتظار چه نسبتی با مسئولیت اجتماعی دارد؟ | 844 | 5 | 5 min | 2 |
+| 8 | از باور تا عمل: سهم فرد در بهترشدن جامعه | 838 | 5 | 5 min | 2 |
+
+- **Images:** 16 images total (two per article), 13 reused from the manifest and 3 new from Wikimedia Commons: `kongokonferenz` (Adalbert von Rössler, stated on source page: Public domain), `punch-rhodes-colossus` (Edward Linley Sambourne, same), `kitchener-recruitment-poster` (Alfred Leete, same). New files are WebP, 161–194 KB each; `licenseVerified: false`, `licenseStatus` recorded from the source-page metadata only, no license research done. Inline figures sit beside the paragraph they explain (`beforeParagraph`) with alt, caption, creator and source link; `ContextFigure` gained optional width/height/fit props. All image ids are unique across the eight layers.
+- **UI:** accessible segmented control `role="tablist"` / `role="tab"` / `role="tabpanel"` with «خلاصه و آشنایی» (default) and «متن اصلی», `aria-selected`, roving `tabIndex`, ArrowLeft/ArrowRight (RTL), Home/End; the selected layer is shareable via `?layer=main`; switching resets scroll to the selector and keeps focus on the selected tab; previous/next and the sidebar list keep the selected layer; header reading time follows the selected layer; TOC shows the selected layer's headings; `?layer=main` loads Layer 2 directly. No redesign; glass cards, figure component, RTL, dark/light and mobile layouts reused.
+- **Validation:** `validateHorizonMain` checks one layer per article, matching slugs, 4–6 sections, intro 25–110 words, 650–850 words in total, reading time 5–8 minutes, extra references (valid confidence, no duplicates with Layer 1), 1–3 images per article, 12–16 unique images in total, manifest resolution, alt, caption, creator/source, section/paragraph bounds and no Latin letters in headings, paragraphs or caption overrides. `scripts/validate-data.ts` reads the main JSON files and runs it; `src/utils/horizonMain.test.ts` adds 5 tests (16 test files, 158 tests).
+- **Bundle:** main `index-*.js` 780,390 B (gzip 200.81 kB) → 782,960 B (gzip 201.59 kB); CSS 64,011 B (gzip 12.29 kB) → 64,778 B (gzip 12.39 kB). Layer 2 text is in eight lazy chunks (`article-01..08-*.js`, 8.39–9.14 kB each, 3.01–3.24 kB gzip) and never enters the main bundle; `HorizonArticlePage` grows from 8.53 kB to 15.21 kB (2.61 → 4.80 kB gzip); the Layer 1 `horizon-*.js` chunk stays 52.26 kB (gzip 15.12 kB). The small main-bundle growth comes from the three new manifest image entries in `images.json`.
+- **Checks:** `npm run check` pass (typecheck, ESLint, 158 tests, data validation with the 2 existing person-date warnings, build); `scripts/horizon-check.mjs` 188/188 (102 Layer 1 checks plus 86 new Layer 2 checks: loading from `?layer=main`, tabs/roles, keyboard in RTL, scroll/focus reset, URL sharing, prev/next layer preservation, reading time, sections, contextual images, alt/caption/attribution, overflow at 1280 and 390, themes); `browser-check` 49/49; `timeline-check` 30/30; `map-check` 70/70; `iran-shia-check` 125/125; `mahdism-iran-check` 151/151 (`BASE_URL=http://127.0.0.1:5351`); `article-check` 58/58. No browser console errors.
+- **Screenshots reviewed:** real headless-Chrome captures at 1280×900 dark for all eight Layer 2 pages (scrolled to the first inline figure) plus the selector/header at the top, and at 390×844 light for the multi-image pages 5, 7 and 8 plus the mobile selector; RTL, floating figures, captions, attribution, tabs and reading time render with no overflow.
+- **References:** across the eight Layer 2 reference lists (Layer 1 references reused plus 11 extra entries) there are 39 entries: 29 high, 10 medium, 0 low confidence. The Layer 2 claims and the 16-image table are appended to `docs/horizon-verification-todo.md` for the owner's later check; no badges in the UI.
+- **Limits:** sources and image licenses were not verified (build-first, no license research); the three new images are marked unverified, and three reused images (`mustansiriya`, `jamkaran-mosque`, `najaf-2023`) remain `licenseVerified: false` in the manifest; reading time is the site's character-based estimate (about 900 characters per minute), which gives 5 minutes for each main text; not tested in Safari or Firefox; no push, merge or deploy.
+
 ## Session 3G — «افق مهدوی», Layer 1 (2026-12-16)
 
 - **Branch:** `feature/mahdi-horizon-layer-one`, from `a67b7d3`. Not pushed, merged or deployed when this log was committed.
