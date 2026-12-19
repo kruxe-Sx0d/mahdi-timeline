@@ -92,9 +92,10 @@ export function Footer() {
 
       <Container className="flex flex-col gap-2 border-t border-line/60 py-5 text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
-          این مجموعه با تلاش و ذوق <span className="text-ink-2">محمد صادق صیامی</span> و{' '}
-          <span className="text-ink-2">محمد مهدی عباس‌زاده</span> طراحی و ساخته شده است؛ با آرزوی
-          بهره‌مندی و دعای خیر.
+          این مجموعه با تلاش و ذوق آقایان <span className="text-ink-2">محمدصادق صیامی</span>،{' '}
+          <span className="text-ink-2">محمدمهدی عباس‌زاده</span> و خانم{' '}
+          <span className="text-ink-2">آیلین زارع‌دوست</span> طراحی و ساخته شده است؛ با آرزوی بهره‌مندی و
+          دعای خیر.
         </p>
         <p className="numeric">۱۴۰۵ / 2026</p>
       </Container>
