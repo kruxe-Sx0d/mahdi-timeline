@@ -2,7 +2,8 @@
 
 An educational Persian (RTL) archive of the history of Mahdism in Twelver Shi'ism and of Shi'ism in Iran:
 an interactive timeline, event pages, biographies, short historical facts, a searchable glossary, a
-bibliography, a learning hub of articles, and two complete multi-lesson courses.
+bibliography, a learning hub of articles, two complete multi-lesson courses, and «افق مهدوی», an
+analytical section of eight articles.
 
 Production site: <https://mahdi.kruxe.workers.dev>
 
@@ -31,12 +32,20 @@ scripts in the repository.
   and two courses:
   - `/learn/iran-shia` — «تاریخ تشیع در ایران», 10 lessons.
   - `/learn/mahdism-iran` — «تاریخ اندیشه مهدویت در ایران», 9 lessons.
+- **«افق مهدوی»** (`/horizon`): an analytical, perspective-driven section labelled «بخش تحلیلی و دیدگاهی»
+  in eight articles across four axes. Every article has «خلاصه و آشنایی» (Layer 1) and «متن اصلی»
+  (Layer 2). «مطالعه عمیق‌تر» (Layer 3) exists for articles 01–04 only:
+  `what-is-civilization`, `justice-and-the-desired-society`, `reform-revolution-social-change` and
+  `peoples-role-in-history`. Each deep study has 6 terms, 8 sources, 4 perspectives, 4 research questions,
+  guided reading and a bibliography. Articles 05–08 still show two tabs and are in development; there
+  `?layer=deep` falls back to the summary. Layer 3 source references await the planned verification pass
+  (`docs/horizon-verification-todo.md`).
 - Persian RTL interface, self-hosted Vazirmatn and Inter, emerald and gold design system, light and dark
   themes, and the project logo (emerald and gold arch emblem) in the header.
 
 ## Content statistics
 
-Counted from `src/data` on 2026-12-12:
+Counted from `src/data` on 2026-12-17:
 
 | Dataset | Count |
 | --- | --- |
@@ -47,13 +56,16 @@ Counted from `src/data` on 2026-12-12:
 | Categories | 6 |
 | Sources | 71 |
 | Articles | 19 |
+| «افق مهدوی» articles (Layer 1) | 8 |
+| «افق مهدوی» main texts (Layer 2) | 8 |
+| «افق مهدوی» deep studies (Layer 3, articles 01–04) | 4 |
 | Facts | 30 |
 | Glossary terms | 70 |
 | Reading path steps | 7 |
 | Course C1 lessons («تاریخ تشیع در ایران») | 10 |
 | Course C2 lessons («تاریخ اندیشه مهدویت در ایران») | 9 |
 | Event → lesson references (19 events, one each) | 19 |
-| Images in `public/images` and the manifest | 42 |
+| Images in `public/images` and the manifest | 59 |
 
 ## Stack
 
@@ -68,7 +80,7 @@ fails).
 ```sh
 bun install --frozen-lockfile   # or: npm install
 npm run dev                     # http://127.0.0.1:5351
-npm run check                   # typecheck + lint + tests + data validation + build
+npm run check                   # typecheck + lint + 163 tests (17 files) + data validation + build
 ```
 
 Individual steps:
@@ -91,6 +103,7 @@ node scripts/iran-shia-check.mjs      # 125 checks: course C1
 BASE_URL=http://127.0.0.1:5351 node scripts/mahdism-iran-check.mjs   # 151 checks: course C2
 node scripts/article-check.mjs        # 58 checks: articles
 node scripts/map-check.mjs            # 70 checks: map, clustering, zoom/pan/touch, mobile
+node scripts/horizon-check.mjs        # 245 checks: «افق مهدوی» layers, deep citations, layout
 ```
 
 `scripts/build-geography.mjs` regenerates the border and label data from Natural Earth and needs network
@@ -115,6 +128,8 @@ host changes; read it from the dashboard instead of guessing.
 - `docs/HANDOFF.md` — architecture, data rules, research standards, testing, Git and Cloudflare workflow.
 - `docs/research.md` — the checked source record.
 - `docs/progress.md` — session-by-session project log.
+- `docs/horizon-verification-todo.md` — internal list of «افق مهدوی» references and claims to verify.
+- `docs/horizon-layer-three-source-audit.md` — internal source audit for Layer 3 (articles 01–04).
 
 ## Research notes and known limits
 
@@ -123,6 +138,8 @@ Sources are opened and read before they are marked `verified`; bibliographic det
 example the birth year of the twelfth Imam, the day of al-Askari's death, the historiography of the four
 deputies, the year of Fatima Ma'suma's death) are recorded as alternatives with attribution.
 
+- «افق مهدوی» is analytical and perspective-driven, not a historical report; source verification of its
+  references, including Layer 3, is a planned phase.
 - The land and coastline layer is 1:110m while country borders are 1:10m, so a border can end a few
   kilometres past the coarse coastline at high zoom.
 - Country borders are the modern Natural Earth reference layer, not historical borders; disputed or

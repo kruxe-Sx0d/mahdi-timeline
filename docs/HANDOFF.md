@@ -1,6 +1,6 @@
 # Developer handover — Mahdi Timeline
 
-Written 2026-12-12 against `main` at `71ab7bd`. Everything below was checked against the code in this
+Updated 2026-12-17 against `main` at `e459d1c`. Everything below was checked against the code in this
 repository, not against earlier notes. Where a fact could not be confirmed, the text says
 "needs confirmation".
 
@@ -10,8 +10,9 @@ repository, not against earlier notes. Where a fact could not be confirmed, the 
 
 **Purpose.** «گاه‌شمار مهدویت» is a Persian (RTL) educational archive of the history of Mahdism in Twelver
 Shi'ism and of Shi'ism in Iran. It publishes a sourced timeline, event pages, a historical map, reference
-material (people, places, facts, glossary, bibliography), articles, a seven-step reading path, and two
-multi-lesson courses. It is a static site: no accounts, no user data, no backend.
+material (people, places, facts, glossary, bibliography), articles, a seven-step reading path, two
+multi-lesson courses, and «افق مهدوی», an analytical section of eight articles with up to three reading
+layers. It is a static site: no accounts, no user data, no backend.
 
 **Audience of this document.** A co-maintainer with GitHub and Cloudflare access who has to add content,
 fix a bug, review a change, or deploy — without having spoken to the previous maintainer.
@@ -24,7 +25,9 @@ fix a bug, review a change, or deploy — without having spoken to the previous 
 
 **Scope of the repository.** App code in `src/`, content in `src/data/` and `public/images/`, build and
 browser checks in `scripts/`, documentation in `docs/`. Historical content is deliberately selective: it
-covers what bears on the history of Mahdism and of Shi'ism in Iran, not Islamic history in general.
+covers what bears on the history of Mahdism and of Shi'ism in Iran, not Islamic history in general. The
+historical sections are source-based educational content; «افق مهدوی» is labelled «بخش تحلیلی و دیدگاهی»
+and is analytical and perspective-driven.
 
 ---
 
@@ -69,18 +72,18 @@ component, and JSON content inlined into those chunks. There is no SSR and no Wo
 | `src/App.tsx` | Router, lazy page imports, scroll manager, skip link, Suspense fallback |
 | `src/main.tsx` | React root, imports `src/styles.css` |
 | `src/styles.css` | Tailwind import, semantic colour tokens for both themes, fonts, component classes |
-| `src/pages/` | One file per route (16 pages) |
+| `src/pages/` | One file per route (18 pages) |
 | `src/components/` | Shared UI: `Nav`, `Footer`, `Timeline`, `EventCard`, `Filters`, `SourceList`, `CourseViews`, … |
 | `src/components/map/HistoricalMap.tsx` | The map surface: camera, borders, labels, markers, clusters, controls |
-| `src/data/` | Content JSON, plus `index.ts` (exports, indexes, derived lists) |
+| `src/data/` | Content JSON, plus `index.ts` (exports, indexes, derived lists) and Horizon loaders (`horizonMain.ts`, `horizonDeep.ts`) |
 | `src/data/iranShia/`, `src/data/mahdismIran/` | Lesson JSON files and their course modules |
 | `src/data/geography/countries.json` | Generated border lines and country label points |
 | `src/types/` | TypeScript interfaces for every record type |
 | `src/lib/` | Small helpers: theme, document title, category colours, learning path, `cx` |
-| `src/utils/` | Pure logic with tests: dates, filters, course links, map camera/layout, validation |
-| `public/` | `favicon.svg`, `brand/` (logo), `images/` (42 licensed photographs) |
-| `scripts/` | Data validation, geography build, six browser checks |
-| `docs/` | `HANDOFF.md`, `research.md` (source record), `progress.md` (session log) |
+| `src/utils/` | Pure logic with tests: dates, filters, course links, map camera/layout, reading time, validation (including Horizon layers) |
+| `public/` | `favicon.svg`, `brand/` (logo), `images/` (59 images listed in `images.json`) |
+| `scripts/` | Data validation, geography build, seven browser checks |
+| `docs/` | `HANDOFF.md`, `research.md` (source record), `progress.md` (session log), Horizon verification todo and Layer 3 source audit |
 
 ### Routing
 
@@ -100,6 +103,8 @@ All routes live in `src/App.tsx`. Only `Home` is in the initial bundle; every ot
 | `/learn/mahdism-iran` | `MahdismIranPage` | Course C2 landing |
 | `/learn/mahdism-iran/:lessonId` | `MahdismIranLessonPage` | Lesson page |
 | `/learn/:articleId` | `ArticlePage` | Article |
+| `/horizon` | `HorizonPage` | «افق مهدوی» landing: eight analytical articles in four axes |
+| `/horizon/:slug` | `HorizonArticlePage` | Three-layer article view; Layer 3 deep study only for articles 01–04 |
 | `/glossary`, `/facts`, `/sources`, `/about` | Reference pages | |
 | `*` | `NotFound` | |
 
@@ -120,6 +125,16 @@ course object with `id`, `title`, `basePath`, `lessons` and metadata (`src/lib/c
 Because JSON is imported at build time, the content is part of the JS chunks: content edits need a rebuild,
 and the timeline/lesson pages carry their own data. Site-wide counts are computed from the arrays — never
 hardcode a count in a component.
+
+The «افق مهدوی» data is separate. Layer 1 (summary) for all eight articles is in
+`src/data/horizon/article-01..08.json`, imported by `src/data/horizon.ts`. Layer 2 (main text) for all
+eight is in `src/data/horizon/main/article-01..08.json` and loads lazily through `src/data/horizonMain.ts`.
+Layer 3 («مطالعه عمیق‌تر») exists only for articles 01–04 (`what-is-civilization`,
+`justice-and-the-desired-society`, `reform-revolution-social-change`, `peoples-role-in-history`), with
+files in `src/data/horizon/deep/article-01..04.json`, lazy loader `src/data/horizonDeep.ts` and exported
+slug list `horizonDeepIds`. Articles 05–08 have no Layer 3 data, show only the summary and main tabs, and
+treat `?layer=deep` as the summary. `validateHorizon`, `validateHorizonMain` and `validateHorizonDeep` in
+`src/utils/dataValidation.ts` check structure, references and citation markers.
 
 ### Shared components
 
@@ -142,7 +157,7 @@ referenced from other files: never rename an id without updating every reference
 
 ### Datasets
 
-| File | Shape (main fields) | Count (2026-12-12) |
+| File | Shape (main fields) | Count (2026-12-17) |
 | --- | --- | --- |
 | `events.json` | `id, title, englishTitle, period, category, dates{hijri,gregorian,sortYear,precision,alternatives}, dateReliability, confidence, verificationStatus, summary, description, historicalContext, significance, disputes[], relatedPeople[], relatedLocations[], sourceIds[], relatedLessons[], featured?, image?` | 58 |
 | `people.json` | `id, name, englishName, alternativeNames[], …` | 21 |
@@ -153,10 +168,13 @@ referenced from other files: never rename an id without updating every reference
 | `articles.json` | `id, title, level, summary, introduction, sections[], relatedEvents[], relatedPeople[], relatedArticles[], relatedTerms[], sourceIds[]` | 19 |
 | `facts.json` | `id, title, content, relatedPeriod, relatedEvents[], relatedArticles[], sourceIds[]` | 30 |
 | `glossary.json` | `id, term, englishTerm, definition, historicalContext, relatedTerms[], relatedArticles[], sourceIds[]` | 70 |
-| `images.json` | `id, file, title, creator, license, licenseUrl, sourceUrl, date, alt, caption, licenseVerified, bytes` | 42 |
+| `images.json` | `id, file, title, creator, license, licenseUrl, sourceUrl, date, alt, caption, licenseVerified, bytes` | 59 |
 | `steps.json` / `steps.ts` | Seven-step reading path referencing events and articles | 7 |
 | `iranShia/lesson-01…10.json` | `id, order, title, subtitle, period, durationMinutes, intro, objectives[], sections[{heading,paragraphs[]}], chronology[], takeaways[], terms[], articles[], sources[]` | 10 |
 | `mahdismIran/lesson-01…09.json` | Same lesson shape | 9 |
+| `horizon/article-01…08.json` | Layer 1 «خلاصه و آشنایی»: `id, axis, title, summary, intro, sections, keyIdea, closing, reflection, references, related` | 8 |
+| `horizon/main/article-01…08.json` | Layer 2 «متن اصلی»: `id, intro, sections, images, references` | 8 |
+| `horizon/deep/article-01…04.json` | Layer 3 «مطالعه عمیق‌تر» for articles 01–04: `id, intro, centralQuestion, scope, sections, criticalEvaluation, terms, sources, perspectives, questions, guidedReading` | 4 |
 
 ### The event ↔ lesson rule (important)
 
@@ -171,6 +189,21 @@ referenced from other files: never rename an id without updating every reference
 - Current state: 19 references over 19 events, one each.
 - `validateDatasets()` fails when an event or glossary record carries `relatedLessons` but no course list
   was supplied, so the validation cannot silently skip the course checks.
+
+### The «افق مهدوی» layer coverage
+
+- The section is labelled «بخش تحلیلی و دیدگاهی» and is separate from the historical sections.
+- Layer 1 «خلاصه و آشنایی» covers all 8 articles across 4 axes.
+- Layer 2 «متن اصلی» covers all 8 articles.
+- Layer 3 «مطالعه عمیق‌تر» covers only articles 01–04 (`article-01.json` to `article-04.json` in
+  `src/data/horizon/deep/`). Each study has a central question, scope, sections with inline source markers,
+  6 terms, 8 sources, 4 perspectives, 4 research questions, guided reading in three groups and a
+  bibliography.
+- Articles 05–08 show two tabs (summary and main); Layer 3 for them is still in development and
+  `?layer=deep` falls back to «خلاصه و آشنایی».
+- Layer 3 evidence has not yet been source-verified. The internal records are
+  `docs/horizon-verification-todo.md` and `docs/horizon-layer-three-source-audit.md`; do not present the
+  analytical articles or their references as verified history.
 
 ### How to add or edit content
 
@@ -215,6 +248,9 @@ These rules are not optional; they are how the archive keeps its credibility.
 7. **Event-to-lesson links.** Add `relatedLessons` only when the lesson text genuinely explains the event.
    A shared city, scholar or period is not evidence; no keyword matching.
 8. **No forced coverage.** Do not add a link, a lesson paragraph or a source to fill a quota.
+9. **Keep the analytical section distinct.** «افق مهدوی» is labelled «بخش تحلیلی و دیدگاهی»; its claims are
+   analytical, not documented history. Layer 3 sources are listed for study and await the planned
+   source-verification pass; `docs/horizon-verification-todo.md` tracks the checks.
 
 The checked source record is `docs/research.md`; the chronological project log with per-session evidence is
 `docs/progress.md`.
@@ -298,8 +334,8 @@ npm run dev                       # http://127.0.0.1:5351
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Vite dev server on 127.0.0.1 |
-| `npm run validate:data` | Validates all datasets, both courses and the steps path, plus image files and credits |
-| `npm test` | Vitest, 146 tests in 14 files |
+| `npm run validate:data` | Validates all datasets, both courses, the steps path, the Horizon layers and image files and credits |
+| `npm test` | Vitest, 163 tests in 17 files |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build` | Production build into `dist/` |
@@ -320,7 +356,7 @@ and accepts `BASE_URL`.
 
 | Layer | Command | Current result |
 | --- | --- | --- |
-| Unit and data tests | `npm test` | 146 tests, 14 files, pass |
+| Unit and data tests | `npm test` | 163 tests, 17 files, pass |
 | Data validation | `npm run validate:data` | pass with 2 warnings (two people have no dates) |
 | Types / lint / build | `npm run typecheck`, `npm run lint`, `npm run build` | pass |
 | General UI, hub, steps, glossary, layout, both viewports | `node scripts/browser-check.mjs` | 49/49 |
@@ -329,6 +365,7 @@ and accepts `BASE_URL`.
 | Course C2 | `BASE_URL=http://127.0.0.1:5351 node scripts/mahdism-iran-check.mjs` | 151/151 |
 | Articles | `node scripts/article-check.mjs` | 58/58 |
 | Map, clustering, zoom/pan/touch, panels, mobile | `node scripts/map-check.mjs` | 70/70 |
+| «افق مهدوی» layers 1–3, deep citations, layout | `node scripts/horizon-check.mjs` | 245/245 |
 
 The browser checks talk to Chrome over the DevTools protocol and need a preview server plus a headless
 Chrome started separately:
@@ -423,43 +460,50 @@ npx wrangler deploy    # uploads dist/ to Worker "mahdi"
 
 ## L. Current status
 
-Verified on 2026-12-12 against `main` at `71ab7bd`.
+Verified on 2026-12-17 against `main` at `e459d1c`.
 
 **Completed and live**
 
 - Timeline with 58 events, URL-synced filters, event pages with sources, people, places, articles, glossary
   and lessons.
 - Two complete courses (10 + 9 lessons), 19 articles, a seven-step path, 30 facts, 70 glossary terms,
-  71 sources, 21 people, 8 places.
+  71 sources, 21 people, 8 places and 59 images in the manifest.
+- «افق مهدوی» analytical section (labelled «بخش تحلیلی و دیدگاهی»): 8 articles across 4 axes; Layers 1
+  and 2 for all 8 articles; Layer 3 «مطالعه عمیق‌تر» for articles 01–04 only. Articles 05–08 have only
+  the summary and main tabs; work on them is in development.
 - Historical map with local Natural Earth geometry: 1:110m land/coastline, 1:10m borders (2,028 lines),
   Persian country labels, clustering with a place list, zoom/pan/pinch, keyboard support, mobile controls,
   lazy loading.
 - Event-to-lesson links corrected in Session 3A.1 and 3D.1: 19 links, each with a lesson sentence that
   explains the event; the Qom location error on `askari-surveillance` removed (Samarra only).
 - Brand logo in the header (SVG 36×36) with the text unchanged; original favicon kept.
-- Static deployment on Cloudflare Workers; the current release was deployed from `71ab7bd`.
+- Static deployment on Cloudflare Workers; the current release was deployed from `e459d1c`.
 
 **Known limitations**
 
 - Land and coastlines are 1:110m while borders are 1:10m; a border can overshoot the coast at high zoom.
 - Country borders are modern, not historical; disputed lines follow Natural Earth.
 - Some coordinates are city centres or approximate (کوفه, ری, قم, بغداد); کوه رضوی has no marker.
-- The timeline image check fails on the header logo's missing `loading` attribute (see Section I).
+- Layer 3 «مطالعه عمیق‌تر» exists only for articles 01–04; articles 05–08 show two tabs only.
+- «افق مهدوی» is analytical, not a historical report; source verification of its references, including
+  Layer 3, is still a planned phase.
 - Pinch and one-finger pan were verified only with emulated touch in headless Chrome.
 - Two people have no recorded dates (validation warnings).
-- The initial JS chunk is about 765 kB (198 kB gzip); the map chunk is about 343 kB (113 kB gzip). Further
+- The initial JS chunk is about 784 kB (202 kB gzip); the map chunk is about 343 kB (113 kB gzip). Further
   splitting is possible but was not needed.
 
 **Genuinely open work**
 
-- Decide on the header-image `loading` attribute and get `scripts/timeline-check.mjs` back to 30/30.
+- Complete Layer 3 «مطالعه عمیق‌تر» for articles 05–08 and carry out the source-verification pass for
+  «افق مهدوی» references (`docs/horizon-verification-todo.md`).
 - A sourced location for کوه رضوی if one is ever found.
 - Historical-spot coordinates for کوفه and ری, which would allow `precision: "site"` and remove the
   «موقعیت تقریبی» note.
 - Optional: a place page (`/place/:id`); a CI workflow that runs `npm run check` on pull requests.
 
-Completed work is not pending: the timeline, map, borders, Qom fixes and branding above are merged and
-deployed. History and evidence are in `docs/progress.md`.
+Completed work is not pending: the timeline, map, borders, Qom fixes, branding and Horizon Layers 1–2
+(plus Layer 3 for articles 01–04) above are merged and deployed. History and evidence are in
+`docs/progress.md`.
 
 ---
 
@@ -467,8 +511,8 @@ deployed. History and evidence are in `docs/progress.md`.
 
 1. `git clone https://github.com/kruxe-Sx0d/mahdi-timeline.git && cd mahdi-timeline`
 2. `bun install --frozen-lockfile` (not `npm ci`).
-3. `npm run dev` and open <http://127.0.0.1:5351>; click through `/timeline`, `/map`, `/learn/iran-shia`.
-4. `npm run check` — expect 146 tests and a successful build, with two data warnings.
+3. `npm run dev` and open <http://127.0.0.1:5351>; click through `/timeline`, `/map`, `/learn/iran-shia`, `/horizon`.
+4. `npm run check` — expect 163 tests and a successful build, with two data warnings.
 5. Read this file, then `docs/research.md` and the last sections of `docs/progress.md`.
 6. Start one headless Chrome and the preview, run `node scripts/map-check.mjs` once to see the checks work.
 7. `git switch -c fix/your-first-task origin/main`, make a small, safe change (for example a typo in an
